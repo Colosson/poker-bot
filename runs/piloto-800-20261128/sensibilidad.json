@@ -1,0 +1,699 @@
+{
+  "policy": "local-rules-v2",
+  "opponents": "strategy.match.opponent",
+  "purpose": "Exploratory sensitivity against the simulator's fixed opponents",
+  "strategy_sha256": "841177784e3ad41cab977ce81736c9f45a44fff46ff5faaf32f78e65c93c4f37",
+  "jev_calls": 0,
+  "known_cost_usd": 0,
+  "seed_start": 230000,
+  "seed_blocks_per_cell": 512,
+  "trials": 72,
+  "small_blind_chips": 50,
+  "big_blind_chips": 100,
+  "rake_cap_bb": 3,
+  "ci": "Pointwise 95% percentile bootstrap resampling complete deal blocks",
+  "scenarios": [
+    {
+      "players": 2,
+      "depth_bb": 40,
+      "rake_bps": 0,
+      "hands": 1024,
+      "hero_net_bb100": 208.35,
+      "hero_net_95pct_ci_bb100": [
+        155.615,
+        254.932
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 3771,
+      "same_state_rake_comparisons": 3771,
+      "same_state_actions_changed": 4,
+      "changed_action_examples": [
+        {
+          "deal": 230384,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230391,
+          "hero": 1,
+          "step": 4,
+          "street": "flop",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230421,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 2,
+      "depth_bb": 40,
+      "rake_bps": 500,
+      "hands": 1024,
+      "hero_net_bb100": 179.111,
+      "hero_net_95pct_ci_bb100": [
+        128.984,
+        222.417
+      ],
+      "table_rake_bb100": 39.287,
+      "table_rake_bb_per_hand": 0.39287,
+      "baseline_decisions": 3765,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 2,
+      "depth_bb": 100,
+      "rake_bps": 0,
+      "hands": 1024,
+      "hero_net_bb100": 239.99,
+      "hero_net_95pct_ci_bb100": [
+        158.838,
+        322.607
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 3796,
+      "same_state_rake_comparisons": 3796,
+      "same_state_actions_changed": 4,
+      "changed_action_examples": [
+        {
+          "deal": 230384,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230391,
+          "hero": 1,
+          "step": 4,
+          "street": "flop",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230421,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 2,
+      "depth_bb": 100,
+      "rake_bps": 500,
+      "hands": 1024,
+      "hero_net_bb100": 211.514,
+      "hero_net_95pct_ci_bb100": [
+        134.399,
+        290.923
+      ],
+      "table_rake_bb100": 38.467,
+      "table_rake_bb_per_hand": 0.38467,
+      "baseline_decisions": 3790,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 2,
+      "depth_bb": 200,
+      "rake_bps": 0,
+      "hands": 1024,
+      "hero_net_bb100": 237.646,
+      "hero_net_95pct_ci_bb100": [
+        147.07,
+        327.734
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 3799,
+      "same_state_rake_comparisons": 3799,
+      "same_state_actions_changed": 4,
+      "changed_action_examples": [
+        {
+          "deal": 230384,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230391,
+          "hero": 1,
+          "step": 4,
+          "street": "flop",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230421,
+          "hero": 0,
+          "step": 5,
+          "street": "turn",
+          "pot": 300,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 2,
+      "depth_bb": 200,
+      "rake_bps": 500,
+      "hands": 1024,
+      "hero_net_bb100": 209.17,
+      "hero_net_95pct_ci_bb100": [
+        120.879,
+        297.93
+      ],
+      "table_rake_bb100": 38.467,
+      "table_rake_bb_per_hand": 0.38467,
+      "baseline_decisions": 3793,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 4,
+      "depth_bb": 40,
+      "rake_bps": 0,
+      "hands": 2048,
+      "hero_net_bb100": 337.184,
+      "hero_net_95pct_ci_bb100": [
+        264.616,
+        407.201
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4601,
+      "same_state_rake_comparisons": 4601,
+      "same_state_actions_changed": 67,
+      "changed_action_examples": [
+        {
+          "deal": 230013,
+          "hero": 1,
+          "step": 7,
+          "street": "flop",
+          "pot": 500,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230019,
+          "hero": 0,
+          "step": 11,
+          "street": "turn",
+          "pot": 975,
+          "without_rake": "raise_to_1175",
+          "with_rake": "raise_to_637"
+        },
+        {
+          "deal": 230020,
+          "hero": 0,
+          "step": 1,
+          "street": "preflop",
+          "pot": 250,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 40,
+      "rake_bps": 500,
+      "hands": 2048,
+      "hero_net_bb100": 291.395,
+      "hero_net_95pct_ci_bb100": [
+        224.785,
+        357.786
+      ],
+      "table_rake_bb100": 56.804,
+      "table_rake_bb_per_hand": 0.56804,
+      "baseline_decisions": 4463,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 4,
+      "depth_bb": 100,
+      "rake_bps": 0,
+      "hands": 2048,
+      "hero_net_bb100": 551.995,
+      "hero_net_95pct_ci_bb100": [
+        410.666,
+        704.47
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4638,
+      "same_state_rake_comparisons": 4638,
+      "same_state_actions_changed": 79,
+      "changed_action_examples": [
+        {
+          "deal": 230006,
+          "hero": 2,
+          "step": 3,
+          "street": "preflop",
+          "pot": 700,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230013,
+          "hero": 1,
+          "step": 7,
+          "street": "flop",
+          "pot": 500,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230019,
+          "hero": 0,
+          "step": 11,
+          "street": "turn",
+          "pot": 975,
+          "without_rake": "raise_to_1175",
+          "with_rake": "raise_to_637"
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 100,
+      "rake_bps": 500,
+      "hands": 2048,
+      "hero_net_bb100": 499.169,
+      "hero_net_95pct_ci_bb100": [
+        365.975,
+        641.39
+      ],
+      "table_rake_bb100": 56.484,
+      "table_rake_bb_per_hand": 0.56484,
+      "baseline_decisions": 4507,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 4,
+      "depth_bb": 200,
+      "rake_bps": 0,
+      "hands": 2048,
+      "hero_net_bb100": 830.56,
+      "hero_net_95pct_ci_bb100": [
+        585.822,
+        1090.785
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4668,
+      "same_state_rake_comparisons": 4668,
+      "same_state_actions_changed": 83,
+      "changed_action_examples": [
+        {
+          "deal": 230006,
+          "hero": 2,
+          "step": 3,
+          "street": "preflop",
+          "pot": 700,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230013,
+          "hero": 1,
+          "step": 7,
+          "street": "flop",
+          "pot": 500,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230019,
+          "hero": 0,
+          "step": 11,
+          "street": "turn",
+          "pot": 975,
+          "without_rake": "raise_to_1175",
+          "with_rake": "raise_to_637"
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 200,
+      "rake_bps": 500,
+      "hands": 2048,
+      "hero_net_bb100": 767.508,
+      "hero_net_95pct_ci_bb100": [
+        526.337,
+        1012.944
+      ],
+      "table_rake_bb100": 56.484,
+      "table_rake_bb_per_hand": 0.56484,
+      "baseline_decisions": 4538,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 6,
+      "depth_bb": 40,
+      "rake_bps": 0,
+      "hands": 3072,
+      "hero_net_bb100": 335.95,
+      "hero_net_95pct_ci_bb100": [
+        259.562,
+        413.478
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4935,
+      "same_state_rake_comparisons": 4935,
+      "same_state_actions_changed": 67,
+      "changed_action_examples": [
+        {
+          "deal": 230001,
+          "hero": 0,
+          "step": 3,
+          "street": "preflop",
+          "pot": 350,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230011,
+          "hero": 3,
+          "step": 0,
+          "street": "preflop",
+          "pot": 150,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230021,
+          "hero": 4,
+          "step": 1,
+          "street": "preflop",
+          "pot": 250,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 40,
+      "rake_bps": 500,
+      "hands": 3072,
+      "hero_net_bb100": 285.587,
+      "hero_net_95pct_ci_bb100": [
+        212.761,
+        360.617
+      ],
+      "table_rake_bb100": 79.491,
+      "table_rake_bb_per_hand": 0.79491,
+      "baseline_decisions": 4762,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 6,
+      "depth_bb": 100,
+      "rake_bps": 0,
+      "hands": 3072,
+      "hero_net_bb100": 618.502,
+      "hero_net_95pct_ci_bb100": [
+        467.755,
+        778.447
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4820,
+      "same_state_rake_comparisons": 4820,
+      "same_state_actions_changed": 65,
+      "changed_action_examples": [
+        {
+          "deal": 230001,
+          "hero": 0,
+          "step": 3,
+          "street": "preflop",
+          "pot": 350,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230011,
+          "hero": 3,
+          "step": 0,
+          "street": "preflop",
+          "pot": 150,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230021,
+          "hero": 4,
+          "step": 1,
+          "street": "preflop",
+          "pot": 250,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 100,
+      "rake_bps": 500,
+      "hands": 3072,
+      "hero_net_bb100": 552.258,
+      "hero_net_95pct_ci_bb100": [
+        410.346,
+        702.824
+      ],
+      "table_rake_bb100": 78.363,
+      "table_rake_bb_per_hand": 0.78363,
+      "baseline_decisions": 4669,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    },
+    {
+      "players": 6,
+      "depth_bb": 200,
+      "rake_bps": 0,
+      "hands": 3072,
+      "hero_net_bb100": 975.635,
+      "hero_net_95pct_ci_bb100": [
+        708.614,
+        1256.639
+      ],
+      "table_rake_bb100": 0.0,
+      "table_rake_bb_per_hand": 0.0,
+      "baseline_decisions": 4880,
+      "same_state_rake_comparisons": 4880,
+      "same_state_actions_changed": 68,
+      "changed_action_examples": [
+        {
+          "deal": 230001,
+          "hero": 0,
+          "step": 3,
+          "street": "preflop",
+          "pot": 350,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230011,
+          "hero": 3,
+          "step": 0,
+          "street": "preflop",
+          "pot": 150,
+          "without_rake": "call",
+          "with_rake": "fold"
+        },
+        {
+          "deal": 230021,
+          "hero": 4,
+          "step": 1,
+          "street": "preflop",
+          "pot": 250,
+          "without_rake": "call",
+          "with_rake": "fold"
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 200,
+      "rake_bps": 500,
+      "hands": 3072,
+      "hero_net_bb100": 881.181,
+      "hero_net_95pct_ci_bb100": [
+        631.69,
+        1148.408
+      ],
+      "table_rake_bb100": 78.363,
+      "table_rake_bb_per_hand": 0.78363,
+      "baseline_decisions": 4727,
+      "same_state_rake_comparisons": 0,
+      "same_state_actions_changed": 0,
+      "changed_action_examples": []
+    }
+  ],
+  "paired_rake_effects": [
+    {
+      "players": 2,
+      "depth_bb": 40,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -29.238,
+      "paired_95pct_ci_bb100": [
+        -32.744,
+        -25.405
+      ]
+    },
+    {
+      "players": 2,
+      "depth_bb": 100,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -28.477,
+      "paired_95pct_ci_bb100": [
+        -31.987,
+        -24.814
+      ]
+    },
+    {
+      "players": 2,
+      "depth_bb": 200,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -28.477,
+      "paired_95pct_ci_bb100": [
+        -31.987,
+        -24.814
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 40,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -45.79,
+      "paired_95pct_ci_bb100": [
+        -67.92,
+        -28.604
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 100,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -52.826,
+      "paired_95pct_ci_bb100": [
+        -90.116,
+        -16.714
+      ]
+    },
+    {
+      "players": 4,
+      "depth_bb": 200,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -63.051,
+      "paired_95pct_ci_bb100": [
+        -140.043,
+        5.65
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 40,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -50.363,
+      "paired_95pct_ci_bb100": [
+        -74.09,
+        -27.438
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 100,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -66.244,
+      "paired_95pct_ci_bb100": [
+        -109.37,
+        -27.141
+      ]
+    },
+    {
+      "players": 6,
+      "depth_bb": 200,
+      "rake_bps_change": [
+        0,
+        500
+      ],
+      "delta_hero_net_bb100": -94.454,
+      "paired_95pct_ci_bb100": [
+        -170.844,
+        -27.312
+      ]
+    }
+  ],
+  "hands": 36864,
+  "baseline_decisions": 78922,
+  "extra_counterfactual_decisions": 39908,
+  "elapsed_seconds": 25.89,
+  "hands_per_second": 1424.1
+}

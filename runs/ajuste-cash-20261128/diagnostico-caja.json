@@ -1,0 +1,2645 @@
+{
+  "seed": 261128997,
+  "session": 20261128401,
+  "hands": 500,
+  "historical_trace_sha256": "1ab8c637d1ab790acd8e5359a3ace5d07a54b3830ecb7241916ef756f9763677",
+  "source_sha256": "d0b83a80868822d58ecf29eff3500968dad0d7c8d9142a77f520d26a1661992b",
+  "hero": {
+    "hands": 500,
+    "net_cop": -795584,
+    "net_payout_cop": 6917123,
+    "winner_rake_cop": 297519,
+    "contested_contribution_cop": 7712707,
+    "blinds_cop": 1241250,
+    "voluntary_paid_cop": 8339326,
+    "uncalled_refund_cop": 1867869,
+    "table_rake_cop": 3135074,
+    "bb100": -15.91168,
+    "hands_won_net": 57,
+    "showdowns": 83,
+    "same_actions_and_settlements_both_arms": true,
+    "initial_and_reloads_cop": 1600000,
+    "ending_cop": 804416,
+    "rebuys": 15,
+    "gross_same_actions_no_rake_cop": -498065,
+    "adjusted_net_for_closed_allin_runouts_cop": -547349.41,
+    "allin_runout_residual_cop": -248234.59,
+    "allin_adjustment_mc_se_cop": 6019.56,
+    "allin_locked_hands": 32,
+    "three_largest_losses_cop": -1363451,
+    "remaining_497_hands_net_cop": 567867
+  },
+  "by_position": {
+    "BB": {
+      "hands": 83,
+      "net_cop": -1840713,
+      "net_payout_cop": 862800,
+      "winner_rake_cop": 32324,
+      "contested_contribution_cop": 2703513,
+      "blinds_cop": 827500,
+      "voluntary_paid_cop": 1958513,
+      "uncalled_refund_cop": 82500,
+      "table_rake_cop": 658259,
+      "bb100": -221.77265060240964,
+      "hands_won_net": 21,
+      "showdowns": 27
+    },
+    "BTN": {
+      "hands": 84,
+      "net_cop": 985065,
+      "net_payout_cop": 2567286,
+      "winner_rake_cop": 100088,
+      "contested_contribution_cop": 1582221,
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 2004506,
+      "uncalled_refund_cop": 422285,
+      "table_rake_cop": 571053,
+      "bb100": 117.26964285714286,
+      "hands_won_net": 5,
+      "showdowns": 10
+    },
+    "CO": {
+      "hands": 84,
+      "net_cop": -25683,
+      "net_payout_cop": 576335,
+      "winner_rake_cop": 27701,
+      "contested_contribution_cop": 602018,
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 1148138,
+      "uncalled_refund_cop": 546120,
+      "table_rake_cop": 371812,
+      "bb100": -3.0575,
+      "hands_won_net": 6,
+      "showdowns": 8
+    },
+    "HJ": {
+      "hands": 83,
+      "net_cop": -119879,
+      "net_payout_cop": 550967,
+      "winner_rake_cop": 28999,
+      "contested_contribution_cop": 670846,
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 670846,
+      "uncalled_refund_cop": 0,
+      "table_rake_cop": 593752,
+      "bb100": -14.443253012048192,
+      "hands_won_net": 4,
+      "showdowns": 8
+    },
+    "SB": {
+      "hands": 83,
+      "net_cop": 408387,
+      "net_payout_cop": 1961425,
+      "winner_rake_cop": 90075,
+      "contested_contribution_cop": 1553038,
+      "blinds_cop": 413750,
+      "voluntary_paid_cop": 1933752,
+      "uncalled_refund_cop": 794464,
+      "table_rake_cop": 483957,
+      "bb100": 49.203253012048194,
+      "hands_won_net": 18,
+      "showdowns": 24
+    },
+    "UTG": {
+      "hands": 83,
+      "net_cop": -202761,
+      "net_payout_cop": 398310,
+      "winner_rake_cop": 18332,
+      "contested_contribution_cop": 601071,
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 623571,
+      "uncalled_refund_cop": 22500,
+      "table_rake_cop": 456241,
+      "bb100": -24.429036144578312,
+      "hands_won_net": 3,
+      "showdowns": 6
+    }
+  },
+  "by_last_hero_action_street": {
+    "flop": {
+      "hands": 11,
+      "net_cop": -559928,
+      "net_payout_cop": 524535,
+      "winner_rake_cop": 27607,
+      "contested_contribution_cop": 1084463,
+      "blinds_cop": 70000,
+      "voluntary_paid_cop": 1014463,
+      "uncalled_refund_cop": 0,
+      "table_rake_cop": 168654,
+      "bb100": -509.0254545454545,
+      "hands_won_net": 2,
+      "showdowns": 7
+    },
+    "no_action": {
+      "hands": 12,
+      "net_cop": 53125,
+      "net_payout_cop": 111875,
+      "winner_rake_cop": 625,
+      "contested_contribution_cop": 58750,
+      "blinds_cop": 111250,
+      "voluntary_paid_cop": 0,
+      "uncalled_refund_cop": 52500,
+      "table_rake_cop": 12887,
+      "bb100": 44.270833333333336,
+      "hands_won_net": 11,
+      "showdowns": 2
+    },
+    "preflop": {
+      "hands": 416,
+      "net_cop": 101764,
+      "net_payout_cop": 2696643,
+      "winner_rake_cop": 82757,
+      "contested_contribution_cop": 2594879,
+      "blinds_cop": 730000,
+      "voluntary_paid_cop": 3480298,
+      "uncalled_refund_cop": 1615419,
+      "table_rake_cop": 2512843,
+      "bb100": 2.44625,
+      "hands_won_net": 22,
+      "showdowns": 20
+    },
+    "river": {
+      "hands": 53,
+      "net_cop": -193063,
+      "net_payout_cop": 3225255,
+      "winner_rake_cop": 167645,
+      "contested_contribution_cop": 3418318,
+      "blinds_cop": 305000,
+      "voluntary_paid_cop": 3253418,
+      "uncalled_refund_cop": 140100,
+      "table_rake_cop": 357063,
+      "bb100": -36.42698113207547,
+      "hands_won_net": 20,
+      "showdowns": 48
+    },
+    "turn": {
+      "hands": 8,
+      "net_cop": -197482,
+      "net_payout_cop": 358815,
+      "winner_rake_cop": 18885,
+      "contested_contribution_cop": 556297,
+      "blinds_cop": 25000,
+      "voluntary_paid_cop": 591147,
+      "uncalled_refund_cop": 59850,
+      "table_rake_cop": 83627,
+      "bb100": -246.8525,
+      "hands_won_net": 2,
+      "showdowns": 6
+    }
+  },
+  "by_opening_stack_bb": {
+    "(10,20]": {
+      "hands": 89,
+      "net_cop": -324161,
+      "net_payout_cop": 867160,
+      "winner_rake_cop": 42482,
+      "contested_contribution_cop": 1191321,
+      "blinds_cop": 220000,
+      "voluntary_paid_cop": 1153392,
+      "uncalled_refund_cop": 182071,
+      "table_rake_cop": 587406,
+      "bb100": -36.42258426966292,
+      "hands_won_net": 9,
+      "showdowns": 13
+    },
+    "(20,30]": {
+      "hands": 46,
+      "net_cop": 258090,
+      "net_payout_cop": 1082180,
+      "winner_rake_cop": 52220,
+      "contested_contribution_cop": 824090,
+      "blinds_cop": 100000,
+      "voluntary_paid_cop": 1100124,
+      "uncalled_refund_cop": 376034,
+      "table_rake_cop": 217500,
+      "bb100": 56.106521739130436,
+      "hands_won_net": 7,
+      "showdowns": 6
+    },
+    "10": {
+      "hands": 39,
+      "net_cop": -266125,
+      "net_payout_cop": 388875,
+      "winner_rake_cop": 18625,
+      "contested_contribution_cop": 655000,
+      "blinds_cop": 105000,
+      "voluntary_paid_cop": 570000,
+      "uncalled_refund_cop": 20000,
+      "table_rake_cop": 178976,
+      "bb100": -68.23717948717949,
+      "hands_won_net": 5,
+      "showdowns": 10
+    },
+    "<10": {
+      "hands": 133,
+      "net_cop": 34589,
+      "net_payout_cop": 1658192,
+      "winner_rake_cop": 73924,
+      "contested_contribution_cop": 1623603,
+      "blinds_cop": 321250,
+      "voluntary_paid_cop": 1431377,
+      "uncalled_refund_cop": 129024,
+      "table_rake_cop": 816509,
+      "bb100": 2.600676691729323,
+      "hands_won_net": 18,
+      "showdowns": 25
+    },
+    ">30": {
+      "hands": 193,
+      "net_cop": -497977,
+      "net_payout_cop": 2920716,
+      "winner_rake_cop": 110268,
+      "contested_contribution_cop": 3418693,
+      "blinds_cop": 495000,
+      "voluntary_paid_cop": 4084433,
+      "uncalled_refund_cop": 1160740,
+      "table_rake_cop": 1334683,
+      "bb100": -25.801917098445596,
+      "hands_won_net": 18,
+      "showdowns": 29
+    }
+  },
+  "by_initial_effective_stack_bb": {
+    "(10,20]": {
+      "hands": 89,
+      "net_cop": -324161,
+      "net_payout_cop": 867160,
+      "winner_rake_cop": 42482,
+      "contested_contribution_cop": 1191321,
+      "blinds_cop": 220000,
+      "voluntary_paid_cop": 1153392,
+      "uncalled_refund_cop": 182071,
+      "table_rake_cop": 587406,
+      "bb100": -36.42258426966292,
+      "hands_won_net": 9,
+      "showdowns": 13
+    },
+    "(20,30]": {
+      "hands": 48,
+      "net_cop": 258090,
+      "net_payout_cop": 1082180,
+      "winner_rake_cop": 52220,
+      "contested_contribution_cop": 824090,
+      "blinds_cop": 100000,
+      "voluntary_paid_cop": 1100124,
+      "uncalled_refund_cop": 376034,
+      "table_rake_cop": 224000,
+      "bb100": 53.76875,
+      "hands_won_net": 7,
+      "showdowns": 6
+    },
+    "10": {
+      "hands": 39,
+      "net_cop": -266125,
+      "net_payout_cop": 388875,
+      "winner_rake_cop": 18625,
+      "contested_contribution_cop": 655000,
+      "blinds_cop": 105000,
+      "voluntary_paid_cop": 570000,
+      "uncalled_refund_cop": 20000,
+      "table_rake_cop": 178976,
+      "bb100": -68.23717948717949,
+      "hands_won_net": 5,
+      "showdowns": 10
+    },
+    "<10": {
+      "hands": 133,
+      "net_cop": 34589,
+      "net_payout_cop": 1658192,
+      "winner_rake_cop": 73924,
+      "contested_contribution_cop": 1623603,
+      "blinds_cop": 321250,
+      "voluntary_paid_cop": 1431377,
+      "uncalled_refund_cop": 129024,
+      "table_rake_cop": 816509,
+      "bb100": 2.600676691729323,
+      "hands_won_net": 18,
+      "showdowns": 25
+    },
+    ">30": {
+      "hands": 191,
+      "net_cop": -497977,
+      "net_payout_cop": 2920716,
+      "winner_rake_cop": 110268,
+      "contested_contribution_cop": 3418693,
+      "blinds_cop": 495000,
+      "voluntary_paid_cop": 4084433,
+      "uncalled_refund_cop": 1160740,
+      "table_rake_cop": 1328183,
+      "bb100": -26.072094240837696,
+      "hands_won_net": 18,
+      "showdowns": 29
+    }
+  },
+  "by_policy_regime": {
+    "deep_and_short": {
+      "hands": 1,
+      "net_cop": 70500,
+      "net_payout_cop": 133000,
+      "winner_rake_cop": 7000,
+      "contested_contribution_cop": 62500,
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 52500,
+      "uncalled_refund_cop": 0,
+      "table_rake_cop": 7000,
+      "bb100": 705.0,
+      "hands_won_net": 1,
+      "showdowns": 1
+    },
+    "deep_only": {
+      "hands": 166,
+      "net_cop": -198438,
+      "net_payout_cop": 2579825,
+      "winner_rake_cop": 95485,
+      "contested_contribution_cop": 2778263,
+      "blinds_cop": 320000,
+      "voluntary_paid_cop": 2548113,
+      "uncalled_refund_cop": 89850,
+      "table_rake_cop": 1254305,
+      "bb100": -11.954096385542169,
+      "hands_won_net": 8,
+      "showdowns": 16
+    },
+    "no_action": {
+      "hands": 12,
+      "net_cop": 53125,
+      "net_payout_cop": 111875,
+      "winner_rake_cop": 625,
+      "contested_contribution_cop": 58750,
+      "blinds_cop": 111250,
+      "voluntary_paid_cop": 0,
+      "uncalled_refund_cop": 52500,
+      "table_rake_cop": 12887,
+      "bb100": 44.270833333333336,
+      "hands_won_net": 11,
+      "showdowns": 2
+    },
+    "short_only": {
+      "hands": 321,
+      "net_cop": -720771,
+      "net_payout_cop": 4092423,
+      "winner_rake_cop": 194409,
+      "contested_contribution_cop": 4813194,
+      "blinds_cop": 800000,
+      "voluntary_paid_cop": 5738713,
+      "uncalled_refund_cop": 1725519,
+      "table_rake_cop": 1860882,
+      "bb100": -22.45392523364486,
+      "hands_won_net": 37,
+      "showdowns": 64
+    }
+  },
+  "decision_context_counts": {
+    "facing_reraise": 11,
+    "unopened": 152,
+    "isolation": 41,
+    "facing_open": 121,
+    "postflop": 158,
+    "legacy_deep": 230
+  },
+  "top_losses": [
+    {
+      "hand": 461,
+      "position": "BB",
+      "opening_cop": 1575416,
+      "initial_effective_cop": 1575416,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "deep_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_630000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ad",
+        "Qc"
+      ],
+      "board": [
+        "3s",
+        "4c",
+        "3h",
+        "9s",
+        "As"
+      ],
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 697500,
+      "visible_at_showdown": {
+        "0": [
+          "Ad",
+          "Qc"
+        ],
+        "1": [
+          "3c",
+          "3d"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 707500,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -707500,
+      "table_rake_cop": 30000,
+      "sunk_before_last_hero_action_cop": 167500
+    },
+    {
+      "hand": 203,
+      "position": "BB",
+      "opening_cop": 403708,
+      "initial_effective_cop": 403708,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "deep_only",
+      "terminal_hero_street": "flop",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ad",
+        "Ks"
+      ],
+      "board": [
+        "8c",
+        "Qs",
+        "Kc",
+        "5d",
+        "3s"
+      ],
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 393708,
+      "visible_at_showdown": {
+        "0": [
+          "Ad",
+          "Ks"
+        ],
+        "5": [
+          "8h",
+          "8d"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 403708,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -403708,
+      "table_rake_cop": 30000,
+      "sunk_before_last_hero_action_cop": 400000
+    },
+    {
+      "hand": 53,
+      "position": "BB",
+      "opening_cop": 335440,
+      "initial_effective_cop": 322597,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Td",
+        "Jh"
+      ],
+      "board": [
+        "2c",
+        "Jc",
+        "4s",
+        "9d",
+        "Ac"
+      ],
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 242243,
+      "visible_at_showdown": {
+        "0": [
+          "Td",
+          "Jh"
+        ],
+        "4": [
+          "Ah",
+          "6c"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 252243,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -252243,
+      "table_rake_cop": 25474,
+      "sunk_before_last_hero_action_cop": 97500
+    },
+    {
+      "hand": 85,
+      "position": "BTN",
+      "opening_cop": 180934,
+      "initial_effective_cop": 180934,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "5s",
+        "5d"
+      ],
+      "board": [
+        "Ac",
+        "Tc",
+        "7d",
+        "4h",
+        "8d"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 120000,
+      "visible_at_showdown": {
+        "0": [
+          "5s",
+          "5d"
+        ],
+        "2": [
+          "Jd",
+          "Td"
+        ],
+        "5": [
+          "Th",
+          "Qs"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 120000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -120000,
+      "table_rake_cop": 17250,
+      "sunk_before_last_hero_action_cop": 110000
+    },
+    {
+      "hand": 286,
+      "position": "UTG",
+      "opening_cop": 176225,
+      "initial_effective_cop": 176225,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "turn",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Js",
+        "Qc"
+      ],
+      "board": [
+        "6s",
+        "4c",
+        "Ts",
+        "Jc",
+        "Tc"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 116500,
+      "visible_at_showdown": {
+        "0": [
+          "Js",
+          "Qc"
+        ],
+        "2": [
+          "7c",
+          "Td"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 116500,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -116500,
+      "table_rake_cop": 12400,
+      "sunk_before_last_hero_action_cop": 112500
+    },
+    {
+      "hand": 249,
+      "position": "HJ",
+      "opening_cop": 108750,
+      "initial_effective_cop": 108750,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_108750",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "6h",
+        "6s"
+      ],
+      "board": [
+        "Kh",
+        "Jc",
+        "Th",
+        "3c",
+        "9d"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 108750,
+      "visible_at_showdown": {
+        "0": [
+          "6h",
+          "6s"
+        ],
+        "1": [
+          "Ts",
+          "Kd"
+        ],
+        "3": [
+          "Qd",
+          "Qh"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 108750,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -108750,
+      "table_rake_cop": 14850,
+      "sunk_before_last_hero_action_cop": 0
+    },
+    {
+      "hand": 21,
+      "position": "HJ",
+      "opening_cop": 100000,
+      "initial_effective_cop": 100000,
+      "stack_bucket": "10",
+      "effective_bucket": "10",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_100000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "9h",
+        "9c"
+      ],
+      "board": [
+        "Jc",
+        "3d",
+        "Jd",
+        "Qc",
+        "4c"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 100000,
+      "visible_at_showdown": {
+        "0": [
+          "9h",
+          "9c"
+        ],
+        "2": [
+          "Qd",
+          "Jh"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -100000,
+      "table_rake_cop": 10750,
+      "sunk_before_last_hero_action_cop": 0
+    },
+    {
+      "hand": 94,
+      "position": "UTG",
+      "opening_cop": 100000,
+      "initial_effective_cop": 100000,
+      "stack_bucket": "10",
+      "effective_bucket": "10",
+      "regime": "short_only",
+      "terminal_hero_street": "flop",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kc",
+        "Kh"
+      ],
+      "board": [
+        "7c",
+        "2h",
+        "Jd",
+        "5h",
+        "Qh"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 100000,
+      "visible_at_showdown": {
+        "0": [
+          "Kc",
+          "Kh"
+        ],
+        "2": [
+          "Jh",
+          "9h"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -100000,
+      "table_rake_cop": 10750,
+      "sunk_before_last_hero_action_cop": 47500
+    },
+    {
+      "hand": 291,
+      "position": "HJ",
+      "opening_cop": 100000,
+      "initial_effective_cop": 100000,
+      "stack_bucket": "10",
+      "effective_bucket": "10",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_100000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ad",
+        "Qc"
+      ],
+      "board": [
+        "6s",
+        "2s",
+        "9h",
+        "3s",
+        "8h"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 100000,
+      "visible_at_showdown": {
+        "0": [
+          "Ad",
+          "Qc"
+        ],
+        "1": [
+          "4h",
+          "4d"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -100000,
+      "table_rake_cop": 10750,
+      "sunk_before_last_hero_action_cop": 0
+    },
+    {
+      "hand": 335,
+      "position": "BB",
+      "opening_cop": 100000,
+      "initial_effective_cop": 100000,
+      "stack_bucket": "10",
+      "effective_bucket": "10",
+      "regime": "short_only",
+      "terminal_hero_street": "flop",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kh",
+        "6s"
+      ],
+      "board": [
+        "6d",
+        "3s",
+        "Qh",
+        "2d",
+        "9d"
+      ],
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 90000,
+      "visible_at_showdown": {
+        "0": [
+          "Kh",
+          "6s"
+        ],
+        "2": [
+          "Qc",
+          "8s"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -100000,
+      "table_rake_cop": 10250,
+      "sunk_before_last_hero_action_cop": 87500
+    },
+    {
+      "hand": 338,
+      "position": "CO",
+      "opening_cop": 294500,
+      "initial_effective_cop": 294500,
+      "stack_bucket": "(20,30]",
+      "effective_bucket": "(20,30]",
+      "regime": "short_only",
+      "terminal_hero_street": "turn",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Qc",
+        "Ts"
+      ],
+      "board": [
+        "5c",
+        "Qs",
+        "6c",
+        "5s",
+        "Ad"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 100000,
+      "visible_at_showdown": {
+        "0": [
+          "Qc",
+          "Ts"
+        ],
+        "1": [
+          "Qh",
+          "Ac"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -100000,
+      "table_rake_cop": 11625,
+      "sunk_before_last_hero_action_cop": 71250
+    },
+    {
+      "hand": 344,
+      "position": "CO",
+      "opening_cop": 157000,
+      "initial_effective_cop": 157000,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_50000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "8d",
+        "8s"
+      ],
+      "board": [
+        "Ks",
+        "4d",
+        "9d",
+        "5h",
+        "Ah"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 97500,
+      "visible_at_showdown": {
+        "0": [
+          "8d",
+          "8s"
+        ],
+        "3": [
+          "Kh",
+          "9h"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 97500,
+      "winner_rake_cop": 0,
+      "net_payout_cop": 0,
+      "net_cop": -97500,
+      "table_rake_cop": 10000,
+      "sunk_before_last_hero_action_cop": 47500
+    }
+  ],
+  "top_wins": [
+    {
+      "hand": 415,
+      "position": "BTN",
+      "opening_cop": 625305,
+      "initial_effective_cop": 625305,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "deep_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "call",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "As",
+        "Ad"
+      ],
+      "board": [
+        "8s",
+        "3s",
+        "4h",
+        "4s",
+        "Jd"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 625305,
+      "visible_at_showdown": {
+        "0": [
+          "As",
+          "Ad"
+        ],
+        "5": [
+          "Tc",
+          "Td"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 625305,
+      "winner_rake_cop": 30000,
+      "net_payout_cop": 1235610,
+      "net_cop": 610305,
+      "table_rake_cop": 30000,
+      "sunk_before_last_hero_action_cop": 352500
+    },
+    {
+      "hand": 444,
+      "position": "SB",
+      "opening_cop": 1294110,
+      "initial_effective_cop": 1294110,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "deep_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_160000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kh",
+        "As"
+      ],
+      "board": [
+        "8c",
+        "Kd",
+        "6s",
+        "Jh",
+        "9h"
+      ],
+      "blinds_cop": 5000,
+      "voluntary_paid_cop": 315000,
+      "visible_at_showdown": {
+        "0": [
+          "Kh",
+          "As"
+        ],
+        "1": [
+          "8d",
+          "4h"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 320000,
+      "winner_rake_cop": 30000,
+      "net_payout_cop": 610000,
+      "net_cop": 290000,
+      "table_rake_cop": 30000,
+      "sunk_before_last_hero_action_cop": 160000
+    },
+    {
+      "hand": 367,
+      "position": "BTN",
+      "opening_cop": 277200,
+      "initial_effective_cop": 277200,
+      "stack_bucket": "(20,30]",
+      "effective_bucket": "(20,30]",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_172200",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kd",
+        "Ah"
+      ],
+      "board": [
+        "9s",
+        "9d",
+        "As",
+        "2d",
+        "8h"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 277200,
+      "visible_at_showdown": {
+        "0": [
+          "Kd",
+          "Ah"
+        ],
+        "1": [
+          "Ks",
+          "Qd"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 277200,
+      "winner_rake_cop": 28220,
+      "net_payout_cop": 536180,
+      "net_cop": 258980,
+      "table_rake_cop": 28220,
+      "sunk_before_last_hero_action_cop": 105000
+    },
+    {
+      "hand": 403,
+      "position": "BTN",
+      "opening_cop": 440180,
+      "initial_effective_cop": 440180,
+      "stack_bucket": ">30",
+      "effective_bucket": ">30",
+      "regime": "deep_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_10000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "9s",
+        "9d"
+      ],
+      "board": [
+        "Jd",
+        "7d",
+        "9h",
+        "Js",
+        "Qc"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 249375,
+      "visible_at_showdown": {
+        "0": [
+          "9s",
+          "9d"
+        ],
+        "1": [
+          "8c",
+          "Ah"
+        ],
+        "2": [
+          "7s",
+          "Qh"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 249375,
+      "winner_rake_cop": 25500,
+      "net_payout_cop": 484500,
+      "net_cop": 235125,
+      "table_rake_cop": 25500,
+      "sunk_before_last_hero_action_cop": 239375
+    },
+    {
+      "hand": 360,
+      "position": "SB",
+      "opening_cop": 99500,
+      "initial_effective_cop": 99500,
+      "stack_bucket": "<10",
+      "effective_bucket": "<10",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_7000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Tc",
+        "Jc"
+      ],
+      "board": [
+        "Js",
+        "Qd",
+        "2c",
+        "8s",
+        "9d"
+      ],
+      "blinds_cop": 5000,
+      "voluntary_paid_cop": 94500,
+      "visible_at_showdown": {
+        "0": [
+          "Tc",
+          "Jc"
+        ],
+        "2": [
+          "Kc",
+          "Ad"
+        ],
+        "5": [
+          "Ks",
+          "Qh"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 99500,
+      "winner_rake_cop": 16300,
+      "net_payout_cop": 309700,
+      "net_cop": 210200,
+      "table_rake_cop": 16350,
+      "sunk_before_last_hero_action_cop": 92500
+    },
+    {
+      "hand": 336,
+      "position": "SB",
+      "opening_cop": 100000,
+      "initial_effective_cop": 100000,
+      "stack_bucket": "10",
+      "effective_bucket": "10",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_100000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kd",
+        "As"
+      ],
+      "board": [
+        "Kc",
+        "4h",
+        "Qh",
+        "Ad",
+        "8c"
+      ],
+      "blinds_cop": 5000,
+      "voluntary_paid_cop": 95000,
+      "visible_at_showdown": {
+        "0": [
+          "Kd",
+          "As"
+        ],
+        "1": [
+          "Ah",
+          "7c"
+        ],
+        "5": [
+          "9c",
+          "Ks"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 100000,
+      "winner_rake_cop": 15500,
+      "net_payout_cop": 294500,
+      "net_cop": 194500,
+      "table_rake_cop": 15700,
+      "sunk_before_last_hero_action_cop": 5000
+    },
+    {
+      "hand": 160,
+      "position": "UTG",
+      "opening_cop": 167071,
+      "initial_effective_cop": 167071,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "flop",
+      "terminal_hero_action": "raise_to_144571",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ts",
+        "Ah"
+      ],
+      "board": [
+        "Ad",
+        "6s",
+        "Qd",
+        "5h",
+        "6d"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 167071,
+      "visible_at_showdown": {
+        "0": [
+          "Ts",
+          "Ah"
+        ],
+        "4": [
+          "Td",
+          "Ks"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 167071,
+      "winner_rake_cop": 18332,
+      "net_payout_cop": 348310,
+      "net_cop": 181239,
+      "table_rake_cop": 18332,
+      "sunk_before_last_hero_action_cop": 22500
+    },
+    {
+      "hand": 101,
+      "position": "BB",
+      "opening_cop": 85000,
+      "initial_effective_cop": 85000,
+      "stack_bucket": "<10",
+      "effective_bucket": "<10",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_85000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Kd",
+        "Ks"
+      ],
+      "board": [
+        "6c",
+        "9s",
+        "Js",
+        "9d",
+        "3c"
+      ],
+      "blinds_cop": 10000,
+      "voluntary_paid_cop": 75000,
+      "visible_at_showdown": {
+        "0": [
+          "Kd",
+          "Ks"
+        ],
+        "2": [
+          "As",
+          "2s"
+        ],
+        "5": [
+          "Jc",
+          "Qc"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 85000,
+      "winner_rake_cop": 8318,
+      "net_payout_cop": 246682,
+      "net_cop": 161682,
+      "table_rake_cop": 30000,
+      "sunk_before_last_hero_action_cop": 10000
+    },
+    {
+      "hand": 171,
+      "position": "HJ",
+      "opening_cop": 298310,
+      "initial_effective_cop": 298310,
+      "stack_bucket": "(20,30]",
+      "effective_bucket": "(20,30]",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_10000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ks",
+        "Ah"
+      ],
+      "board": [
+        "9h",
+        "Ad",
+        "5s",
+        "8c",
+        "As"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 122500,
+      "visible_at_showdown": {
+        "0": [
+          "Ks",
+          "Ah"
+        ],
+        "2": [
+          "9s",
+          "Jh"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 122500,
+      "winner_rake_cop": 13000,
+      "net_payout_cop": 247000,
+      "net_cop": 124500,
+      "table_rake_cop": 13000,
+      "sunk_before_last_hero_action_cop": 112500
+    },
+    {
+      "hand": 30,
+      "position": "SB",
+      "opening_cop": 124000,
+      "initial_effective_cop": 124000,
+      "stack_bucket": "(10,20]",
+      "effective_bucket": "(10,20]",
+      "regime": "short_only",
+      "terminal_hero_street": "turn",
+      "terminal_hero_action": "raise_to_99000",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ks",
+        "4d"
+      ],
+      "board": [
+        "3d",
+        "7s",
+        "2s",
+        "4h",
+        "4c"
+      ],
+      "blinds_cop": 5000,
+      "voluntary_paid_cop": 119000,
+      "visible_at_showdown": {
+        "0": [
+          "Ks",
+          "4d"
+        ],
+        "1": [
+          "8h",
+          "7d"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 124000,
+      "winner_rake_cop": 12900,
+      "net_payout_cop": 245100,
+      "net_cop": 121100,
+      "table_rake_cop": 12900,
+      "sunk_before_last_hero_action_cop": 55000
+    },
+    {
+      "hand": 133,
+      "position": "BTN",
+      "opening_cop": 89182,
+      "initial_effective_cop": 89182,
+      "stack_bucket": "<10",
+      "effective_bucket": "<10",
+      "regime": "short_only",
+      "terminal_hero_street": "preflop",
+      "terminal_hero_action": "raise_to_89182",
+      "folded": false,
+      "showdown": true,
+      "cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": [
+        "3c",
+        "7c",
+        "2s",
+        "6c",
+        "3s"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 89182,
+      "visible_at_showdown": {
+        "0": [
+          "Ks",
+          "Kh"
+        ],
+        "2": [
+          "Ad",
+          "6d"
+        ]
+      },
+      "uncalled_refund_cop": 0,
+      "contested_contribution_cop": 89182,
+      "winner_rake_cop": 10293,
+      "net_payout_cop": 195571,
+      "net_cop": 106389,
+      "table_rake_cop": 10293,
+      "sunk_before_last_hero_action_cop": 0
+    },
+    {
+      "hand": 32,
+      "position": "CO",
+      "opening_cop": 245100,
+      "initial_effective_cop": 245100,
+      "stack_bucket": "(20,30]",
+      "effective_bucket": "(20,30]",
+      "regime": "short_only",
+      "terminal_hero_street": "river",
+      "terminal_hero_action": "raise_to_140100",
+      "folded": false,
+      "showdown": false,
+      "cards": [
+        "Ac",
+        "Jh"
+      ],
+      "board": [
+        "Ad",
+        "7h",
+        "6d",
+        "2s",
+        "6s"
+      ],
+      "blinds_cop": 0,
+      "voluntary_paid_cop": 245100,
+      "visible_at_showdown": {},
+      "uncalled_refund_cop": 140100,
+      "contested_contribution_cop": 105000,
+      "winner_rake_cop": 11000,
+      "net_payout_cop": 209000,
+      "net_cop": 104000,
+      "table_rake_cop": 11000,
+      "sunk_before_last_hero_action_cop": 105000
+    }
+  ],
+  "allin_adjustments": [
+    {
+      "hand": 12,
+      "street": "turn",
+      "board": [
+        "5h",
+        "3h",
+        "6d",
+        "Kh"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Qc",
+          "7d"
+        ],
+        "1": [
+          "7h",
+          "Ac"
+        ],
+        "5": [
+          "Ah",
+          "6s"
+        ]
+      },
+      "runouts": 42,
+      "exact": true,
+      "eligible_net_pot_cop": 35625,
+      "expected_prorated_pot_share": 0.083334335839599,
+      "expected_award_cop": 2968.785714285714,
+      "realized_award_cop": 35625,
+      "runout_residual_cop": 32656.214285714286,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 21,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "9h",
+          "9c"
+        ],
+        "2": [
+          "Qd",
+          "Jh"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 204250,
+      "expected_prorated_pot_share": 0.53424072265625,
+      "expected_award_cop": 109118.66760253906,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -109118.66760253906,
+      "mc_se_cop": 1123.3335323602507
+    },
+    {
+      "hand": 30,
+      "street": "turn",
+      "board": [
+        "3d",
+        "7s",
+        "2s",
+        "4h"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ks",
+          "4d"
+        ],
+        "1": [
+          "8h",
+          "7d"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 245100,
+      "expected_prorated_pot_share": 0.11363636363636363,
+      "expected_award_cop": 27852.272727272728,
+      "realized_award_cop": 245100,
+      "runout_residual_cop": 217247.72727272726,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 37,
+      "street": "turn",
+      "board": [
+        "Qd",
+        "2h",
+        "Td",
+        "6h"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Qs",
+          "Ad"
+        ],
+        "1": [
+          "Ac",
+          "Jd"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 113715,
+      "expected_prorated_pot_share": 0.954545854268846,
+      "expected_award_cop": 108546.18181818182,
+      "realized_award_cop": 113715,
+      "runout_residual_cop": 5168.8181818181765,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 63,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ah",
+          "Kd"
+        ],
+        "2": [
+          "6d",
+          "Kh"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 105824,
+      "expected_prorated_pot_share": 0.759521484375,
+      "expected_award_cop": 80375.6015625,
+      "realized_award_cop": 105824,
+      "runout_residual_cop": 25448.3984375,
+      "mc_se_cop": 495.10323168062797
+    },
+    {
+      "hand": 84,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Jd",
+          "Kc"
+        ],
+        "1": [
+          "Kh",
+          "Qc"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 103341,
+      "expected_prorated_pot_share": 0.2604373099813361,
+      "expected_award_cop": 26913.85205078125,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -26913.85205078125,
+      "mc_se_cop": 480.6556172021597
+    },
+    {
+      "hand": 91,
+      "street": "flop",
+      "board": [
+        "9c",
+        "Qc",
+        "8h"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "8d",
+          "8c"
+        ],
+        "2": [
+          "Qd",
+          "9s"
+        ],
+        "5": [
+          "Th",
+          "Kd"
+        ]
+      },
+      "runouts": 903,
+      "exact": true,
+      "eligible_net_pot_cop": 121412,
+      "expected_prorated_pot_share": 0.6677740863787376,
+      "expected_award_cop": 81075.78737541528,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -81075.78737541528,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 94,
+      "street": "flop",
+      "board": [
+        "7c",
+        "2h",
+        "Jd"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Kc",
+          "Kh"
+        ],
+        "2": [
+          "Jh",
+          "9h"
+        ]
+      },
+      "runouts": 990,
+      "exact": true,
+      "eligible_net_pot_cop": 204250,
+      "expected_prorated_pot_share": 0.7646464646464646,
+      "expected_award_cop": 156179.0404040404,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -156179.0404040404,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 133,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ks",
+          "Kh"
+        ],
+        "2": [
+          "Ad",
+          "6d"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 195571,
+      "expected_prorated_pot_share": 0.669189441265696,
+      "expected_award_cop": 130874.04821777344,
+      "realized_award_cop": 195571,
+      "runout_residual_cop": 64696.95178222656,
+      "mc_se_cop": 1014.0507804001543
+    },
+    {
+      "hand": 160,
+      "street": "flop",
+      "board": [
+        "Ad",
+        "6s",
+        "Qd"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ts",
+          "Ah"
+        ],
+        "4": [
+          "Td",
+          "Ks"
+        ]
+      },
+      "runouts": 990,
+      "exact": true,
+      "eligible_net_pot_cop": 348310,
+      "expected_prorated_pot_share": 0.7944444444444444,
+      "expected_award_cop": 276712.94444444444,
+      "realized_award_cop": 348310,
+      "runout_residual_cop": 71597.05555555556,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 199,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ad",
+          "As"
+        ],
+        "3": [
+          "Jd",
+          "Kc"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 32395,
+      "expected_prorated_pot_share": 0.8763371588437162,
+      "expected_award_cop": 28388.942260742188,
+      "realized_award_cop": 1710,
+      "runout_residual_cop": -26678.942260742188,
+      "mc_se_cop": 113.68978276745813
+    },
+    {
+      "hand": 200,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "9d",
+          "Qd"
+        ],
+        "1": [
+          "Ad",
+          "Th"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 67688,
+      "expected_prorated_pot_share": 0.3836669921875,
+      "expected_award_cop": 25969.6513671875,
+      "realized_award_cop": 67688,
+      "runout_residual_cop": 41718.3486328125,
+      "mc_se_cop": 362.98258658260727
+    },
+    {
+      "hand": 203,
+      "street": "flop",
+      "board": [
+        "8c",
+        "Qs",
+        "Kc"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ad",
+          "Ks"
+        ],
+        "5": [
+          "8h",
+          "8d"
+        ]
+      },
+      "runouts": 990,
+      "exact": true,
+      "eligible_net_pot_cop": 787416,
+      "expected_prorated_pot_share": 0.03535353535353535,
+      "expected_award_cop": 27837.939393939392,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -27837.939393939392,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 216,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "2d",
+          "Qd"
+        ],
+        "1": [
+          "As",
+          "Kd"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 143404,
+      "expected_prorated_pot_share": 0.3380126953125,
+      "expected_award_cop": 48472.37255859375,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -48472.37255859375,
+      "mc_se_cop": 747.1667315916997
+    },
+    {
+      "hand": 219,
+      "street": "turn",
+      "board": [
+        "7c",
+        "Jh",
+        "8d",
+        "3d"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "8s",
+          "As"
+        ],
+        "1": [
+          "8h",
+          "Kd"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 46143,
+      "expected_prorated_pot_share": 0.9318181818181818,
+      "expected_award_cop": 42996.88636363636,
+      "realized_award_cop": 46143,
+      "runout_residual_cop": 3146.1136363636397,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 224,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Td",
+          "Qh"
+        ],
+        "5": [
+          "9h",
+          "Ac"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 73422,
+      "expected_prorated_pot_share": 0.430908203125,
+      "expected_award_cop": 31638.14208984375,
+      "realized_award_cop": 73422,
+      "runout_residual_cop": 41783.85791015625,
+      "mc_se_cop": 400.9357858264084
+    },
+    {
+      "hand": 234,
+      "street": "turn",
+      "board": [
+        "8h",
+        "2d",
+        "Js",
+        "Kd"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "As",
+          "8s"
+        ],
+        "5": [
+          "6d",
+          "Ks"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 127627,
+      "expected_prorated_pot_share": 0.11363636363636363,
+      "expected_award_cop": 14503.068181818182,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -14503.068181818182,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 249,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "6h",
+          "6s"
+        ],
+        "1": [
+          "Ts",
+          "Kd"
+        ],
+        "3": [
+          "Qd",
+          "Qh"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 282150,
+      "expected_prorated_pot_share": 0.2809831979505859,
+      "expected_award_cop": 79279.40930175781,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -79279.40930175781,
+      "mc_se_cop": 1138.0552992805988
+    },
+    {
+      "hand": 251,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Jd",
+          "6c"
+        ],
+        "2": [
+          "Ah",
+          "4d"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 11875,
+      "expected_prorated_pot_share": 0.6422120785361842,
+      "expected_award_cop": 7626.2684326171875,
+      "realized_award_cop": 11875,
+      "runout_residual_cop": 4248.7315673828125,
+      "mc_se_cop": 38.54723058305517
+    },
+    {
+      "hand": 255,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "9c",
+          "9h"
+        ],
+        "2": [
+          "5d",
+          "Kh"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 169812,
+      "expected_prorated_pot_share": 0.70538330078125,
+      "expected_award_cop": 119782.54907226562,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -119782.54907226562,
+      "mc_se_cop": 852.6399286576999
+    },
+    {
+      "hand": 284,
+      "street": "flop",
+      "board": [
+        "Js",
+        "2h",
+        "6h"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ac",
+          "Jh"
+        ],
+        "2": [
+          "Ts",
+          "Jc"
+        ]
+      },
+      "runouts": 990,
+      "exact": true,
+      "eligible_net_pot_cop": 176225,
+      "expected_prorated_pot_share": 0.8808080464167852,
+      "expected_award_cop": 155220.39797979797,
+      "realized_award_cop": 176225,
+      "runout_residual_cop": 21004.60202020203,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 286,
+      "street": "turn",
+      "board": [
+        "6s",
+        "4c",
+        "Ts",
+        "Jc"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Js",
+          "Qc"
+        ],
+        "2": [
+          "7c",
+          "Td"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 235600,
+      "expected_prorated_pot_share": 0.8863636363636364,
+      "expected_award_cop": 208827.27272727274,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -208827.27272727274,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 289,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Jc",
+          "Jh"
+        ],
+        "2": [
+          "Kd",
+          "Ks"
+        ],
+        "5": [
+          "Kc",
+          "Ah"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 132216,
+      "expected_prorated_pot_share": 0.18123372395833334,
+      "expected_award_cop": 23961.998046875,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -23961.998046875,
+      "mc_se_cop": 560.9461709703727
+    },
+    {
+      "hand": 291,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ad",
+          "Qc"
+        ],
+        "1": [
+          "4h",
+          "4d"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 204250,
+      "expected_prorated_pot_share": 0.45831298828125,
+      "expected_award_cop": 93610.42785644531,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -93610.42785644531,
+      "mc_se_cop": 1121.2196418216886
+    },
+    {
+      "hand": 296,
+      "street": "turn",
+      "board": [
+        "Js",
+        "9h",
+        "4c",
+        "3s"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Ts",
+          "Ad"
+        ],
+        "3": [
+          "Jc",
+          "Jh"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 166250,
+      "expected_prorated_pot_share": 0.0,
+      "expected_award_cop": 0,
+      "realized_award_cop": 0,
+      "runout_residual_cop": 0,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 311,
+      "street": "turn",
+      "board": [
+        "7h",
+        "5s",
+        "Kc",
+        "Th"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Qc",
+          "Kd"
+        ],
+        "2": [
+          "Ts",
+          "Jc"
+        ],
+        "3": [
+          "Qs",
+          "Ks"
+        ],
+        "4": [
+          "5h",
+          "5d"
+        ]
+      },
+      "runouts": 40,
+      "exact": true,
+      "eligible_net_pot_cop": 369355,
+      "expected_prorated_pot_share": 0.0,
+      "expected_award_cop": 0,
+      "realized_award_cop": 0,
+      "runout_residual_cop": 0,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 330,
+      "street": "turn",
+      "board": [
+        "3s",
+        "Js",
+        "9c",
+        "Tc"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "9s",
+          "7s"
+        ],
+        "2": [
+          "9h",
+          "As"
+        ],
+        "4": [
+          "Qh",
+          "Td"
+        ]
+      },
+      "runouts": 42,
+      "exact": true,
+      "eligible_net_pot_cop": 14250,
+      "expected_prorated_pot_share": 0.2619047619047619,
+      "expected_award_cop": 3732.1428571428573,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -3732.1428571428573,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 335,
+      "street": "flop",
+      "board": [
+        "6d",
+        "3s",
+        "Qh"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Kh",
+          "6s"
+        ],
+        "2": [
+          "Qc",
+          "8s"
+        ]
+      },
+      "runouts": 990,
+      "exact": true,
+      "eligible_net_pot_cop": 194750,
+      "expected_prorated_pot_share": 0.20202020202020204,
+      "expected_award_cop": 39343.43434343435,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -39343.43434343435,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 336,
+      "street": "flop",
+      "board": [
+        "Kc",
+        "4h",
+        "Qh"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Kd",
+          "As"
+        ],
+        "1": [
+          "Ah",
+          "7c"
+        ],
+        "5": [
+          "9c",
+          "Ks"
+        ]
+      },
+      "runouts": 903,
+      "exact": true,
+      "eligible_net_pot_cop": 294500,
+      "expected_prorated_pot_share": 0.8222591362126246,
+      "expected_award_cop": 242155.31561461795,
+      "realized_award_cop": 294500,
+      "runout_residual_cop": 52344.68438538205,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 338,
+      "street": "turn",
+      "board": [
+        "5c",
+        "Qs",
+        "6c",
+        "5s"
+      ],
+      "exposed_showdown_hands": {
+        "0": [
+          "Qc",
+          "Ts"
+        ],
+        "1": [
+          "Qh",
+          "Ac"
+        ]
+      },
+      "runouts": 44,
+      "exact": true,
+      "eligible_net_pot_cop": 220875,
+      "expected_prorated_pot_share": 0.10227288161753358,
+      "expected_award_cop": 22589.522727272728,
+      "realized_award_cop": 0,
+      "runout_residual_cop": -22589.522727272728,
+      "mc_se_cop": 0.0
+    },
+    {
+      "hand": 415,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "As",
+          "Ad"
+        ],
+        "5": [
+          "Tc",
+          "Td"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 1235610,
+      "expected_prorated_pot_share": 0.8055419921875,
+      "expected_award_cop": 995335.7409667969,
+      "realized_award_cop": 1235610,
+      "runout_residual_cop": 240274.25903320312,
+      "mc_se_cop": 5384.453351568858
+    },
+    {
+      "hand": 449,
+      "street": "preflop",
+      "board": [],
+      "exposed_showdown_hands": {
+        "0": [
+          "Tc",
+          "Qs"
+        ],
+        "5": [
+          "5c",
+          "5s"
+        ]
+      },
+      "runouts": 8192,
+      "exact": false,
+      "eligible_net_pot_cop": 23868,
+      "expected_prorated_pot_share": 0.483154296875,
+      "expected_award_cop": 11531.9267578125,
+      "realized_award_cop": 23868,
+      "runout_residual_cop": 12336.0732421875,
+      "mc_se_cop": 131.3670957194074
+    }
+  ],
+  "decision_replays": [
+    {
+      "hand": 53,
+      "seq": 12,
+      "selection_reason": "third largest loss; river call after flush completes",
+      "street": "river",
+      "hero_cards": [
+        "Td",
+        "Jh"
+      ],
+      "board": [
+        "2c",
+        "Jc",
+        "4s",
+        "9d",
+        "Ac"
+      ],
+      "position": "BB",
+      "sunk_cop": 97500,
+      "pot_cop": 354743,
+      "to_call_cop": 154743,
+      "remaining_stack_cop": 237940,
+      "recorded_action": "call",
+      "context": "postflop",
+      "historical_uniform_equity": 0.625,
+      "historical_net_pot_odds": 0.31971,
+      "range_conditioned_showdown_share": 0.16821,
+      "mc95_share": [
+        0.15203,
+        0.1844
+      ],
+      "hidden_draws": 2048,
+      "range_details": {
+        "original_combo_count": 990,
+        "effective_hand_combos": 155.1548626428894,
+        "rival_public_actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "action": "raise_to_22500"
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "action": "call"
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "action": "call"
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "action": "raise_to_154743"
+          }
+        ]
+      },
+      "actions": {
+        "fold": {
+          "from_decision_ev_cop": 0,
+          "delta_vs_historical_cop": 73325.94,
+          "paired_mc95_delta_cop": [
+            65493.09,
+            81158.79
+          ]
+        },
+        "call": {
+          "from_decision_ev_cop": -73325.94,
+          "delta_vs_historical_cop": 0,
+          "paired_mc95_delta_cop": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "hand": 94,
+      "seq": 8,
+      "selection_reason": "short-stack overpair facing a flop raise; all-in runout comparison",
+      "street": "flop",
+      "hero_cards": [
+        "Kc",
+        "Kh"
+      ],
+      "board": [
+        "7c",
+        "2h",
+        "Jd"
+      ],
+      "position": "UTG",
+      "sunk_cop": 47500,
+      "pot_cop": 165000,
+      "to_call_cop": 52500,
+      "remaining_stack_cop": 52500,
+      "recorded_action": "call",
+      "context": "postflop",
+      "historical_uniform_equity": 0.875,
+      "historical_net_pot_odds": 0.25704,
+      "range_conditioned_showdown_share": 0.7832,
+      "mc95_share": [
+        0.76537,
+        0.80104
+      ],
+      "hidden_draws": 2048,
+      "range_details": {
+        "original_combo_count": 1081,
+        "effective_hand_combos": 158.30212795091532,
+        "rival_public_actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "action": "call"
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "action": "raise_to_82500"
+          }
+        ]
+      },
+      "actions": {
+        "fold": {
+          "from_decision_ev_cop": 0,
+          "delta_vs_historical_cop": -107469.24,
+          "paired_mc95_delta_cop": [
+            -111112.67,
+            -103825.81
+          ]
+        },
+        "call": {
+          "from_decision_ev_cop": 107469.24,
+          "delta_vs_historical_cop": 0,
+          "paired_mc95_delta_cop": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "hand": 203,
+      "seq": 8,
+      "selection_reason": "second largest loss; deep flop facing a pot-sized bet",
+      "street": "flop",
+      "hero_cards": [
+        "Ad",
+        "Ks"
+      ],
+      "board": [
+        "8c",
+        "Qs",
+        "Kc"
+      ],
+      "position": "BB",
+      "sunk_cop": 40000,
+      "pot_cop": 180000,
+      "to_call_cop": 90000,
+      "remaining_stack_cop": 363708,
+      "recorded_action": "raise_to_360000",
+      "context": "legacy_deep",
+      "historical_uniform_equity": 0.81944,
+      "historical_net_pot_odds": 0.35088,
+      "range_conditioned_showdown_share": 0.69604,
+      "mc95_share": [
+        0.67665,
+        0.71544
+      ],
+      "hidden_draws": 2048,
+      "range_details": {
+        "original_combo_count": 1081,
+        "effective_hand_combos": 243.33350597093323,
+        "rival_public_actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "action": "raise_to_40000"
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "action": "raise_to_90000"
+          }
+        ]
+      },
+      "actions": {
+        "fold": {
+          "from_decision_ev_cop": 0,
+          "delta_vs_historical_cop": -181797.47,
+          "paired_mc95_delta_cop": [
+            -196911.38,
+            -166683.57
+          ]
+        },
+        "call": {
+          "from_decision_ev_cop": 175666.3,
+          "delta_vs_historical_cop": -6131.18,
+          "paired_mc95_delta_cop": [
+            -8954.56,
+            -3307.8
+          ]
+        },
+        "raise_to_360000": {
+          "from_decision_ev_cop": 181797.47,
+          "delta_vs_historical_cop": 0,
+          "paired_mc95_delta_cop": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "hand": 461,
+      "seq": 16,
+      "selection_reason": "largest loss; deep river re-raise with top pair",
+      "street": "river",
+      "hero_cards": [
+        "Ad",
+        "Qc"
+      ],
+      "board": [
+        "3s",
+        "4c",
+        "3h",
+        "9s",
+        "As"
+      ],
+      "position": "BB",
+      "sunk_cop": 167500,
+      "pot_cop": 540000,
+      "to_call_cop": 180000,
+      "remaining_stack_cop": 1407916,
+      "recorded_action": "raise_to_630000",
+      "context": "legacy_deep",
+      "historical_uniform_equity": 0.90278,
+      "historical_net_pot_odds": 0.26087,
+      "range_conditioned_showdown_share": 0.21558,
+      "mc95_share": [
+        0.19782,
+        0.23333
+      ],
+      "hidden_draws": 2048,
+      "range_details": {
+        "original_combo_count": 990,
+        "effective_hand_combos": 45.64713538593633,
+        "rival_public_actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "action": "call"
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "action": "raise_to_22500"
+          },
+          {
+            "seq": 12,
+            "street": "turn",
+            "action": "raise_to_45000"
+          },
+          {
+            "seq": 15,
+            "street": "river",
+            "action": "raise_to_270000"
+          }
+        ]
+      },
+      "actions": {
+        "fold": {
+          "from_decision_ev_cop": 0,
+          "delta_vs_historical_cop": 515529.79,
+          "paired_mc95_delta_cop": [
+            475938.86,
+            555120.71
+          ]
+        },
+        "call": {
+          "from_decision_ev_cop": -31252.44,
+          "delta_vs_historical_cop": 484277.34,
+          "paired_mc95_delta_cop": [
+            455616.34,
+            512938.35
+          ]
+        },
+        "raise_to_630000": {
+          "from_decision_ev_cop": -515529.79,
+          "delta_vs_historical_cop": 0,
+          "paired_mc95_delta_cop": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "assumed_preflop_range_coverage": {
+    "decisions": 132,
+    "hands": 131,
+    "outside": 44,
+    "unique_aggressions": 132,
+    "unique_aggressions_outside": 44,
+    "by_assumed_range": {
+      "early": {
+        "decisions": 24,
+        "outside": 5
+      },
+      "four_bet": {
+        "decisions": 2,
+        "outside": 1
+      },
+      "late": {
+        "decisions": 33,
+        "outside": 5
+      },
+      "middle": {
+        "decisions": 45,
+        "outside": 15
+      },
+      "strong": {
+        "decisions": 9,
+        "outside": 7
+      },
+      "tight_jam": {
+        "decisions": 3,
+        "outside": 2
+      },
+      "wide_jam": {
+        "decisions": 16,
+        "outside": 9
+      }
+    }
+  },
+  "historical_api_calls": 9,
+  "new_api_calls": 0,
+  "new_usd": 0,
+  "method": [
+    "Exact action-by-action, pot, legal menu, stack, board, refund and settlement reproduction from the original simulated seed and trace. Both arms took identical actions. Net = net pot award minus contested contribution; forced blinds and voluntary investments are counted separately. The hero's winner-side rake incidence is the loss of that seat's award in a no-fee settlement of the same pot, with all actions fixed. Earlier contributions are sunk at each diagnostic decision.",
+    "The terminal hero street is the street of its own last action, even if chips settled later. Effective opening stack is the smaller of hero's funded stack and the deepest opponent before folds; the actual policy can switch depth regimes as opponents leave.",
+    "Preflop coverage is an offline simulator-only audit of the actual last aggressor's private holding versus the historical rule's assumed range at each range-based decision. An outside hand was assigned zero probability in that equity calculation. Counts measure range support, not win rate; choices and branches never receive the original hidden hand.",
+    "Compute showdown-adjusted luck only where betting closed before river, the hero remained eligible and no further betting occurred. Condition retrospectively on all live showdown hands and the public board at closure. Uniform future cards omit only these visible cards; folded cards and earlier burns remain unknown. Enumerate turn/river completions exactly; sample 8,192 preflop completions per lock using independent seeds. Exact rake, side pots, ties and odd chips follow engine settlement. This adjustment does not remove variation in dealt hands, coolers, opponent decisions or play after a non-closing all-in.",
+    "Decision examples were selected AFTER observing losses. Branches keep only the hero's hole cards, board and public betting situation. They discard and resample all other private cards and future runouts, including folded hands. Opponent posterior uses all their prior observed actions with the exact sizes, eight policy noise replicates per hand/individual and a 5% uniform action lapse. A uniform prior on five anonymous synthetic families uses two unseen individuals per family. Folded seat actions enter the public pot and prices, not their private-card likelihoods. No actual opponent identity or showdown holding enters the action evaluation.",
+    "Alternative first moves use identical opponent, hidden cards, future board and policy noise per trial. Subsequent hero actions follow the frozen local policy. From-decision EV excludes sunk chips and includes real table fee rules. Pointwise paired Monte Carlo intervals measure uncertainty from 2,048 random completions; family priors, limited simulations in action-likelihood estimates and selection of diagnostic losses are outside them. The per-hand results and the all-in luck adjustment cannot be added as independent causal contributions."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "config": {
+    "hands": 500,
+    "seed": 2811202602,
+    "currency": "COP",
+    "seats": 6,
+    "hero": 0,
+    "small_blind": 5000,
+    "big_blind": 10000,
+    "opening_stacks": [
+      100000,
+      200000,
+      300000,
+      150000,
+      250000,
+      100000
+    ],
+    "rebuy_amounts": [
+      100000,
+      200000,
+      300000,
+      150000,
+      250000,
+      100000
+    ],
+    "max_buy_in": 300000,
+    "rake_bps": 500,
+    "rake_cap": 30000,
+    "styles": [
+      "jev",
+      "tight_aggressive",
+      "loose_passive",
+      "loose_aggressive",
+      "tight_aggressive",
+      "loose_passive"
+    ],
+    "policy_sha256": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4",
+    "simulation_sha256": "73b53f2179bef0955a4a7f306acf714a3f69b53e16c1ab7182c8a378646f5c24"
+  },
+  "usage": {
+    "calls": 893,
+    "input_tokens": 857495,
+    "output_tokens": 70924,
+    "known_usd": 0.03601479,
+    "committed_usd": 0.038767302,
+    "unknown_usage": 1,
+    "max_usd": 0.1,
+    "successes": 892
+  },
+  "result": {
+    "hands": 500,
+    "net_cop": -919750,
+    "bb100": -18.395,
+    "rebuys": 11,
+    "raises": 0,
+    "opportunities": 859,
+    "decisions": 892,
+    "ending_stack": 280250
+  },
+  "control": {
+    "hands": 500,
+    "net_cop": 2775083,
+    "bb100": 55.50166,
+    "rebuys": 3,
+    "raises": 92,
+    "opportunities": 709,
+    "decisions": 732,
+    "ending_stack": 3175083
+  }
+}

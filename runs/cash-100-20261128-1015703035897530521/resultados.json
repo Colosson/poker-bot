@@ -1,0 +1,6179 @@
+{
+  "seed": 1015703035897530521,
+  "completed_deals": 100,
+  "api_calls": 0,
+  "cost_usd": 0,
+  "seats": 6,
+  "small_blind": 5000,
+  "big_blind": 10000,
+  "entry": 100000,
+  "max_entry": 300000,
+  "rebuy_on_bust": 100000,
+  "rake_percent": 5,
+  "rake_cap_bb": 3,
+  "players": [
+    "selective_aggressive",
+    "tight_passive",
+    "calling_station",
+    "erratic_aggressive",
+    "loose_passive"
+  ],
+  "fingerprint": {
+    "files": {
+      "experiments/tuned_validation.py": "652b4a369d11ef0e00962ce7f40159b84c7a9c44e314306560276817ca344986",
+      "runs/ajuste-cash-20261128/prerregistro-validacion.json": "db1def59404b8108e6b0334244beeab89f0b35bbe442884b8c8047bcaa1c5b9f",
+      "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+      "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+      "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+      "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+      "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+      "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+      "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+      "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781",
+      "tuned_policy.py": "83658785a0089b86a434ece042b7ccfbdad29e3b455639110081ed1b649d956b",
+      "tuned_frequencies.json": "7c677e24a72999c73ba967a080bce0bf582b2b56ddd7d576551a07829ce303c7",
+      "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+      "value_sizing_parameters.json": "fc2fbd0d81e8b83585e93554e6450893a1b2e0081fc6457f8859d0704881f77e"
+    },
+    "evaluation_engine": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4"
+  },
+  "summary": {
+    "control": {
+      "hands": 100,
+      "hero_turns": 144,
+      "starting_cop": 100000,
+      "ending_cop": 103000,
+      "total_invested_cop": 400000,
+      "rebuys": 3,
+      "net_cop": -297000,
+      "bb100": -29.7,
+      "table_rake_cop": 660827,
+      "vpip_pct": 14.000000000000002,
+      "pfr_pct": 8.0,
+      "own_state_decisions_changed": 0,
+      "own_state_hands_with_changes": 0,
+      "own_state_change_reasons": {}
+    },
+    "candidate": {
+      "hands": 100,
+      "hero_turns": 151,
+      "starting_cop": 100000,
+      "ending_cop": 858458,
+      "total_invested_cop": 300000,
+      "rebuys": 2,
+      "net_cop": 558458,
+      "bb100": 55.8458,
+      "table_rake_cop": 643197,
+      "vpip_pct": 17.0,
+      "pfr_pct": 14.000000000000002,
+      "own_state_decisions_changed": 14,
+      "own_state_hands_with_changes": 12,
+      "own_state_change_reasons": {
+        "raise_lacks_worse_callers": 2,
+        "deep_positional_ranges": 9,
+        "price_vs_betting_range": 3
+      }
+    }
+  },
+  "decisions_changed_on_candidate_trajectory": [
+    {
+      "hand": 23,
+      "seq": 12,
+      "street": "turn",
+      "position": "BB",
+      "cards": [
+        "2h",
+        "9s"
+      ],
+      "board": [
+        "4c",
+        "4d",
+        "3h",
+        "9h"
+      ],
+      "pot": 52500,
+      "to_call": 17500,
+      "before": "raise_to_52500",
+      "after": "call",
+      "reason": "raise_lacks_worse_callers",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 66,
+      "seq": 11,
+      "street": "flop",
+      "position": "SB",
+      "cards": [
+        "Jh",
+        "8c"
+      ],
+      "board": [
+        "Tc",
+        "4c",
+        "8s"
+      ],
+      "pot": 100000,
+      "to_call": 25000,
+      "before": "raise_to_87500",
+      "after": "call",
+      "reason": "raise_lacks_worse_callers",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 70,
+      "seq": 0,
+      "street": "preflop",
+      "position": "UTG",
+      "cards": [
+        "Qc",
+        "Kh"
+      ],
+      "board": [],
+      "pot": 15000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_22500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 71,
+      "seq": 5,
+      "street": "preflop",
+      "position": "BB",
+      "cards": [
+        "Th",
+        "Ks"
+      ],
+      "board": [],
+      "pot": 44625,
+      "to_call": 14875,
+      "before": "raise_to_54625",
+      "after": "fold",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 75,
+      "seq": 1,
+      "street": "preflop",
+      "position": "HJ",
+      "cards": [
+        "Kd",
+        "Ac"
+      ],
+      "board": [],
+      "pot": 15000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_22500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 76,
+      "seq": 0,
+      "street": "preflop",
+      "position": "UTG",
+      "cards": [
+        "5s",
+        "As"
+      ],
+      "board": [],
+      "pot": 15000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_22500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 81,
+      "seq": 1,
+      "street": "preflop",
+      "position": "HJ",
+      "cards": [
+        "Js",
+        "As"
+      ],
+      "board": [],
+      "pot": 15000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_22500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 83,
+      "seq": 5,
+      "street": "preflop",
+      "position": "BB",
+      "cards": [
+        "Qs",
+        "Tc"
+      ],
+      "board": [],
+      "pot": 77500,
+      "to_call": 12500,
+      "before": "call",
+      "after": "fold",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 84,
+      "seq": 4,
+      "street": "preflop",
+      "position": "SB",
+      "cards": [
+        "Ah",
+        "8h"
+      ],
+      "board": [],
+      "pot": 35000,
+      "to_call": 5000,
+      "before": "call",
+      "after": "raise_to_50000",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 88,
+      "seq": 0,
+      "street": "preflop",
+      "position": "UTG",
+      "cards": [
+        "Jh",
+        "Qc"
+      ],
+      "board": [],
+      "pot": 15000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_22500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 88,
+      "seq": 11,
+      "street": "river",
+      "position": "UTG",
+      "cards": [
+        "Jh",
+        "Qc"
+      ],
+      "board": [
+        "9s",
+        "5s",
+        "Kh",
+        "7h",
+        "7d"
+      ],
+      "pot": 75000,
+      "to_call": 25000,
+      "before": "call",
+      "after": "fold",
+      "reason": "price_vs_betting_range",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 89,
+      "seq": 11,
+      "street": "turn",
+      "position": "BB",
+      "cards": [
+        "3s",
+        "5s"
+      ],
+      "board": [
+        "Kd",
+        "5h",
+        "6s",
+        "Ac"
+      ],
+      "pot": 75000,
+      "to_call": 25000,
+      "before": "call",
+      "after": "fold",
+      "reason": "price_vs_betting_range",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 91,
+      "seq": 3,
+      "street": "preflop",
+      "position": "BTN",
+      "cards": [
+        "8s",
+        "Jh"
+      ],
+      "board": [],
+      "pot": 25000,
+      "to_call": 10000,
+      "before": "fold",
+      "after": "raise_to_27500",
+      "reason": "deep_positional_ranges",
+      "size_changed": false,
+      "size_target": null
+    },
+    {
+      "hand": 91,
+      "seq": 8,
+      "street": "flop",
+      "position": "BTN",
+      "cards": [
+        "8s",
+        "Jh"
+      ],
+      "board": [
+        "As",
+        "Td",
+        "4d"
+      ],
+      "pot": 105000,
+      "to_call": 35000,
+      "before": "call",
+      "after": "fold",
+      "reason": "price_vs_betting_range",
+      "size_changed": false,
+      "size_target": null
+    }
+  ],
+  "sizing_changed_on_executed_bets": 0,
+  "records": [
+    {
+      "hand": 1,
+      "cards": [
+        "Ts",
+        "Qs"
+      ],
+      "deal_sha256": "82ab59c6edc8bc19b4cf10d2614dd1345bdd43297adbe90161bb88fef88fde9e",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Kc",
+          "2s",
+          "Kh",
+          "Jh",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Kc",
+          "2s",
+          "Kh",
+          "Jh",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 2,
+      "cards": [
+        "9h",
+        "Th"
+      ],
+      "deal_sha256": "0536aec283136ddb1ef06d7483394bfe9b644f9c9d51eb8a659597c8483704ca",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Kd",
+          "Kc",
+          "Ts",
+          "7h",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Kd",
+          "Kc",
+          "Ts",
+          "7h",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 3,
+      "cards": [
+        "Ac",
+        "4d"
+      ],
+      "deal_sha256": "1400a6b40516cae26706ab7a1fdbb995441a37b858ad30d433dd94dda4bce558",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 4,
+      "cards": [
+        "Ts",
+        "Jd"
+      ],
+      "deal_sha256": "7b803ffd1dcfadf3c258ac8d599e359c84e754172a1acdf2796f0eb05c619ed1",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Ad",
+          "Jh",
+          "Ac",
+          "5s",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Ad",
+          "Jh",
+          "Ac",
+          "5s",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 5,
+      "cards": [
+        "5d",
+        "4d"
+      ],
+      "deal_sha256": "02b434ec6b2363c7031a38354ece754b2e0dffc584b727859b5169388b5a2456",
+      "control": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -10000,
+        "board": [
+          "Th",
+          "6h",
+          "Qc"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -10000,
+        "board": [
+          "Th",
+          "6h",
+          "Qc"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 6,
+      "cards": [
+        "9d",
+        "Jd"
+      ],
+      "deal_sha256": "3e4fde9ce19f4cedcbddc139b48f31118d6eefa8b899848695be747bd816f267",
+      "control": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -15000,
+        "board": [
+          "7c",
+          "7s",
+          "Kh",
+          "Ts",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -15000,
+        "board": [
+          "7c",
+          "7s",
+          "Kh",
+          "Ts",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 7,
+      "cards": [
+        "6c",
+        "6s"
+      ],
+      "deal_sha256": "9ef4a54c9fa75eda3cb1d3162f3385f7a0e65a4b18c9ce8719b232d52b70cc43",
+      "control": {
+        "opening": 85000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 15000,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_85000",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 15000,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_85000",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 8,
+      "cards": [
+        "Jc",
+        "3d"
+      ],
+      "deal_sha256": "b68cb62d44a96ee29ae3209d896b513e1fcd070904c8e307cbd3dd8150bb5db7",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 9,
+      "cards": [
+        "7s",
+        "6s"
+      ],
+      "deal_sha256": "69ce0af46dc69cd82a6e71d14c4bbd0dbda706d079a21c54792fe023316f2336",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Qc",
+          "Td",
+          "6c",
+          "2c",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Qc",
+          "Td",
+          "6c",
+          "2c",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 10,
+      "cards": [
+        "4h",
+        "3c"
+      ],
+      "deal_sha256": "276a5dc49c3911ed240ddaa71d7cdcb25a5d83ba1b12dccba36fedfba75aa5ed",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Ts",
+          "8c",
+          "Ad",
+          "2h",
+          "Qd"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 0,
+        "board": [
+          "Ts",
+          "8c",
+          "Ad",
+          "2h",
+          "Qd"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 11,
+      "cards": [
+        "7h",
+        "6s"
+      ],
+      "deal_sha256": "03feee8509efc3caa328891096bb351d17029184df4f7ba7889aaae7d511bff9",
+      "control": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -10000,
+        "board": [
+          "5c",
+          "Ks",
+          "Kd",
+          "2s",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 10,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -10000,
+        "board": [
+          "5c",
+          "Ks",
+          "Kd",
+          "2s",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 10,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 12,
+      "cards": [
+        "5c",
+        "6c"
+      ],
+      "deal_sha256": "00a1be3347e5029cd38b7aee8e50c412c139e0a69043401663650b9abea486da",
+      "control": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -15000,
+        "board": [
+          "7s",
+          "Qs",
+          "4d",
+          "2c",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 27500,
+            "pot": 67500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -15000,
+        "board": [
+          "7s",
+          "Qs",
+          "4d",
+          "2c",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 27500,
+            "pot": 67500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 13,
+      "cards": [
+        "6d",
+        "5s"
+      ],
+      "deal_sha256": "02913f4e0ef9122a012d58f0b0dd4b10ff7b77b2e235e7cfbb4474dd227f35b7",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "8d",
+          "3h",
+          "Ah",
+          "Tc",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "8d",
+          "3h",
+          "Ah",
+          "Tc",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 14,
+      "cards": [
+        "2d",
+        "Qd"
+      ],
+      "deal_sha256": "ed97cab6aae0956b4fea6656a52a16d81546adb540e63c723d86c6f9046ad6be",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Ks",
+          "Td",
+          "8s",
+          "4c",
+          "5s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Ks",
+          "Td",
+          "8s",
+          "4c",
+          "5s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 15,
+      "cards": [
+        "Ks",
+        "8h"
+      ],
+      "deal_sha256": "b3cd26ddaa90707c6ae298c15524b8efc8ca513e9c0fc0d8f46d3f43fb7b11e7",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Qh",
+          "9h",
+          "Ac",
+          "2d",
+          "9c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Qh",
+          "9h",
+          "Ac",
+          "2d",
+          "9c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 16,
+      "cards": [
+        "3s",
+        "6d"
+      ],
+      "deal_sha256": "b7849397294ec674cb003bd6c74665f2d1e449fd50f2a51e358b1ea682ef8d3f",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Ts",
+          "9h",
+          "4c",
+          "4d",
+          "Jh"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -15000,
+        "board": [
+          "Ts",
+          "9h",
+          "4c",
+          "4d",
+          "Jh"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 17,
+      "cards": [
+        "2d",
+        "6d"
+      ],
+      "deal_sha256": "22252898418405b5656afd4b5c7db6d6f903a53ac0bab99fbcad4fa224bed8f3",
+      "control": {
+        "opening": 85000,
+        "ending": 75000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -25000,
+        "board": [
+          "5s",
+          "9s",
+          "Qc",
+          "6s",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 17500,
+            "pot": 75000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 75000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -25000,
+        "board": [
+          "5s",
+          "9s",
+          "Qc",
+          "6s",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 17500,
+            "pot": 75000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 18,
+      "cards": [
+        "3d",
+        "7h"
+      ],
+      "deal_sha256": "89251beeed5cd50b07e75748d763ddb930b55c4f5ea1983930ba6104d6d1c54d",
+      "control": {
+        "opening": 75000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 75000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 19,
+      "cards": [
+        "5s",
+        "Ts"
+      ],
+      "deal_sha256": "409ec41d4423a56ca0bd4ba082187dc809fd4ec2fc3ad8b75299619873716704",
+      "control": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 20,
+      "cards": [
+        "6d",
+        "Kc"
+      ],
+      "deal_sha256": "23bd49d9a78be8c40a4116084f0c11d724e7011ce53ea7aebef0c105594c28a0",
+      "control": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 21,
+      "cards": [
+        "5s",
+        "4d"
+      ],
+      "deal_sha256": "fd2b5d856771310aed88ea025b75113188cde79fa3b2ce434c6f079287594cbb",
+      "control": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [
+          "6c",
+          "Ks",
+          "9h",
+          "2d",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [
+          "6c",
+          "Ks",
+          "9h",
+          "2d",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 22,
+      "cards": [
+        "8d",
+        "3h"
+      ],
+      "deal_sha256": "7494bcfce6c6fa53076f5a3f37e2b477a13a844f13be77c87d927773ea37699c",
+      "control": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [
+          "Ac",
+          "Qc",
+          "Qh",
+          "2c",
+          "5d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 70000,
+        "ending": 70000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -30000,
+        "board": [
+          "Ac",
+          "Qc",
+          "Qh",
+          "2c",
+          "5d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 23,
+      "cards": [
+        "2h",
+        "9s"
+      ],
+      "deal_sha256": "142d3ff0d63713e9307490f32d6a48ddb40601976caded10ce17c669ac6f581c",
+      "control": {
+        "opening": 70000,
+        "ending": 0,
+        "rebuy": 0,
+        "net": -70000,
+        "cumulative": -100000,
+        "board": [
+          "4c",
+          "4d",
+          "3h",
+          "9h",
+          "7h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 12,
+            "street": "turn",
+            "chosen": "raise_to_52500",
+            "to_call": 17500,
+            "pot": 52500
+          },
+          {
+            "seq": 14,
+            "street": "turn",
+            "chosen": "call",
+            "to_call": 7500,
+            "pot": 175000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 70000,
+        "ending": 0,
+        "rebuy": 0,
+        "net": -70000,
+        "cumulative": -100000,
+        "board": [
+          "4c",
+          "4d",
+          "3h",
+          "9h",
+          "7h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 35000
+          },
+          {
+            "seq": 12,
+            "street": "turn",
+            "chosen": "call",
+            "to_call": 17500,
+            "pot": 52500
+          },
+          {
+            "seq": 13,
+            "street": "river",
+            "chosen": "raise_to_42500",
+            "to_call": 0,
+            "pot": 70000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 24,
+      "cards": [
+        "7s",
+        "Ks"
+      ],
+      "deal_sha256": "77e7d59f06bd0a4c20acf6bb3ae1cb1c3c0e526c4ede1439dc800345c43735b8",
+      "control": {
+        "opening": 100000,
+        "ending": 95000,
+        "rebuy": 100000,
+        "net": -5000,
+        "cumulative": -105000,
+        "board": [
+          "8c",
+          "Jc",
+          "4s",
+          "Kd",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 62500,
+            "pot": 120000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 95000,
+        "rebuy": 100000,
+        "net": -5000,
+        "cumulative": -105000,
+        "board": [
+          "8c",
+          "Jc",
+          "4s",
+          "Kd",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 62500,
+            "pot": 120000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 25,
+      "cards": [
+        "6s",
+        "Th"
+      ],
+      "deal_sha256": "c61c4ff8cfbb2b6c0d74bf57d9dc43034ae09a15fe0708be82b734e889b2bae0",
+      "control": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [
+          "8s",
+          "3s",
+          "Kd",
+          "Ts",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [
+          "8s",
+          "3s",
+          "Kd",
+          "Ts",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 26,
+      "cards": [
+        "Qc",
+        "2h"
+      ],
+      "deal_sha256": "fb74625c2abdf0da0c3b05c19eaab61940398e9558cf1ff58759d57de717f931",
+      "control": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 27,
+      "cards": [
+        "3c",
+        "6s"
+      ],
+      "deal_sha256": "a1b16349fba60d31033e4a1ace100ff02c0c375a9b1cff201ad1d561d20a69fb",
+      "control": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [
+          "5h",
+          "Qs",
+          "Ts",
+          "6d",
+          "6c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 95000,
+        "ending": 95000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -105000,
+        "board": [
+          "5h",
+          "Qs",
+          "Ts",
+          "6d",
+          "6c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 28,
+      "cards": [
+        "As",
+        "8s"
+      ],
+      "deal_sha256": "8acf6623ed089d96576f64097f71a739515111473a5700a5592738da15c26998",
+      "control": {
+        "opening": 95000,
+        "ending": 75000,
+        "rebuy": 0,
+        "net": -20000,
+        "cumulative": -125000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_20000",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 6,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 70000,
+            "pot": 140000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 95000,
+        "ending": 75000,
+        "rebuy": 0,
+        "net": -20000,
+        "cumulative": -125000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_20000",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 6,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 70000,
+            "pot": 140000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 29,
+      "cards": [
+        "2s",
+        "Jd"
+      ],
+      "deal_sha256": "d3a347821956317236931a761e72f879f4cf8fd58c98ca67a7e5251407e2cdb4",
+      "control": {
+        "opening": 75000,
+        "ending": 65000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -135000,
+        "board": [
+          "6d",
+          "4h",
+          "4c",
+          "Qd",
+          "9s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 60000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 75000,
+        "ending": 65000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -135000,
+        "board": [
+          "6d",
+          "4h",
+          "4c",
+          "Qd",
+          "9s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 60000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 30,
+      "cards": [
+        "9h",
+        "5h"
+      ],
+      "deal_sha256": "0d3dfee139f30a6ebab613489258415f346664c54e0332128aa06a9009d1931f",
+      "control": {
+        "opening": 65000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -140000,
+        "board": [
+          "7c",
+          "4c",
+          "8c",
+          "3d",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 65000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -140000,
+        "board": [
+          "7c",
+          "4c",
+          "8c",
+          "3d",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 31,
+      "cards": [
+        "Ad",
+        "5h"
+      ],
+      "deal_sha256": "827cb94cb826a6be8bd22867fbc63880d45bb04ca5ead07df01aad186ca23c84",
+      "control": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "Kc",
+          "Qd",
+          "8s",
+          "5d",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22750,
+            "pot": 47750
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "Kc",
+          "Qd",
+          "8s",
+          "5d",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22750,
+            "pot": 47750
+          }
+        ]
+      }
+    },
+    {
+      "hand": 32,
+      "cards": [
+        "2c",
+        "9h"
+      ],
+      "deal_sha256": "1bd5367f7e0de98e6e83246c3c7bfe7ff97786f0f4e491b65b2c40a075b2e842",
+      "control": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "4c",
+          "3c",
+          "2s",
+          "3d",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "4c",
+          "3c",
+          "2s",
+          "3d",
+          "Kc"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 33,
+      "cards": [
+        "Ad",
+        "4c"
+      ],
+      "deal_sha256": "6a5048eb50a6fc99c1e13f029d2a738f36bb4fb692d5b3a8dd28b3f14c20b00a",
+      "control": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "As",
+          "2s",
+          "Jh",
+          "Kd",
+          "Ks"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [
+          "As",
+          "2s",
+          "Jh",
+          "Kd",
+          "Ks"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 34,
+      "cards": [
+        "6h",
+        "Tc"
+      ],
+      "deal_sha256": "03543748d8863a66d63e01980d163fb5610cadc448f452d5a82b74f1bce3f386",
+      "control": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 60000,
+        "ending": 60000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -140000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 35,
+      "cards": [
+        "2d",
+        "5s"
+      ],
+      "deal_sha256": "3a65a156d23acdff6b6ec7f2bad6ca9d2d32554c83a948da8015dfadaddd4a31",
+      "control": {
+        "opening": 60000,
+        "ending": 50000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -150000,
+        "board": [
+          "Ad",
+          "5h",
+          "8h",
+          "Qh",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 40000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "fold",
+            "to_call": 20000,
+            "pot": 60000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 60000,
+        "ending": 50000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -150000,
+        "board": [
+          "Ad",
+          "5h",
+          "8h",
+          "Qh",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 40000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "fold",
+            "to_call": 20000,
+            "pot": 60000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 36,
+      "cards": [
+        "7h",
+        "Kd"
+      ],
+      "deal_sha256": "f4e05333af1bc041d42fdd19c9f4a5901f264905812c05177c7112ae20b53bbc",
+      "control": {
+        "opening": 50000,
+        "ending": 45000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -155000,
+        "board": [
+          "Jd",
+          "9s",
+          "2s",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 80000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 50000,
+        "ending": 45000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -155000,
+        "board": [
+          "Jd",
+          "9s",
+          "2s",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 80000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 37,
+      "cards": [
+        "7c",
+        "5d"
+      ],
+      "deal_sha256": "b01fa801e174eb8f5adc401b1c135eca20f0efe44c6e6a35cbb7b2ac2d4add0c",
+      "control": {
+        "opening": 45000,
+        "ending": 45000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -155000,
+        "board": [
+          "Ac",
+          "Js",
+          "7s",
+          "2d",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 45000,
+        "ending": 45000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -155000,
+        "board": [
+          "Ac",
+          "Js",
+          "7s",
+          "2d",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 38,
+      "cards": [
+        "Kd",
+        "Qh"
+      ],
+      "deal_sha256": "4980ee21de1b5e84c3905c8466b19b70bc075fb38aec546d60000467d06128c5",
+      "control": {
+        "opening": 45000,
+        "ending": 0,
+        "rebuy": 0,
+        "net": -45000,
+        "cumulative": -200000,
+        "board": [
+          "7h",
+          "4s",
+          "2d",
+          "7d",
+          "Js"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "raise_to_45000",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 45000,
+        "ending": 0,
+        "rebuy": 0,
+        "net": -45000,
+        "cumulative": -200000,
+        "board": [
+          "7h",
+          "4s",
+          "2d",
+          "7d",
+          "Js"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "raise_to_45000",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 39,
+      "cards": [
+        "5c",
+        "3s"
+      ],
+      "deal_sha256": "52ae85bba8ec713e5e10b0b9f92cedd16db29b59deddcca97ee699b0e1ba8e85",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 100000,
+        "net": 0,
+        "cumulative": -200000,
+        "board": [
+          "4s",
+          "9h",
+          "6d",
+          "9d",
+          "3d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 13750
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 100000,
+        "net": 0,
+        "cumulative": -200000,
+        "board": [
+          "4s",
+          "9h",
+          "6d",
+          "9d",
+          "3d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 13750
+          }
+        ]
+      }
+    },
+    {
+      "hand": 40,
+      "cards": [
+        "6d",
+        "7c"
+      ],
+      "deal_sha256": "463dc496d1376cd679734cc2df9644d1b37a7d43a8ea182aac309cbeb57838cb",
+      "control": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -200000,
+        "board": [
+          "Qc",
+          "Jc",
+          "5s",
+          "7h",
+          "As"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 100000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -200000,
+        "board": [
+          "Qc",
+          "Jc",
+          "5s",
+          "7h",
+          "As"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 41,
+      "cards": [
+        "5h",
+        "Jc"
+      ],
+      "deal_sha256": "4b93e3188683af2ac3d2a3e75b9f1930942d78df88402a35446b9893f1160145",
+      "control": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -210000,
+        "board": [
+          "Jd",
+          "9c",
+          "Qc",
+          "Ts",
+          "9d"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 72500,
+            "pot": 197500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 100000,
+        "ending": 90000,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -210000,
+        "board": [
+          "Jd",
+          "9c",
+          "Qc",
+          "Ts",
+          "9d"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 72500,
+            "pot": 197500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 42,
+      "cards": [
+        "Qd",
+        "8h"
+      ],
+      "deal_sha256": "51b7cfc6ea68e8b62453987f8468649b037c452e92423bac6f5096ff7f95987e",
+      "control": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -215000,
+        "board": [
+          "4s",
+          "9c",
+          "8s",
+          "3h",
+          "8c"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 80000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 90000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -215000,
+        "board": [
+          "4s",
+          "9c",
+          "8s",
+          "3h",
+          "8c"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 80000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 43,
+      "cards": [
+        "Kd",
+        "2c"
+      ],
+      "deal_sha256": "05e3de10bd3d8af5c27cb0ccd8fbf782a5de3a61ab0499b099bc4bc7c8d40a42",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "Qc",
+          "6c",
+          "3c",
+          "7c",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "Qc",
+          "6c",
+          "3c",
+          "7c",
+          "4h"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 44,
+      "cards": [
+        "5s",
+        "3h"
+      ],
+      "deal_sha256": "f944b761b36710bedc7e968fabb07b384ed7fa82eaafe3c6424da7beafc7ed2d",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "Jc",
+          "Kh",
+          "8h",
+          "Th",
+          "6d"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "Jc",
+          "Kh",
+          "8h",
+          "Th",
+          "6d"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 45,
+      "cards": [
+        "8s",
+        "Ad"
+      ],
+      "deal_sha256": "1c3d0fc89aa6f23cd24de94783ad29726326f3589c7ea701278e3c310e91db56",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "4h",
+          "9c",
+          "Jh",
+          "Td",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "4h",
+          "9c",
+          "Jh",
+          "Td",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 46,
+      "cards": [
+        "As",
+        "6s"
+      ],
+      "deal_sha256": "5e2e8e621c545bf1370d2e403c3fb0bd603c51bd108bce92c301c53ad20fc127",
+      "control": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "8s",
+          "Jc",
+          "6h",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 85000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -215000,
+        "board": [
+          "8s",
+          "Jc",
+          "6h",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 47,
+      "cards": [
+        "7c",
+        "4c"
+      ],
+      "deal_sha256": "928701687b7bed811aa6d423769d74c74285167a27cd9310fc40c01f3272eeee",
+      "control": {
+        "opening": 85000,
+        "ending": 94000,
+        "rebuy": 0,
+        "net": 9000,
+        "cumulative": -206000,
+        "board": [
+          "Jh",
+          "6s",
+          "As",
+          "8c",
+          "5h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 20000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 85000,
+        "ending": 94000,
+        "rebuy": 0,
+        "net": 9000,
+        "cumulative": -206000,
+        "board": [
+          "Jh",
+          "6s",
+          "As",
+          "8c",
+          "5h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 20000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 20000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 48,
+      "cards": [
+        "5h",
+        "Ts"
+      ],
+      "deal_sha256": "4ec8842a6a581bcc0c41ecc730031725a86cb956b6bd451110a66094ef27c50a",
+      "control": {
+        "opening": 94000,
+        "ending": 89000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -211000,
+        "board": [
+          "Ac",
+          "Tc",
+          "9h",
+          "Kd",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 94000,
+        "ending": 89000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -211000,
+        "board": [
+          "Ac",
+          "Tc",
+          "9h",
+          "Kd",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 49,
+      "cards": [
+        "Kc",
+        "Qc"
+      ],
+      "deal_sha256": "d29383181dde877968a1a01a911c92be522b5b0b5c8cdef9ea13985afabc2ec9",
+      "control": {
+        "opening": 89000,
+        "ending": 38198,
+        "rebuy": 0,
+        "net": -50802,
+        "cumulative": -261802,
+        "board": [
+          "3c",
+          "5c",
+          "9s",
+          "5s",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 22500,
+            "pot": 60000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "raise_to_47500",
+            "to_call": 0,
+            "pot": 95000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 89000,
+        "ending": 38198,
+        "rebuy": 0,
+        "net": -50802,
+        "cumulative": -261802,
+        "board": [
+          "3c",
+          "5c",
+          "9s",
+          "5s",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 22500,
+            "pot": 60000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "raise_to_47500",
+            "to_call": 0,
+            "pot": 95000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 50,
+      "cards": [
+        "Ts",
+        "Qh"
+      ],
+      "deal_sha256": "616128ef5178948d6f7e2744490a07bc3e12507a15c91254b599bcc4e990be96",
+      "control": {
+        "opening": 38198,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 84916,
+        "cumulative": -176886,
+        "board": [
+          "Jd",
+          "8h",
+          "9s",
+          "Qc",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "raise_to_38198",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 38198,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 84916,
+        "cumulative": -176886,
+        "board": [
+          "Jd",
+          "8h",
+          "9s",
+          "Qc",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "raise_to_38198",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 51,
+      "cards": [
+        "8h",
+        "Kh"
+      ],
+      "deal_sha256": "fcc6cdfbbe7fd8ff9df277ca3c056846059526ac63b41f1c1dfbb70cfd3230a8",
+      "control": {
+        "opening": 123114,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -176886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 123114,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -176886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 52,
+      "cards": [
+        "7d",
+        "3d"
+      ],
+      "deal_sha256": "803650c374bef63cda7c5f3d81a1c27d35614445694a4d0a7979beb2541c3cd3",
+      "control": {
+        "opening": 123114,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -176886,
+        "board": [
+          "3s",
+          "Qd",
+          "2d",
+          "5d",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 123114,
+        "ending": 123114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -176886,
+        "board": [
+          "3s",
+          "Qd",
+          "2d",
+          "5d",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 53,
+      "cards": [
+        "2s",
+        "Kd"
+      ],
+      "deal_sha256": "6a01585d801bc0b236ffa596a7110254c2be2c1511f1aa267554a1c79e08655a",
+      "control": {
+        "opening": 123114,
+        "ending": 113114,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -186886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 50000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 123114,
+        "ending": 113114,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -186886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 50000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 54,
+      "cards": [
+        "5s",
+        "Kh"
+      ],
+      "deal_sha256": "96e5d25445a88eddf23595b5eab3747f5ed9faf4a7c1976cce5838c41b174f86",
+      "control": {
+        "opening": 113114,
+        "ending": 108114,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -191886,
+        "board": [
+          "Ah",
+          "3c",
+          "4s",
+          "3s",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 113114,
+        "ending": 108114,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -191886,
+        "board": [
+          "Ah",
+          "3c",
+          "4s",
+          "3s",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 52500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 55,
+      "cards": [
+        "Th",
+        "Jh"
+      ],
+      "deal_sha256": "54bf14a27d4d96c5e980f52a5445a041b1c7528c49e8cbd2bfeb1897babb76c3",
+      "control": {
+        "opening": 108114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 35000,
+        "cumulative": -156886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_108114",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 108114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 35000,
+        "cumulative": -156886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_108114",
+            "to_call": 10000,
+            "pot": 35000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 56,
+      "cards": [
+        "2s",
+        "As"
+      ],
+      "deal_sha256": "ad36cae2a1fbd91e6338bfb59ec5321f5f95d1186d6c6c0234c75c31e533289a",
+      "control": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Kd",
+          "3s",
+          "Jd",
+          "Ad",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Kd",
+          "3s",
+          "Jd",
+          "Ad",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 57,
+      "cards": [
+        "6c",
+        "5c"
+      ],
+      "deal_sha256": "927b328e873db802439f5e967438741c116fff90e8a159485c1a456e2e0ad216",
+      "control": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Kc",
+          "Ah",
+          "2d",
+          "9s",
+          "7s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Kc",
+          "Ah",
+          "2d",
+          "9s",
+          "7s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 58,
+      "cards": [
+        "7c",
+        "8s"
+      ],
+      "deal_sha256": "77c19504218eb75e3c8c20beb0b0a08f32659ea7ec36b7bb6fbda601a9d25679",
+      "control": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Qh",
+          "7d",
+          "Ks",
+          "5d",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 143114,
+        "ending": 143114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -156886,
+        "board": [
+          "Qh",
+          "7d",
+          "Ks",
+          "5d",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 59,
+      "cards": [
+        "5c",
+        "7c"
+      ],
+      "deal_sha256": "89d686502d8cafda88c327c94497f25de860160b1eda88be6373506824b584bc",
+      "control": {
+        "opening": 143114,
+        "ending": 120614,
+        "rebuy": 0,
+        "net": -22500,
+        "cumulative": -179386,
+        "board": [
+          "6d",
+          "3d",
+          "Tc",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 12500,
+            "pot": 37500
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 75000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 143114,
+        "ending": 120614,
+        "rebuy": 0,
+        "net": -22500,
+        "cumulative": -179386,
+        "board": [
+          "6d",
+          "3d",
+          "Tc",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 12500,
+            "pot": 37500
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 75000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 60,
+      "cards": [
+        "As",
+        "Qd"
+      ],
+      "deal_sha256": "0aac807b7e7e6f74c7f724da033a73d5c0e684c8783b04a3e62a9afd3963588f",
+      "control": {
+        "opening": 120614,
+        "ending": 153114,
+        "rebuy": 0,
+        "net": 32500,
+        "cumulative": -146886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "raise_to_120614",
+            "to_call": 17500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 120614,
+        "ending": 153114,
+        "rebuy": 0,
+        "net": 32500,
+        "cumulative": -146886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "raise_to_120614",
+            "to_call": 17500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 61,
+      "cards": [
+        "9h",
+        "Jh"
+      ],
+      "deal_sha256": "073ba8a6627f9093b420fc64f9daefb8e611977fea16f27209652993dcad1474",
+      "control": {
+        "opening": 153114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 25000,
+        "cumulative": -121886,
+        "board": [
+          "6s",
+          "7s",
+          "3d",
+          "Tc",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "raise_to_25000",
+            "to_call": 0,
+            "pot": 50000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 153114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 25000,
+        "cumulative": -121886,
+        "board": [
+          "6s",
+          "7s",
+          "3d",
+          "Tc",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "raise_to_25000",
+            "to_call": 0,
+            "pot": 50000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 62,
+      "cards": [
+        "6h",
+        "3d"
+      ],
+      "deal_sha256": "ec3e9884e9b8db8b8fbc7e398216ed88b0f043666ff833a1cba7b03889b30d92",
+      "control": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [
+          "Ac",
+          "8h",
+          "7c",
+          "Jd",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [
+          "Ac",
+          "8h",
+          "7c",
+          "Jd",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 63,
+      "cards": [
+        "Qh",
+        "4s"
+      ],
+      "deal_sha256": "b9da3b3b52bfec7c0433b87d63ad6529bc61467ea17dc7c64e86709c2c4f2783",
+      "control": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [
+          "8c",
+          "8d",
+          "7d",
+          "Td",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [
+          "8c",
+          "8d",
+          "7d",
+          "Td",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 64,
+      "cards": [
+        "Js",
+        "Tc"
+      ],
+      "deal_sha256": "497e43cd37dc396bc9fd3359c61a107ebe76a524559d640ed860d1446886b09e",
+      "control": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 178114,
+        "ending": 178114,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -121886,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 65,
+      "cards": [
+        "Ac",
+        "7d"
+      ],
+      "deal_sha256": "d57f30b9bea1975b1e94630d9c044a05804faa751aa0e2fb4c1ca6d15bcc9917",
+      "control": {
+        "opening": 178114,
+        "ending": 168114,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -131886,
+        "board": [
+          "Qs",
+          "3h",
+          "3d",
+          "7h",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 82500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 178114,
+        "ending": 168114,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": -131886,
+        "board": [
+          "Qs",
+          "3h",
+          "3d",
+          "7h",
+          "2s"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 82500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 66,
+      "cards": [
+        "Jh",
+        "8c"
+      ],
+      "deal_sha256": "327e12dfaa093a38a8ef1f97273df3f9937d8ed7b41ec7a8cb051115ce1ec074",
+      "control": {
+        "opening": 168114,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 336615,
+        "cumulative": 204729,
+        "board": [
+          "Tc",
+          "4c",
+          "8s",
+          "5s",
+          "8h"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 5000,
+            "pot": 45000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "flop",
+            "chosen": "raise_to_87500",
+            "to_call": 25000,
+            "pot": 100000
+          },
+          {
+            "seq": 14,
+            "street": "flop",
+            "chosen": "call",
+            "to_call": 70614,
+            "pot": 731412
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 168114,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 336615,
+        "cumulative": 204729,
+        "board": [
+          "Tc",
+          "4c",
+          "8s",
+          "5s",
+          "8h"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 5000,
+            "pot": 45000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "flop",
+            "chosen": "call",
+            "to_call": 25000,
+            "pot": 100000
+          },
+          {
+            "seq": 12,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 125000
+          },
+          {
+            "seq": 15,
+            "street": "turn",
+            "chosen": "call",
+            "to_call": 62500,
+            "pot": 250000
+          },
+          {
+            "seq": 16,
+            "street": "river",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 312500
+          },
+          {
+            "seq": 19,
+            "street": "river",
+            "chosen": "call",
+            "to_call": 60614,
+            "pot": 940868
+          }
+        ]
+      }
+    },
+    {
+      "hand": 67,
+      "cards": [
+        "5h",
+        "Jh"
+      ],
+      "deal_sha256": "07d387ba82548c2a1f7d4fa8f7c5bc2284e7fdbd25311358a027157d56346988",
+      "control": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "3h",
+          "5d",
+          "4d",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "3h",
+          "5d",
+          "4d",
+          "6s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 68,
+      "cards": [
+        "5d",
+        "Jh"
+      ],
+      "deal_sha256": "414f0ca3426f31ba99e8a0aef8bfcce679a935b9212581d317543a237b939c5d",
+      "control": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "Ks",
+          "2c",
+          "5c",
+          "Kh",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "Ks",
+          "2c",
+          "5c",
+          "Kh",
+          "8s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 69,
+      "cards": [
+        "8s",
+        "3h"
+      ],
+      "deal_sha256": "b45c1f79c88d8d31eeeecfe7607597cd6341a1af4efb2ebbdaff02d10fd1f30d",
+      "control": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "5s",
+          "Kc",
+          "9h",
+          "4c",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "5s",
+          "Kc",
+          "9h",
+          "4c",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 70,
+      "cards": [
+        "Qc",
+        "Kh"
+      ],
+      "deal_sha256": "24dc1793ab18d7af3668503182076f1728109f16bf2fe2250e73bcc1c3860449",
+      "control": {
+        "opening": 504729,
+        "ending": 504729,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 204729,
+        "board": [
+          "Js",
+          "Tc",
+          "4h",
+          "6c",
+          "As"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 504729,
+        "ending": 539229,
+        "rebuy": 0,
+        "net": 34500,
+        "cumulative": 239229,
+        "board": [
+          "Js",
+          "Tc",
+          "4h",
+          "6c",
+          "As"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 60000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 60000
+          },
+          {
+            "seq": 10,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 60000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 71,
+      "cards": [
+        "Th",
+        "Ks"
+      ],
+      "deal_sha256": "0704bcbecedfb31848ef1247a739de56ee57934fa8ed9f0917b54e48ee25d89d",
+      "control": {
+        "opening": 504729,
+        "ending": 490954,
+        "rebuy": 0,
+        "net": -13775,
+        "cumulative": 190954,
+        "board": [
+          "Qc",
+          "2h",
+          "Jd",
+          "6h",
+          "Ts"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 17500,
+            "pot": 52500
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "raise_to_43750",
+            "to_call": 0,
+            "pot": 87500
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 188500
+          },
+          {
+            "seq": 12,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 188500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 539229,
+        "ending": 529229,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": 229229,
+        "board": [
+          "Qc",
+          "2h",
+          "Jd",
+          "6h",
+          "Ts"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 14875,
+            "pot": 44625
+          }
+        ]
+      }
+    },
+    {
+      "hand": 72,
+      "cards": [
+        "2s",
+        "5s"
+      ],
+      "deal_sha256": "07c275db6be9cd047e34fe6344d8f19749f9b19135fb038fce7eefa7413395c8",
+      "control": {
+        "opening": 490954,
+        "ending": 485954,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 185954,
+        "board": [
+          "9c",
+          "Jh",
+          "4d",
+          "8s",
+          "7h"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 21250,
+            "pot": 32500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 529229,
+        "ending": 524229,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 224229,
+        "board": [
+          "9c",
+          "Jh",
+          "4d",
+          "8s",
+          "7h"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 21250,
+            "pot": 32500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 73,
+      "cards": [
+        "4c",
+        "7s"
+      ],
+      "deal_sha256": "c1a0a4245df2510e6ac0bae6fd1af1d4e4193988d05ca5c2aba5d07925466620",
+      "control": {
+        "opening": 485954,
+        "ending": 485954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 185954,
+        "board": [
+          "5s",
+          "Qc",
+          "3h",
+          "Ac",
+          "4d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 524229,
+        "ending": 524229,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 224229,
+        "board": [
+          "5s",
+          "Qc",
+          "3h",
+          "Ac",
+          "4d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 74,
+      "cards": [
+        "5c",
+        "3c"
+      ],
+      "deal_sha256": "88e855df45150d6a298b24e479896de921e1196480365b299cbadecb72d16493",
+      "control": {
+        "opening": 485954,
+        "ending": 485954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 185954,
+        "board": [],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 524229,
+        "ending": 524229,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 224229,
+        "board": [
+          "Td",
+          "Tc",
+          "7c",
+          "Jc",
+          "Jh"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 21525,
+            "pot": 34575
+          }
+        ]
+      }
+    },
+    {
+      "hand": 75,
+      "cards": [
+        "Kd",
+        "Ac"
+      ],
+      "deal_sha256": "5ef22aa07430b07d20c8c78908e5ada72d4f720c46bcbc10d51da109b0be4918",
+      "control": {
+        "opening": 485954,
+        "ending": 485954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 185954,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 524229,
+        "ending": 596729,
+        "rebuy": 0,
+        "net": 72500,
+        "cumulative": 296729,
+        "board": [
+          "3h",
+          "3c",
+          "Ks",
+          "7d",
+          "9d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "raise_to_27500",
+            "to_call": 0,
+            "pot": 55000
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 110000
+          },
+          {
+            "seq": 13,
+            "street": "river",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 130000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 76,
+      "cards": [
+        "5s",
+        "As"
+      ],
+      "deal_sha256": "3ad48981eb3d5ea4b71f73f24db4dcaec6f8aa60cdf6746811989211f68ad63b",
+      "control": {
+        "opening": 485954,
+        "ending": 485954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 185954,
+        "board": [
+          "4d",
+          "9s",
+          "Jh",
+          "8d",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 596729,
+        "ending": 574229,
+        "rebuy": 0,
+        "net": -22500,
+        "cumulative": 274229,
+        "board": [
+          "4d",
+          "9s",
+          "Jh",
+          "8d",
+          "Tc"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 77500
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "fold",
+            "to_call": 38750,
+            "pot": 116250
+          }
+        ]
+      }
+    },
+    {
+      "hand": 77,
+      "cards": [
+        "9s",
+        "2c"
+      ],
+      "deal_sha256": "426595f3e5a5a8298c9d81d65b30e137ffaa5b880eec97bcf8772ff33234257f",
+      "control": {
+        "opening": 485954,
+        "ending": 475954,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": 175954,
+        "board": [],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 574229,
+        "ending": 564229,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": 264229,
+        "board": [],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 78,
+      "cards": [
+        "2h",
+        "Th"
+      ],
+      "deal_sha256": "d8351aa268c5503b9d6cd8c9aeb26e5621e3241d33bf0af29650dee833d1d0e0",
+      "control": {
+        "opening": 475954,
+        "ending": 470954,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 170954,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 564229,
+        "ending": 559229,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 259229,
+        "board": [],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 79,
+      "cards": [
+        "8s",
+        "Jc"
+      ],
+      "deal_sha256": "d26efd866580e1d70558ae40ac5104a0ca7676c6ea406561791310803122af00",
+      "control": {
+        "opening": 470954,
+        "ending": 470954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 170954,
+        "board": [
+          "Qc",
+          "7s",
+          "Qd",
+          "5d",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 60000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 559229,
+        "ending": 559229,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 259229,
+        "board": [
+          "Qc",
+          "7s",
+          "Qd",
+          "5d",
+          "3s"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 60000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 80,
+      "cards": [
+        "9d",
+        "6c"
+      ],
+      "deal_sha256": "675646dc68b9e906814447a25f30728003b17216ae1fb264e1e80c140080813a",
+      "control": {
+        "opening": 470954,
+        "ending": 470954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 170954,
+        "board": [
+          "6h",
+          "4d",
+          "2d",
+          "4h",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 559229,
+        "ending": 559229,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 259229,
+        "board": [
+          "6h",
+          "4d",
+          "2d",
+          "4h",
+          "Ad"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 81,
+      "cards": [
+        "Js",
+        "As"
+      ],
+      "deal_sha256": "4d5ec2eca727d2588509c017dc73194d824cf94724881062c8f2e28911f69b52",
+      "control": {
+        "opening": 470954,
+        "ending": 470954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 170954,
+        "board": [
+          "Qs",
+          "2s",
+          "2d",
+          "2c",
+          "6d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 559229,
+        "ending": 435479,
+        "rebuy": 0,
+        "net": -123750,
+        "cumulative": 135479,
+        "board": [
+          "Qs",
+          "2s",
+          "2d",
+          "2c",
+          "6d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "raise_to_33750",
+            "to_call": 0,
+            "pot": 67500
+          },
+          {
+            "seq": 12,
+            "street": "turn",
+            "chosen": "raise_to_67500",
+            "to_call": 0,
+            "pot": 135000
+          },
+          {
+            "seq": 15,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 270000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 82,
+      "cards": [
+        "5s",
+        "Qh"
+      ],
+      "deal_sha256": "0e5a4841eb445569458b14a475cccc030eb0d18c0988912bd3839f5ddf243e88",
+      "control": {
+        "opening": 470954,
+        "ending": 470954,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 170954,
+        "board": [
+          "8c",
+          "5d",
+          "4c",
+          "4h",
+          "9d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 435479,
+        "ending": 435479,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 135479,
+        "board": [
+          "8c",
+          "5d",
+          "4c",
+          "4h",
+          "9d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 83,
+      "cards": [
+        "Qs",
+        "Tc"
+      ],
+      "deal_sha256": "45af2c88f0daaa39d37a4e94d8315a94047ff5a4c34d7aafa5998bd73e37bfe2",
+      "control": {
+        "opening": 470954,
+        "ending": 0,
+        "rebuy": 0,
+        "net": -470954,
+        "cumulative": -300000,
+        "board": [
+          "As",
+          "Ks",
+          "6c",
+          "Qd",
+          "5h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 12500,
+            "pot": 77500
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 90000
+          },
+          {
+            "seq": 11,
+            "street": "turn",
+            "chosen": "raise_to_45000",
+            "to_call": 0,
+            "pot": 90000
+          },
+          {
+            "seq": 15,
+            "street": "turn",
+            "chosen": "raise_to_315000",
+            "to_call": 90000,
+            "pot": 270000
+          },
+          {
+            "seq": 17,
+            "street": "turn",
+            "chosen": "call",
+            "to_call": 133454,
+            "pot": 900000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 435479,
+        "ending": 425479,
+        "rebuy": 0,
+        "net": -10000,
+        "cumulative": 125479,
+        "board": [
+          "As",
+          "Ks",
+          "6c",
+          "Qd",
+          "5h"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 12500,
+            "pot": 77500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 84,
+      "cards": [
+        "Ah",
+        "8h"
+      ],
+      "deal_sha256": "ae83f628783053ba83534c1b67dc3f37fda6fa1fbb77a3a11e57c8e803677c5a",
+      "control": {
+        "opening": 100000,
+        "ending": 228000,
+        "rebuy": 100000,
+        "net": 128000,
+        "cumulative": -172000,
+        "board": [
+          "3c",
+          "8c",
+          "8s",
+          "As",
+          "7c"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "call",
+            "to_call": 5000,
+            "pot": 35000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "raise_to_20000",
+            "to_call": 0,
+            "pot": 40000
+          },
+          {
+            "seq": 10,
+            "street": "turn",
+            "chosen": "raise_to_70000",
+            "to_call": 0,
+            "pot": 100000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 425479,
+        "ending": 960958,
+        "rebuy": 0,
+        "net": 535479,
+        "cumulative": 660958,
+        "board": [
+          "3c",
+          "8c",
+          "8s",
+          "As",
+          "7c"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "raise_to_50000",
+            "to_call": 5000,
+            "pot": 35000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "raise_to_80000",
+            "to_call": 0,
+            "pot": 160000
+          },
+          {
+            "seq": 11,
+            "street": "turn",
+            "chosen": "raise_to_295479",
+            "to_call": 0,
+            "pot": 400000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 85,
+      "cards": [
+        "2h",
+        "6d"
+      ],
+      "deal_sha256": "783c9a5ce57a924f4cb0899adb586d8292a97e01b6fa1acfd88656437c78c53c",
+      "control": {
+        "opening": 228000,
+        "ending": 228000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -172000,
+        "board": [
+          "8c",
+          "2d",
+          "6c",
+          "Tc",
+          "4d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 960958,
+        "ending": 960958,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 660958,
+        "board": [
+          "8c",
+          "2d",
+          "6c",
+          "Tc",
+          "4d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 86,
+      "cards": [
+        "6s",
+        "Td"
+      ],
+      "deal_sha256": "6668b7e0e9b9ae89f1451bbc82216cb2dad8ac6ba95952a1c7a6b712280cb25b",
+      "control": {
+        "opening": 228000,
+        "ending": 228000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -172000,
+        "board": [
+          "7c",
+          "Jc",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 960958,
+        "ending": 960958,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 660958,
+        "board": [
+          "7c",
+          "Jc",
+          "5c"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 87,
+      "cards": [
+        "3h",
+        "Ks"
+      ],
+      "deal_sha256": "bd5f5fcf082a94cd2bc84c5b37a5d0a1431dd5536d11eded78f40fabe662ed6f",
+      "control": {
+        "opening": 228000,
+        "ending": 228000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -172000,
+        "board": [
+          "6h",
+          "6s",
+          "Jd",
+          "9s",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 960958,
+        "ending": 960958,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 660958,
+        "board": [
+          "6h",
+          "6s",
+          "Jd",
+          "9s",
+          "8d"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 88,
+      "cards": [
+        "Jh",
+        "Qc"
+      ],
+      "deal_sha256": "acdcd085709b3cd96b1b43759b15353cec42ce6edafb8b282f195159701c75bb",
+      "control": {
+        "opening": 228000,
+        "ending": 180500,
+        "rebuy": 0,
+        "net": -47500,
+        "cumulative": -219500,
+        "board": [
+          "9s",
+          "5s",
+          "Kh",
+          "7h",
+          "7d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "call",
+            "to_call": 25000,
+            "pot": 75000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 960958,
+        "ending": 938458,
+        "rebuy": 0,
+        "net": -22500,
+        "cumulative": 638458,
+        "board": [
+          "9s",
+          "5s",
+          "Kh",
+          "7h",
+          "7d"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "raise_to_22500",
+            "to_call": 10000,
+            "pot": 15000
+          },
+          {
+            "seq": 7,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "river",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 75000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 89,
+      "cards": [
+        "3s",
+        "5s"
+      ],
+      "deal_sha256": "22219dd37a8a3b78d2afc70a40f0071eb66eb81de56ab94943c3d86de9501e3a",
+      "control": {
+        "opening": 180500,
+        "ending": 133000,
+        "rebuy": 0,
+        "net": -47500,
+        "cumulative": -267000,
+        "board": [
+          "Kd",
+          "5h",
+          "6s",
+          "Ac",
+          "Qs"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "call",
+            "to_call": 12500,
+            "pot": 37500
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "turn",
+            "chosen": "call",
+            "to_call": 25000,
+            "pot": 75000
+          },
+          {
+            "seq": 12,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 100000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 938458,
+        "ending": 915958,
+        "rebuy": 0,
+        "net": -22500,
+        "cumulative": 615958,
+        "board": [
+          "Kd",
+          "5h",
+          "6s",
+          "Ac"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "call",
+            "to_call": 12500,
+            "pot": 37500
+          },
+          {
+            "seq": 9,
+            "street": "turn",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 50000
+          },
+          {
+            "seq": 11,
+            "street": "turn",
+            "chosen": "fold",
+            "to_call": 25000,
+            "pot": 75000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 90,
+      "cards": [
+        "Ts",
+        "Kc"
+      ],
+      "deal_sha256": "e5babb56013e8f5e6c7203b72818cf89e2a38e19a971699054ac7e3e0ce19269",
+      "control": {
+        "opening": 133000,
+        "ending": 128000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -272000,
+        "board": [
+          "9c",
+          "Kd",
+          "9s",
+          "Tc",
+          "Qs"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 17500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 915958,
+        "ending": 910958,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 610958,
+        "board": [
+          "9c",
+          "Kd",
+          "9s",
+          "Tc",
+          "Qs"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 17500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 91,
+      "cards": [
+        "8s",
+        "Jh"
+      ],
+      "deal_sha256": "7ebca72d352649cddd6de78d3122de23ea67705f34b13b045ba613b17edbb6e6",
+      "control": {
+        "opening": 128000,
+        "ending": 128000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -272000,
+        "board": [
+          "As",
+          "Td",
+          "4d",
+          "4h",
+          "Js"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 910958,
+        "ending": 883458,
+        "rebuy": 0,
+        "net": -27500,
+        "cumulative": 583458,
+        "board": [
+          "As",
+          "Td",
+          "4d"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "raise_to_27500",
+            "to_call": 10000,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "flop",
+            "chosen": "fold",
+            "to_call": 35000,
+            "pot": 105000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 92,
+      "cards": [
+        "Qd",
+        "8s"
+      ],
+      "deal_sha256": "5936b88e022c0b830f3d0e685e26e8e7ea3f773081d3e96c75d5f7306a80221b",
+      "control": {
+        "opening": 128000,
+        "ending": 128000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -272000,
+        "board": [
+          "Tc",
+          "7s",
+          "6d",
+          "8c",
+          "9s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 883458,
+        "ending": 883458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 583458,
+        "board": [
+          "Tc",
+          "7s",
+          "6d",
+          "8c",
+          "9s"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 22500,
+            "pot": 37500
+          }
+        ]
+      }
+    },
+    {
+      "hand": 93,
+      "cards": [
+        "Ac",
+        "3s"
+      ],
+      "deal_sha256": "11b98e862626aa08e00b4d408405482ceff23edf45a6776a4d95132394680e98",
+      "control": {
+        "opening": 128000,
+        "ending": 128000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -272000,
+        "board": [
+          "Kh",
+          "Ts",
+          "9h",
+          "5d",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 883458,
+        "ending": 883458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 583458,
+        "board": [
+          "Kh",
+          "Ts",
+          "9h",
+          "5d",
+          "Td"
+        ],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 94,
+      "cards": [
+        "2h",
+        "As"
+      ],
+      "deal_sha256": "b4854cdecbd62ac78d9d958d20bddc83d93f23d41f1b9c946a4d9e7492905422",
+      "control": {
+        "opening": 128000,
+        "ending": 128000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -272000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 883458,
+        "ending": 883458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 583458,
+        "board": [],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 95,
+      "cards": [
+        "2s",
+        "7s"
+      ],
+      "deal_sha256": "05feb9427228ea14640b529e6890922a9154a0a8236ac0a57f83cd9f85f2afee",
+      "control": {
+        "opening": 128000,
+        "ending": 108000,
+        "rebuy": 0,
+        "net": -20000,
+        "cumulative": -292000,
+        "board": [
+          "Qs",
+          "9s",
+          "Qc",
+          "2d",
+          "Kd"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 10,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 45000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 883458,
+        "ending": 863458,
+        "rebuy": 0,
+        "net": -20000,
+        "cumulative": 563458,
+        "board": [
+          "Qs",
+          "9s",
+          "Qc",
+          "2d",
+          "Kd"
+        ],
+        "actions": [
+          {
+            "seq": 5,
+            "street": "preflop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 6,
+            "street": "flop",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 8,
+            "street": "turn",
+            "chosen": "raise_to_10000",
+            "to_call": 0,
+            "pot": 25000
+          },
+          {
+            "seq": 10,
+            "street": "river",
+            "chosen": "check",
+            "to_call": 0,
+            "pot": 45000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 96,
+      "cards": [
+        "6d",
+        "4h"
+      ],
+      "deal_sha256": "b40677726d62e727e03d943a66ffd44dc2c94f68fd1693462dbb86db7822efd5",
+      "control": {
+        "opening": 108000,
+        "ending": 103000,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": -297000,
+        "board": [
+          "6h",
+          "9s",
+          "Jh",
+          "5s",
+          "Kh"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 25000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 863458,
+        "ending": 858458,
+        "rebuy": 0,
+        "net": -5000,
+        "cumulative": 558458,
+        "board": [
+          "6h",
+          "9s",
+          "Jh",
+          "5s",
+          "Kh"
+        ],
+        "actions": [
+          {
+            "seq": 4,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 5000,
+            "pot": 25000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 97,
+      "cards": [
+        "4h",
+        "5s"
+      ],
+      "deal_sha256": "313340d650f9cadde04ab59c93fc5532be5e1231baba7403141049c4ba0ae60a",
+      "control": {
+        "opening": 103000,
+        "ending": 103000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -297000,
+        "board": [
+          "5c",
+          "As",
+          "Qs",
+          "Td",
+          "2c"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 35000,
+            "pot": 85000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 858458,
+        "ending": 858458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 558458,
+        "board": [
+          "5c",
+          "As",
+          "Qs",
+          "Td",
+          "2c"
+        ],
+        "actions": [
+          {
+            "seq": 3,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 35000,
+            "pot": 85000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 98,
+      "cards": [
+        "Jh",
+        "6d"
+      ],
+      "deal_sha256": "d28a1afe1ef18d1e94e388fee8f5187b3453f09f2afea007e404fc917a463b13",
+      "control": {
+        "opening": 103000,
+        "ending": 103000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -297000,
+        "board": [
+          "3c",
+          "Ac",
+          "7d",
+          "Ts",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 858458,
+        "ending": 858458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 558458,
+        "board": [
+          "3c",
+          "Ac",
+          "7d",
+          "Ts",
+          "Qh"
+        ],
+        "actions": [
+          {
+            "seq": 2,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 99,
+      "cards": [
+        "5c",
+        "4d"
+      ],
+      "deal_sha256": "d8ef0dac09ff23e413d82bb2dfca02747accf90f615fd0bb0fb14bf905ab6fe3",
+      "control": {
+        "opening": 103000,
+        "ending": 103000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -297000,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 858458,
+        "ending": 858458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 558458,
+        "board": [],
+        "actions": [
+          {
+            "seq": 1,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    },
+    {
+      "hand": 100,
+      "cards": [
+        "Kd",
+        "5d"
+      ],
+      "deal_sha256": "01d9d660f36f5476c98beed5e375106c33c1d361745e24130f34d82680a0e8b3",
+      "control": {
+        "opening": 103000,
+        "ending": 103000,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": -297000,
+        "board": [
+          "4h",
+          "2s",
+          "5h",
+          "2d",
+          "3c"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      },
+      "candidate": {
+        "opening": 858458,
+        "ending": 858458,
+        "rebuy": 0,
+        "net": 0,
+        "cumulative": 558458,
+        "board": [
+          "4h",
+          "2s",
+          "5h",
+          "2d",
+          "3c"
+        ],
+        "actions": [
+          {
+            "seq": 0,
+            "street": "preflop",
+            "chosen": "fold",
+            "to_call": 10000,
+            "pot": 15000
+          }
+        ]
+      }
+    }
+  ]
+}

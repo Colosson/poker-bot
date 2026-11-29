@@ -1,0 +1,321 @@
+{
+  "status": "complete",
+  "settings": {
+    "scope": "persistent_postflop_paired_cash",
+    "version": 1,
+    "master_seed": 20261128401,
+    "seats": 6,
+    "hero_seat": 0,
+    "hands_per_arm": 500,
+    "currency": "simulated_COP",
+    "small_blind_cop": 5000,
+    "big_blind_cop": 10000,
+    "buy_in_min_cop": 100000,
+    "buy_in_max_cop": 300000,
+    "initial_stacks_cop": [
+      100000,
+      100000,
+      100000,
+      100000,
+      100000,
+      100000
+    ],
+    "rebuy_cop": 100000,
+    "rebuy_trigger": "zero before the next hand",
+    "rake_bps": 500,
+    "rake_cap_bb": 3,
+    "no_flop_no_drop": true,
+    "temperature": 0.35,
+    "model_share": 0.25,
+    "equity_trials": 72,
+    "provider_model": "jev-1.14.0",
+    "weight_adjustment_enabled": false,
+    "sources": {
+      "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+      "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+      "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+      "strategy/match_checkpoint.py": "79bf49977d2e76ea4571f621ae55761a3917919e7bf7142dc363e525a94c8320",
+      "cash_strategy/__init__.py": "1fe49980d0c0d5f9af91d245d2d09b0e134a67d99ef52df3a7ee7deba55e8108",
+      "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781",
+      "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+      "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+      "cash_strategy/read_policy.py": "cc2e5b3b3987f609d188d9e7f457fc55b04b8f1ea7e5a5fb1b8a5647f3dc72bd",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+      "cash_strategy/training_pool.py": "93c01f4f265ce304d2c668998abbe44dcb8d8cab75a7fe3d17fe8cbe6d1ce00a",
+      "experiments/postflop_cash500.py": "5194e7fe5b1883aa9d6bc8b20d3aa17d36afdeadaa143ac84ea8c20c8aad44b8",
+      "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+      "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+      "experiments/cash_session.py": "1781a7e89f1dd22cc6737709d8f985cb8d2c1651bc6d1f1ba419ac80217afca0"
+    },
+    "engine_and_policy_sha256": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4",
+    "opponents_for_evaluation": {
+      "1": {
+        "individual_id": "5cf0eebaa8b2aea3d6695d0a529c18e1",
+        "family": "loose_passive"
+      },
+      "2": {
+        "individual_id": "d52c9bb477e5f164486f10d690f49e81",
+        "family": "calling_station"
+      },
+      "3": {
+        "individual_id": "7e9687b694ede192c361d394f44c2cb7",
+        "family": "tight_passive"
+      },
+      "4": {
+        "individual_id": "7128854fb403e0f5f8aee2ddbdfb906c",
+        "family": "selective_aggressive"
+      },
+      "5": {
+        "individual_id": "ec79d78d42b39474bb5dfb7e9da689e5",
+        "family": "erratic_aggressive"
+      }
+    }
+  },
+  "hands_per_arm": 500,
+  "total_hands": 1000,
+  "control": {
+    "hands": 500,
+    "hero": {
+      "seat": 0,
+      "starting_cop": 100000,
+      "rebuys": 15,
+      "rebuy_cop": 1500000,
+      "total_invested_cop": 1600000,
+      "ending_cop": 804416,
+      "net_cop": -795584,
+      "bb100": -15.91168
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "starting_cop": 100000,
+        "rebuys": 15,
+        "rebuy_cop": 1500000,
+        "total_invested_cop": 1600000,
+        "ending_cop": 804416,
+        "net_cop": -795584,
+        "bb100": -15.91168
+      },
+      {
+        "seat": 1,
+        "starting_cop": 100000,
+        "rebuys": 12,
+        "rebuy_cop": 1200000,
+        "total_invested_cop": 1300000,
+        "ending_cop": 3411423,
+        "net_cop": 2111423,
+        "bb100": 42.22846
+      },
+      {
+        "seat": 2,
+        "starting_cop": 100000,
+        "rebuys": 53,
+        "rebuy_cop": 5300000,
+        "total_invested_cop": 5400000,
+        "ending_cop": 2278249,
+        "net_cop": -3121751,
+        "bb100": -62.43502
+      },
+      {
+        "seat": 3,
+        "starting_cop": 100000,
+        "rebuys": 9,
+        "rebuy_cop": 900000,
+        "total_invested_cop": 1000000,
+        "ending_cop": 327038,
+        "net_cop": -672962,
+        "bb100": -13.45924
+      },
+      {
+        "seat": 4,
+        "starting_cop": 100000,
+        "rebuys": 8,
+        "rebuy_cop": 800000,
+        "total_invested_cop": 900000,
+        "ending_cop": 72500,
+        "net_cop": -827500,
+        "bb100": -16.55
+      },
+      {
+        "seat": 5,
+        "starting_cop": 100000,
+        "rebuys": 9,
+        "rebuy_cop": 900000,
+        "total_invested_cop": 1000000,
+        "ending_cop": 1171300,
+        "net_cop": 171300,
+        "bb100": 3.426
+      }
+    ],
+    "table_rake_cop": 3135074,
+    "table_rake_bb100": 62.70148,
+    "turns": 713,
+    "eligible": 9,
+    "successful_calls": 0,
+    "changed": 0,
+    "by_street": {
+      "preflop": {
+        "turns": 496,
+        "mixed": 46,
+        "eligible": 0,
+        "calls": 0,
+        "changed": 0
+      },
+      "flop": {
+        "turns": 84,
+        "mixed": 6,
+        "eligible": 6,
+        "calls": 0,
+        "changed": 0
+      },
+      "turn": {
+        "turns": 74,
+        "mixed": 3,
+        "eligible": 3,
+        "calls": 0,
+        "changed": 0
+      },
+      "river": {
+        "turns": 59,
+        "mixed": 0,
+        "eligible": 0,
+        "calls": 0,
+        "changed": 0
+      }
+    }
+  },
+  "jev": {
+    "hands": 500,
+    "hero": {
+      "seat": 0,
+      "starting_cop": 100000,
+      "rebuys": 15,
+      "rebuy_cop": 1500000,
+      "total_invested_cop": 1600000,
+      "ending_cop": 804416,
+      "net_cop": -795584,
+      "bb100": -15.91168
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "starting_cop": 100000,
+        "rebuys": 15,
+        "rebuy_cop": 1500000,
+        "total_invested_cop": 1600000,
+        "ending_cop": 804416,
+        "net_cop": -795584,
+        "bb100": -15.91168
+      },
+      {
+        "seat": 1,
+        "starting_cop": 100000,
+        "rebuys": 12,
+        "rebuy_cop": 1200000,
+        "total_invested_cop": 1300000,
+        "ending_cop": 3411423,
+        "net_cop": 2111423,
+        "bb100": 42.22846
+      },
+      {
+        "seat": 2,
+        "starting_cop": 100000,
+        "rebuys": 53,
+        "rebuy_cop": 5300000,
+        "total_invested_cop": 5400000,
+        "ending_cop": 2278249,
+        "net_cop": -3121751,
+        "bb100": -62.43502
+      },
+      {
+        "seat": 3,
+        "starting_cop": 100000,
+        "rebuys": 9,
+        "rebuy_cop": 900000,
+        "total_invested_cop": 1000000,
+        "ending_cop": 327038,
+        "net_cop": -672962,
+        "bb100": -13.45924
+      },
+      {
+        "seat": 4,
+        "starting_cop": 100000,
+        "rebuys": 8,
+        "rebuy_cop": 800000,
+        "total_invested_cop": 900000,
+        "ending_cop": 72500,
+        "net_cop": -827500,
+        "bb100": -16.55
+      },
+      {
+        "seat": 5,
+        "starting_cop": 100000,
+        "rebuys": 9,
+        "rebuy_cop": 900000,
+        "total_invested_cop": 1000000,
+        "ending_cop": 1171300,
+        "net_cop": 171300,
+        "bb100": 3.426
+      }
+    ],
+    "table_rake_cop": 3135074,
+    "table_rake_bb100": 62.70148,
+    "turns": 713,
+    "eligible": 9,
+    "successful_calls": 9,
+    "changed": 0,
+    "by_street": {
+      "preflop": {
+        "turns": 496,
+        "mixed": 46,
+        "eligible": 0,
+        "calls": 0,
+        "changed": 0
+      },
+      "flop": {
+        "turns": 84,
+        "mixed": 6,
+        "eligible": 6,
+        "calls": 6,
+        "changed": 0
+      },
+      "turn": {
+        "turns": 74,
+        "mixed": 3,
+        "eligible": 3,
+        "calls": 3,
+        "changed": 0
+      },
+      "river": {
+        "turns": 59,
+        "mixed": 0,
+        "eligible": 0,
+        "calls": 0,
+        "changed": 0
+      }
+    }
+  },
+  "delta_jev_minus_control_cop": 0,
+  "delta_bb100": 0.0,
+  "usage": {
+    "attempts": 9,
+    "ok": 9,
+    "input_tokens": 6725,
+    "output_tokens": 279,
+    "unknown_usage": 0,
+    "known_usd": 0.00028245,
+    "committed_upper_usd": 0.00028245,
+    "remote_seconds": 8.727272000000001,
+    "failures": {}
+  },
+  "max_calls": 300,
+  "max_usd": 0.03,
+  "model": "jev-1.14.0",
+  "paired_checks": 500,
+  "first_advice_change_hand": null,
+  "hands_with_different_hero_net": 0,
+  "hand_log": "cash500-manos.jsonl",
+  "hand_log_sha256": "1ab8c637d1ab790acd8e5359a3ace5d07a54b3830ecb7241916ef756f9763677",
+  "scope": "Una sesión emparejada. Los stacks y las lecturas públicas evolucionan por separado; las diferencias posteriores pueden proceder de decisiones anteriores."
+}

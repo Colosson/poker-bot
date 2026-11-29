@@ -1,0 +1,43 @@
+{
+  "validated_receipts": 96,
+  "incremental_cost_usd": 0,
+  "by_prompt": {
+    "historical": {
+      "valid": 48,
+      "input_tokens": 35400,
+      "output_tokens": 1488,
+      "changed": 6,
+      "successful_usd": 0.0014868
+    },
+    "context": {
+      "valid": 48,
+      "input_tokens": 42164,
+      "output_tokens": 1488,
+      "changed": 4,
+      "successful_usd": 0.001770888
+    }
+  },
+  "by_context": {
+    "frequent_bet": {
+      "spots": 44,
+      "local_raise": 0.9399999999999998,
+      "q_bet_minus_check": 1.0185774857954546,
+      "historic_gain": -0.14962260111860795,
+      "context_gain": -0.1312706052024148,
+      "context_minus_historic": 0.018351995916193176,
+      "historical_raise": 0.34363636363636363,
+      "context_raise": 0.4052272727272727
+    },
+    "occasional_bet": {
+      "spots": 4,
+      "local_raise": 0.28,
+      "q_bet_minus_check": -0.31123046875,
+      "historic_gain": 0.018971923828125,
+      "context_gain": 0.023101318359374998,
+      "context_minus_historic": 0.004129394531249996,
+      "historical_raise": 0.3675,
+      "context_raise": 0.265
+    }
+  },
+  "scope": "Subgrupos descriptivos en estados mixtos de apuesta inicial."
+}

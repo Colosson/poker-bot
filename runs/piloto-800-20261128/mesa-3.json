@@ -1,0 +1,214 @@
+{
+  "mode": "match",
+  "model": "jev-1.14.0",
+  "strategy_sha256": "841177784e3ad41cab977ce81736c9f45a44fff46ff5faaf32f78e65c93c4f37",
+  "formula_version": 2,
+  "live_jev": true,
+  "holdout_seed_start": 1281126,
+  "trials": 72,
+  "min_confidence": 0.0,
+  "state_format": "compact",
+  "profile": "study",
+  "table_settings": {
+    "small_blind": 50,
+    "big_blind": 100,
+    "buy_in_bb": 100,
+    "rake_bps": 500,
+    "rake_cap_bb": 3
+  },
+  "requested_seeds_per_occupancy": 20,
+  "max_calls": 440,
+  "max_usd": 0.018,
+  "occupancies": {
+    "3": {
+      "completed_deal_blocks": 20,
+      "completed_hands_per_policy": 60,
+      "status": "complete",
+      "rules_bb100": 681.25,
+      "jev_bb100": 44.849999999999994,
+      "paired_delta_bb100": -636.4,
+      "paired_95pct_ci_bb100": [
+        -1232.6666666666665,
+        -151.7333333333333
+      ],
+      "simultaneous_99pct_ci_bb100": [
+        -1465.7833333333333,
+        -92.76666666666665
+      ],
+      "evidence": "inconclusive",
+      "recommendation": null,
+      "rules_table_rake_bb100": 48.099999999999994,
+      "jev_table_rake_bb100": 22.116666666666664,
+      "deal_results": [
+        {
+          "seed": 1281126,
+          "rules_bb100": 318.66666666666663,
+          "jev_bb100": 25.0,
+          "delta_bb100": -293.66666666666663
+        },
+        {
+          "seed": 1281127,
+          "rules_bb100": 28.333333333333332,
+          "jev_bb100": 28.333333333333332,
+          "delta_bb100": 0.0
+        },
+        {
+          "seed": 1281128,
+          "rules_bb100": 625.0,
+          "jev_bb100": 28.333333333333332,
+          "delta_bb100": -596.6666666666666
+        },
+        {
+          "seed": 1281129,
+          "rules_bb100": -66.66666666666666,
+          "jev_bb100": -66.66666666666666,
+          "delta_bb100": 0.0
+        },
+        {
+          "seed": 1281130,
+          "rules_bb100": -50.0,
+          "jev_bb100": -3.333333333333333,
+          "delta_bb100": 46.666666666666664
+        },
+        {
+          "seed": 1281131,
+          "rules_bb100": 206.66666666666666,
+          "jev_bb100": 26.666666666666664,
+          "delta_bb100": -180.0
+        },
+        {
+          "seed": 1281132,
+          "rules_bb100": 326.66666666666663,
+          "jev_bb100": 181.66666666666666,
+          "delta_bb100": -145.0
+        },
+        {
+          "seed": 1281133,
+          "rules_bb100": -50.0,
+          "jev_bb100": 90.0,
+          "delta_bb100": 140.0
+        },
+        {
+          "seed": 1281134,
+          "rules_bb100": 754.0,
+          "jev_bb100": 56.666666666666664,
+          "delta_bb100": -697.3333333333333
+        },
+        {
+          "seed": 1281135,
+          "rules_bb100": 4800.0,
+          "jev_bb100": 9.333333333333332,
+          "delta_bb100": -4790.666666666666
+        },
+        {
+          "seed": 1281136,
+          "rules_bb100": 28.333333333333332,
+          "jev_bb100": 28.333333333333332,
+          "delta_bb100": 0.0
+        },
+        {
+          "seed": 1281137,
+          "rules_bb100": 25.0,
+          "jev_bb100": 25.0,
+          "delta_bb100": 0.0
+        },
+        {
+          "seed": 1281138,
+          "rules_bb100": 511.66666666666663,
+          "jev_bb100": -233.33333333333331,
+          "delta_bb100": -745.0
+        },
+        {
+          "seed": 1281139,
+          "rules_bb100": 180.0,
+          "jev_bb100": 25.0,
+          "delta_bb100": -155.0
+        },
+        {
+          "seed": 1281140,
+          "rules_bb100": -66.66666666666666,
+          "jev_bb100": 151.66666666666666,
+          "delta_bb100": 218.33333333333331
+        },
+        {
+          "seed": 1281141,
+          "rules_bb100": 553.6666666666666,
+          "jev_bb100": 28.333333333333332,
+          "delta_bb100": -525.3333333333333
+        },
+        {
+          "seed": 1281142,
+          "rules_bb100": 543.6666666666666,
+          "jev_bb100": 107.66666666666666,
+          "delta_bb100": -436.0
+        },
+        {
+          "seed": 1281143,
+          "rules_bb100": -66.66666666666666,
+          "jev_bb100": -66.66666666666666,
+          "delta_bb100": 0.0
+        },
+        {
+          "seed": 1281144,
+          "rules_bb100": 730.0,
+          "jev_bb100": 306.66666666666663,
+          "delta_bb100": -423.3333333333333
+        },
+        {
+          "seed": 1281145,
+          "rules_bb100": 4293.333333333333,
+          "jev_bb100": 148.33333333333331,
+          "delta_bb100": -4145.0
+        }
+      ],
+      "decision_examples": [
+        {
+          "deal": 1281126,
+          "hero": 0,
+          "seq": 0,
+          "street": "preflop",
+          "pot": 150,
+          "chosen": "call",
+          "inputs": 855,
+          "latency": 384.153,
+          "equity": 0.46693,
+          "pot_odds": 0.42017
+        },
+        {
+          "deal": 1281126,
+          "hero": 0,
+          "seq": 5,
+          "street": "flop",
+          "pot": 300,
+          "chosen": "check",
+          "inputs": 839,
+          "latency": 386.593,
+          "equity": 0.22222,
+          "pot_odds": 0.0
+        },
+        {
+          "deal": 1281126,
+          "hero": 0,
+          "seq": 8,
+          "street": "turn",
+          "pot": 300,
+          "chosen": "check",
+          "inputs": 844,
+          "latency": 479.615,
+          "equity": 0.61111,
+          "pot_odds": 0.0
+        }
+      ],
+      "jev_calls": 196,
+      "fallbacks": {},
+      "inputs": 167112,
+      "outputs": 14756,
+      "known_cost_usd": 0.007018704,
+      "unknown_usage": 0,
+      "baseline_decisions": 158,
+      "jev_latency_p95_ms": 1014.664
+    }
+  },
+  "calls_attempted": 196,
+  "committed_upper_usd": 0.007018704
+}

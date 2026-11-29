@@ -1,0 +1,395 @@
+{
+  "mode": "estimate",
+  "profile": "study",
+  "state_format": "compact",
+  "table_settings": {
+    "small_blind": 50,
+    "big_blind": 100,
+    "buy_in_bb": 100,
+    "rake_bps": 500,
+    "rake_cap_bb": 3
+  },
+  "strategy_sha256": "841177784e3ad41cab977ce81736c9f45a44fff46ff5faaf32f78e65c93c4f37",
+  "calibration_start": 73000,
+  "calibration_seeds": 1000,
+  "reference": {
+    "input_tokens": 5052,
+    "request_bytes": 6451
+  },
+  "reference_mean_latency_seconds": 2.496449,
+  "per_request_reserve_usd": 0.002752512,
+  "occupancies": {
+    "2": {
+      "sample_hands": 2000,
+      "observed_decisions": 7231,
+      "mean_request_bytes": 1254.0,
+      "estimated_mean_input_tokens": 982.1,
+      "tiers": {
+        "20": {
+          "hands_per_policy": 40,
+          "calls": 140,
+          "estimated_input_tokens": 138176,
+          "estimated_usd": 0.005803,
+          "sequential_hours_at_measured_mean": 0.097,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.039,
+            0.21
+          ]
+        },
+        "50": {
+          "hands_per_policy": 100,
+          "calls": 340,
+          "estimated_input_tokens": 334093,
+          "estimated_usd": 0.014032,
+          "sequential_hours_at_measured_mean": 0.236,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.094,
+            0.51
+          ]
+        },
+        "100": {
+          "hands_per_policy": 200,
+          "calls": 705,
+          "estimated_input_tokens": 691666,
+          "estimated_usd": 0.02905,
+          "sequential_hours_at_measured_mean": 0.489,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.196,
+            1.058
+          ]
+        },
+        "250": {
+          "hands_per_policy": 500,
+          "calls": 1770,
+          "estimated_input_tokens": 1739662,
+          "estimated_usd": 0.073066,
+          "sequential_hours_at_measured_mean": 1.227,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.492,
+            2.655
+          ]
+        },
+        "1000": {
+          "hands_per_policy": 2000,
+          "calls": 7231,
+          "estimated_input_tokens": 7101213,
+          "estimated_usd": 0.298251,
+          "sequential_hours_at_measured_mean": 5.014,
+          "sequential_hours_at_1_to_5_4_s": [
+            2.009,
+            10.847
+          ]
+        }
+      }
+    },
+    "3": {
+      "sample_hands": 3000,
+      "observed_decisions": 8548,
+      "mean_request_bytes": 1307.87,
+      "estimated_mean_input_tokens": 1024.2,
+      "tiers": {
+        "20": {
+          "hands_per_policy": 60,
+          "calls": 162,
+          "estimated_input_tokens": 165498,
+          "estimated_usd": 0.006951,
+          "sequential_hours_at_measured_mean": 0.112,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.045,
+            0.243
+          ]
+        },
+        "50": {
+          "hands_per_policy": 150,
+          "calls": 408,
+          "estimated_input_tokens": 416558,
+          "estimated_usd": 0.017495,
+          "sequential_hours_at_measured_mean": 0.283,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.113,
+            0.612
+          ]
+        },
+        "100": {
+          "hands_per_policy": 300,
+          "calls": 834,
+          "estimated_input_tokens": 853134,
+          "estimated_usd": 0.035832,
+          "sequential_hours_at_measured_mean": 0.578,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.232,
+            1.251
+          ]
+        },
+        "250": {
+          "hands_per_policy": 750,
+          "calls": 2124,
+          "estimated_input_tokens": 2174388,
+          "estimated_usd": 0.091324,
+          "sequential_hours_at_measured_mean": 1.473,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.59,
+            3.186
+          ]
+        },
+        "1000": {
+          "hands_per_policy": 3000,
+          "calls": 8548,
+          "estimated_input_tokens": 8755192,
+          "estimated_usd": 0.367718,
+          "sequential_hours_at_measured_mean": 5.928,
+          "sequential_hours_at_1_to_5_4_s": [
+            2.374,
+            12.822
+          ]
+        }
+      }
+    },
+    "4": {
+      "sample_hands": 4000,
+      "observed_decisions": 8617,
+      "mean_request_bytes": 1350.5,
+      "estimated_mean_input_tokens": 1057.6,
+      "tiers": {
+        "20": {
+          "hands_per_policy": 80,
+          "calls": 171,
+          "estimated_input_tokens": 180548,
+          "estimated_usd": 0.007583,
+          "sequential_hours_at_measured_mean": 0.119,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.048,
+            0.257
+          ]
+        },
+        "50": {
+          "hands_per_policy": 200,
+          "calls": 427,
+          "estimated_input_tokens": 452522,
+          "estimated_usd": 0.019006,
+          "sequential_hours_at_measured_mean": 0.296,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.119,
+            0.641
+          ]
+        },
+        "100": {
+          "hands_per_policy": 400,
+          "calls": 853,
+          "estimated_input_tokens": 902745,
+          "estimated_usd": 0.037915,
+          "sequential_hours_at_measured_mean": 0.592,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.237,
+            1.28
+          ]
+        },
+        "250": {
+          "hands_per_policy": 1000,
+          "calls": 2174,
+          "estimated_input_tokens": 2299377,
+          "estimated_usd": 0.096574,
+          "sequential_hours_at_measured_mean": 1.508,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.604,
+            3.261
+          ]
+        },
+        "1000": {
+          "hands_per_policy": 4000,
+          "calls": 8617,
+          "estimated_input_tokens": 9113506,
+          "estimated_usd": 0.382767,
+          "sequential_hours_at_measured_mean": 5.976,
+          "sequential_hours_at_1_to_5_4_s": [
+            2.394,
+            12.926
+          ]
+        }
+      }
+    },
+    "5": {
+      "sample_hands": 5000,
+      "observed_decisions": 8782,
+      "mean_request_bytes": 1388.34,
+      "estimated_mean_input_tokens": 1087.3,
+      "tiers": {
+        "20": {
+          "hands_per_policy": 100,
+          "calls": 185,
+          "estimated_input_tokens": 201267,
+          "estimated_usd": 0.008453,
+          "sequential_hours_at_measured_mean": 0.128,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.051,
+            0.278
+          ]
+        },
+        "50": {
+          "hands_per_policy": 250,
+          "calls": 446,
+          "estimated_input_tokens": 484466,
+          "estimated_usd": 0.020348,
+          "sequential_hours_at_measured_mean": 0.309,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.124,
+            0.669
+          ]
+        },
+        "100": {
+          "hands_per_policy": 500,
+          "calls": 899,
+          "estimated_input_tokens": 977663,
+          "estimated_usd": 0.041062,
+          "sequential_hours_at_measured_mean": 0.623,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.25,
+            1.349
+          ]
+        },
+        "250": {
+          "hands_per_policy": 1250,
+          "calls": 2196,
+          "estimated_input_tokens": 2389163,
+          "estimated_usd": 0.100345,
+          "sequential_hours_at_measured_mean": 1.523,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.61,
+            3.294
+          ]
+        },
+        "1000": {
+          "hands_per_policy": 5000,
+          "calls": 8782,
+          "estimated_input_tokens": 9548284,
+          "estimated_usd": 0.401028,
+          "sequential_hours_at_measured_mean": 6.09,
+          "sequential_hours_at_1_to_5_4_s": [
+            2.439,
+            13.173
+          ]
+        }
+      }
+    },
+    "6": {
+      "sample_hands": 6000,
+      "observed_decisions": 8996,
+      "mean_request_bytes": 1427.31,
+      "estimated_mean_input_tokens": 1117.8,
+      "tiers": {
+        "20": {
+          "hands_per_policy": 120,
+          "calls": 171,
+          "estimated_input_tokens": 191099,
+          "estimated_usd": 0.008026,
+          "sequential_hours_at_measured_mean": 0.119,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.048,
+            0.257
+          ]
+        },
+        "50": {
+          "hands_per_policy": 300,
+          "calls": 440,
+          "estimated_input_tokens": 492237,
+          "estimated_usd": 0.020674,
+          "sequential_hours_at_measured_mean": 0.305,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.122,
+            0.66
+          ]
+        },
+        "100": {
+          "hands_per_policy": 600,
+          "calls": 905,
+          "estimated_input_tokens": 1011619,
+          "estimated_usd": 0.042488,
+          "sequential_hours_at_measured_mean": 0.628,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.251,
+            1.357
+          ]
+        },
+        "250": {
+          "hands_per_policy": 1500,
+          "calls": 2209,
+          "estimated_input_tokens": 2471144,
+          "estimated_usd": 0.103788,
+          "sequential_hours_at_measured_mean": 1.532,
+          "sequential_hours_at_1_to_5_4_s": [
+            0.614,
+            3.313
+          ]
+        },
+        "1000": {
+          "hands_per_policy": 6000,
+          "calls": 8996,
+          "estimated_input_tokens": 10055511,
+          "estimated_usd": 0.422331,
+          "sequential_hours_at_measured_mean": 6.238,
+          "sequential_hours_at_1_to_5_4_s": [
+            2.499,
+            13.494
+          ]
+        }
+      }
+    }
+  },
+  "combined": {
+    "20": {
+      "hands_per_policy": 400,
+      "calls": 829,
+      "estimated_input_tokens": 876588,
+      "estimated_usd": 0.036817,
+      "sequential_hours_at_measured_mean": 0.575,
+      "sequential_hours_at_1_to_5_4_s": [
+        0.23,
+        1.244
+      ]
+    },
+    "50": {
+      "hands_per_policy": 1000,
+      "calls": 2061,
+      "estimated_input_tokens": 2179876,
+      "estimated_usd": 0.091555,
+      "sequential_hours_at_measured_mean": 1.429,
+      "sequential_hours_at_1_to_5_4_s": [
+        0.573,
+        3.092
+      ]
+    },
+    "100": {
+      "hands_per_policy": 2000,
+      "calls": 4196,
+      "estimated_input_tokens": 4436827,
+      "estimated_usd": 0.186347,
+      "sequential_hours_at_measured_mean": 2.91,
+      "sequential_hours_at_1_to_5_4_s": [
+        1.166,
+        6.294
+      ]
+    },
+    "250": {
+      "hands_per_policy": 5000,
+      "calls": 10473,
+      "estimated_input_tokens": 11073734,
+      "estimated_usd": 0.465097,
+      "sequential_hours_at_measured_mean": 7.263,
+      "sequential_hours_at_1_to_5_4_s": [
+        2.909,
+        15.71
+      ]
+    },
+    "1000": {
+      "hands_per_policy": 20000,
+      "calls": 42174,
+      "estimated_input_tokens": 44573706,
+      "estimated_usd": 1.872096,
+      "sequential_hours_at_measured_mean": 29.246,
+      "sequential_hours_at_1_to_5_4_s": [
+        11.715,
+        63.261
+      ]
+    }
+  }
+}

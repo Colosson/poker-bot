@@ -1,0 +1,43 @@
+{
+  "groups": {
+    "value_hu": {
+      "n": 62,
+      "blocks": 56,
+      "gap_bb": 0.6956317204301076,
+      "gap_ci95": [
+        0.2349356890653389,
+        1.1563277517948762
+      ],
+      "shift": 0.12
+    },
+    "draw_hu": {
+      "n": 30,
+      "blocks": 23,
+      "gap_bb": -0.5841145833333333,
+      "gap_ci95": [
+        -1.2407240198754814,
+        0.07249485320881488
+      ],
+      "shift": 0.0
+    },
+    "value_multi": {
+      "n": 154,
+      "blocks": 128,
+      "gap_bb": 1.5423810064935064,
+      "gap_ci95": [
+        0.9295113523054256,
+        2.1552506606815873
+      ],
+      "shift": 0.12
+    }
+  },
+  "chosen": {
+    "value_hu": 0.94,
+    "draw_hu": 0.28,
+    "value_multi": 0.94
+  },
+  "crossfit_gain_per_training_decision_bb": 0.12472795121951219,
+  "crossfit_n": 246,
+  "archived_draws": 24,
+  "scope": "First bet vs check in local mixed short-stack decisions; all tables in a block share the same fold."
+}

@@ -1,0 +1,501 @@
+mano,boton_asiento_desde_1,stack_inicial_COP,recarga_antes_COP,stack_final_COP,neto_mano_COP,neto_acumulado_COP,rake_mesa_COP,cartas_jev,comunitarias,jev_showdown,acciones_jev
+1,1,100000,0,100000,0,0,0,9d 8c,,0,preflop fold
+2,2,100000,0,100000,0,0,10750,Ts 9c,3c 7h Th Td 9h,0,preflop fold
+3,3,100000,0,100000,0,0,2750,4d Qs,4c As 8c 5d Ac,0,preflop fold
+4,4,100000,0,100000,0,0,0,Ah Ks,,0,preflop fold
+5,5,100000,0,105000,5000,5000,0,Jc Kh,,0,
+6,6,105000,0,100000,-5000,0,14000,Qc 9d,Ac 5c Kh As 9c,0,preflop fold
+7,1,100000,0,100000,0,0,0,As 8h,,0,preflop fold
+8,2,100000,0,100000,0,0,13500,2d 8s,Th 5h Kc 8h Tc,0,preflop fold
+9,3,100000,0,100000,0,0,26650,6s Tc,2h 9c 3s 3d Ad,0,preflop fold
+10,4,100000,0,100000,0,0,1250,3s 3c,8d Kh Ts 3d 8s,0,preflop fold
+11,5,100000,0,90000,-10000,-10000,0,4c 5h,,0,preflop fold
+12,6,90000,0,85000,-5000,-15000,0,Ac 9h,,0,preflop fold
+13,1,85000,0,85000,0,-15000,0,3h Kc,,0,preflop fold
+14,2,85000,0,85000,0,-15000,11625,9d 4h,Ah 8s 6s 2d 4s,0,preflop fold
+15,3,85000,0,85000,0,-15000,0,3h Qh,,0,preflop fold
+16,4,85000,0,85000,0,-15000,15425,Jh 7c,Qd 4c 2s Th 4s,0,preflop fold
+17,5,85000,0,110000,25000,10000,2500,Jh Qd,5s 6s 9d 5d Js,1,preflop call | flop check | turn check | river check
+18,6,110000,0,105000,-5000,5000,0,8c 4d,,0,preflop fold
+19,1,105000,0,105000,0,5000,0,7d 3h,,0,preflop fold
+20,2,105000,0,105000,0,5000,4000,Qc Ah,2c 2d Ac Ad 6s,0,preflop fold
+21,3,105000,0,105000,0,5000,0,5c 9c,,0,preflop fold
+22,4,105000,0,105000,0,5000,5000,Ah Qh,7h 6d 5h Qd Js,0,preflop fold
+23,5,105000,0,95000,-10000,-5000,9000,9d 3s,2d 6d 8d 6h Js,0,preflop fold
+24,6,95000,0,85000,-10000,-15000,3662,3d 2d,9c Ad 2s 8h 2c,0,preflop call | preflop fold
+25,1,85000,0,85000,0,-15000,0,Kd 8d,,0,preflop fold
+26,2,85000,0,85000,0,-15000,10750,Jc Ah,Qh Tc 5s 8h 9c,0,preflop fold
+27,3,85000,0,85000,0,-15000,24925,5h Js,3s Ts 3d 4s Th,0,preflop fold
+28,4,85000,0,85000,0,-15000,0,Kc Qs,,0,preflop fold
+29,5,85000,0,98750,13750,-1250,1250,7c 9s,Tc Jc 8s 5d 3s,1,preflop check | flop check | turn check | river check
+30,6,98750,0,11250,-87500,-88750,9250,7d 7h,2d Qh 3h Th 3d,1,preflop call
+31,1,11250,0,11250,0,-88750,0,6h Jc,,0,preflop fold
+32,2,11250,0,11250,0,-88750,12032,3c Kh,Ac 6c 7s 8c 3d,0,preflop fold
+33,3,11250,0,11250,0,-88750,30000,6d Ks,Ac Kd Qs Jd 4s,0,preflop fold
+34,4,11250,0,11250,0,-88750,0,Qh 8c,,0,preflop fold
+35,5,11250,0,16250,5000,-83750,0,5c 4s,,0,
+36,6,16250,0,40375,24125,-59625,2125,Qc Jh,9c 9d Th 7s 8h,1,preflop call
+37,1,40375,0,40375,0,-59625,0,Jd Kd,,0,preflop fold
+38,2,40375,0,40375,0,-59625,7375,7d 9c,Td Qh 6d 4s 6s,0,preflop fold
+39,3,40375,0,40375,0,-59625,0,5s 9d,,0,preflop fold
+40,4,40375,0,40375,0,-59625,0,8d 9c,,0,preflop fold
+41,5,40375,0,82000,41625,-18000,3375,Kc 7d,5d 4s Qh 8d 6c,1,preflop call | flop check | turn check | river check
+42,6,82000,0,77000,-5000,-23000,1471,9d 5c,Ah 3s 6h Ac 8s,0,preflop fold
+43,1,77000,0,122750,45750,22750,4250,Jh Jc,6c 4c Kh Td 2c,1,preflop call | flop check | turn check | river check
+44,2,122750,0,122750,0,22750,0,Qh 5s,,0,preflop fold
+45,3,122750,0,122750,0,22750,0,2h 5s,,0,preflop fold
+46,4,122750,0,122750,0,22750,18200,Js 4c,Qh 4d 3s 3h 8h,0,preflop fold
+47,5,122750,0,100250,-22500,250,3375,7h Td,2s 5c 6c 9s Jd,1,preflop call | flop check | turn check | river check
+48,6,100250,0,90250,-10000,-9750,1500,7d 2d,As 8h Kh 9d 4d,1,preflop call | flop check | turn check | river check
+49,1,90250,0,90250,0,-9750,21850,3c Ac,6d 8h 6c Ts 7s,0,preflop fold
+50,2,90250,0,90250,0,-9750,1000,6d 5c,Jc 7c 3h Js 4c,0,preflop fold
+51,3,90250,0,90250,0,-9750,4000,Th 8s,Ts 3d 9s 2c 7d,0,preflop fold
+52,4,90250,0,90250,0,-9750,2500,Kc 8s,6h 8c Qc 9c 3s,0,preflop fold
+53,5,90250,0,0,-90250,-100000,9275,5s 7h,7c Qh 7d Qs Ac,1,preflop call | flop check | flop call | turn check | river check | river call
+54,6,100000,100000,95000,-5000,-105000,0,5c 6h,,0,preflop fold
+55,1,95000,0,95000,0,-105000,0,4d 8c,,0,preflop fold
+56,2,95000,0,95000,0,-105000,24500,4s 5s,9c Qc 2c 8d 9s,0,preflop fold
+57,3,95000,0,95000,0,-105000,1250,Ks Qs,5s 6d 9s 7h Ac,0,preflop fold
+58,4,95000,0,95000,0,-105000,0,Ac Qd,,0,preflop fold
+59,5,95000,0,100000,5000,-100000,0,9d Ah,,0,
+60,6,100000,0,95000,-5000,-105000,0,Jd 3s,,0,preflop fold
+61,1,95000,0,95000,0,-105000,0,Jc 4h,,0,preflop fold
+62,2,95000,0,95000,0,-105000,0,Jc 3d,,0,preflop fold
+63,3,95000,0,95000,0,-105000,0,6c 5d,,0,preflop fold
+64,4,95000,0,95000,0,-105000,9162,Jd 5s,9c 7h 4d 6c Ah,0,preflop fold
+65,5,95000,0,72500,-22500,-127500,3375,Qh 8h,5s 2h Td Kc 2s,1,preflop call | flop check | turn check | river check
+66,6,72500,0,67500,-5000,-132500,0,2d 8c,,0,preflop fold
+67,1,67500,0,67500,0,-132500,30000,Tc 3d,5d 9c Qs 3h Kh,0,preflop fold
+68,2,67500,0,67500,0,-132500,0,8c Th,,0,preflop fold
+69,3,67500,0,67500,0,-132500,0,Qs Th,,0,preflop fold
+70,4,67500,0,67500,0,-132500,0,5d Th,,0,preflop fold
+71,5,67500,0,40000,-27500,-160000,5500,6d Ks,9h 7d Jh 3c Js,1,preflop call | flop check | turn check | river check
+72,6,40000,0,95000,55000,-105000,5000,Ad Kh,3c Ac Js 8d 6c,1,preflop call | preflop call
+73,1,95000,0,95000,0,-105000,0,9c 2s,,0,preflop fold
+74,2,95000,0,95000,0,-105000,5500,2h Kh,4h Kd 7d Ac 2s,0,preflop fold
+75,3,95000,0,95000,0,-105000,0,5d Ks,,0,preflop fold
+76,4,95000,0,95000,0,-105000,3000,9d Td,Tc 8d 2h Qh 6s,0,preflop fold
+77,5,95000,0,120000,25000,-80000,2500,4h 6c,9c 4s 8d Qd 6h,1,preflop call | flop check | turn check | river check
+78,6,120000,0,115000,-5000,-85000,11750,2d Th,Js 8s Ks 2h 2c,0,preflop fold
+79,1,115000,0,115000,0,-85000,23450,Qc 9c,5h 8d 8c As Tc,0,preflop fold
+80,2,115000,0,115000,0,-85000,15000,9h Ac,Ts Qs 6d Ad 9d,0,preflop fold
+81,3,115000,0,115000,0,-85000,5000,8d 2c,Kc 7h 4s 8s 9d,0,preflop fold
+82,4,115000,0,115000,0,-85000,0,3h 3d,,0,preflop fold
+83,5,115000,0,156625,41625,-43375,3375,Th Qc,6d 8h 4d Td 2c,1,preflop call | flop check | turn check | river check
+84,6,156625,0,0,-156625,-200000,16162,Qd Jd,6h 6c 5c Ad 9s,1,preflop call | flop check | turn check | turn call | river check | river call
+85,1,100000,100000,100000,0,-200000,3750,Ks 6s,4h Th Ts 7d 2s,0,preflop fold
+86,2,100000,0,100000,0,-200000,8000,2c 6d,Kd 8d 9c As 8h,0,preflop fold
+87,3,100000,0,100000,0,-200000,30000,7d 5s,8s 6h Kd Qc Qh,0,preflop fold
+88,4,100000,0,100000,0,-200000,24209,Qd 5d,7h 5h 3h 9s Kd,0,preflop fold
+89,5,100000,0,0,-100000,-300000,10250,Ad 5c,Jc Kc 4c 9s 8s,1,preflop call | flop check | turn check | turn call | river check | river call
+90,6,100000,100000,95000,-5000,-305000,0,8c 4d,,0,preflop fold
+91,1,95000,0,95000,0,-305000,30000,2d 5s,Ah Th 7s 6d Qd,0,preflop fold
+92,2,95000,0,95000,0,-305000,9750,Tc 3d,8h Ts Qd 4s 7s,0,preflop fold
+93,3,95000,0,95000,0,-305000,0,8c 5s,,0,preflop fold
+94,4,95000,0,95000,0,-305000,0,6c 6d,,0,preflop fold
+95,5,95000,0,85000,-10000,-315000,4500,3d Qs,6h 2s 6d 8d Ad,0,preflop fold
+96,6,85000,0,80000,-5000,-320000,0,9d 8c,,0,preflop fold
+97,1,80000,0,80000,0,-320000,1250,Qd 5c,Td 9c 7d 2s 6s,0,preflop fold
+98,2,80000,0,80000,0,-320000,5000,Qc 6h,2d 8c 8d 8s Ts,0,preflop fold
+99,3,80000,0,168000,88000,-232000,7000,Kd Ks,5s Qc Td 3h 7c,1,preflop call | preflop call | flop check | turn check | river check
+100,4,168000,0,168000,0,-232000,0,Ts 3c,,0,preflop fold
+101,5,168000,0,140500,-27500,-259500,4375,7s Kc,2s 3h 6d Qc Jc,0,preflop call | flop check | turn check | river check | river fold
+102,6,140500,0,135500,-5000,-264500,15500,Tc 8c,Kc 5h 6c Ad 9c,0,preflop fold
+103,1,135500,0,135500,0,-264500,11300,7s 8d,Qd 7h 8c Kh 8s,0,preflop fold
+104,2,135500,0,135500,0,-264500,0,5s 6s,,0,preflop fold
+105,3,135500,0,135500,0,-264500,1250,9s 2c,Qc 8c 2h As 7s,0,preflop fold
+106,4,135500,0,135500,0,-264500,1250,3s Ad,Qs Jc Qd 3d,0,preflop fold
+107,5,135500,0,105500,-30000,-294500,3000,Jd 5d,7d Ac 8h 3d Th,1,preflop call | flop check | turn check | river check
+108,6,105500,0,100500,-5000,-299500,3500,Tc 2d,Td As 3c Qs 7d,0,preflop fold
+109,1,100500,0,100500,0,-299500,6000,9h Jc,3s Qh 5c 9s 4s,0,preflop fold
+110,2,100500,0,100500,0,-299500,2500,8c 9d,9c 7d Td 4s Jh,0,preflop fold
+111,3,100500,0,100500,0,-299500,0,8s Ah,,0,preflop fold
+112,4,100500,0,100500,0,-299500,0,4h Ac,,0,preflop fold
+113,5,100500,0,90500,-10000,-309500,0,3c Ts,,0,preflop fold
+114,6,90500,0,70500,-20000,-329500,2000,Jd Th,3h 6c Qh Kc Kh,1,preflop call | flop check | turn check | turn call | river check
+115,1,70500,0,70500,0,-329500,2500,Jc 3s,4h 5d Kh Qd 2d,0,preflop fold
+116,2,70500,0,70500,0,-329500,0,9d Tc,,0,preflop fold
+117,3,70500,0,70500,0,-329500,7000,9h 3c,Ah Jh Qs 8h 5h,0,preflop fold
+118,4,70500,0,70500,0,-329500,0,3s 2s,,0,preflop fold
+119,5,70500,0,95500,25000,-304500,2500,5h 5d,6d Qc 2d 8c Js,1,preflop call | flop check | turn check | river check
+120,6,95500,0,90500,-5000,-309500,0,9s 5d,,0,preflop fold
+121,1,90500,0,90500,0,-309500,7500,Qd 8d,5c 9d Kd 7d Kc,0,preflop fold
+122,2,90500,0,90500,0,-309500,0,2d 3c,,0,preflop fold
+123,3,90500,0,90500,0,-309500,2500,5h Qd,Ah 8h Jd Qs Qc,0,preflop fold
+124,4,90500,0,90500,0,-309500,29445,8d 3c,8c Kc Ac Qd 6h,0,preflop fold
+125,5,90500,0,104250,13750,-295750,1250,6c Ac,7d Ad Js 2c Jd,1,preflop check | flop check | turn check | river check
+126,6,104250,0,132250,28000,-267750,2000,8s 8c,9d 7h 8h 2h Jd,1,preflop call | flop check | turn check | river check
+127,1,132250,0,132250,0,-267750,0,2c 4d,,0,preflop fold
+128,2,132250,0,132250,0,-267750,5500,2s Ad,3s As 3h Ks Js,0,preflop fold
+129,3,132250,0,132250,0,-267750,0,Ks 5s,,0,preflop fold
+130,4,132250,0,132250,0,-267750,0,5h 4c,,0,preflop fold
+131,5,132250,0,109750,-22500,-290250,27000,3c 9h,Qs Qh Td 2h 6c,0,preflop call | flop check | turn fold
+132,6,109750,0,99750,-10000,-300250,4000,3c Qd,7h Ac 8s Ah 4s,0,preflop call | flop check | turn check | river check | river fold
+133,1,99750,0,99750,0,-300250,0,2s 6c,,0,preflop fold
+134,2,99750,0,99750,0,-300250,7500,Td 7c,2c 5h Kc 5s 4h,0,preflop fold
+135,3,99750,0,99750,0,-300250,0,4s 8s,,0,preflop fold
+136,4,99750,0,99750,0,-300250,0,8d 2d,,0,preflop fold
+137,5,99750,0,194275,94525,-205725,10225,Qh Td,5d 6c Ts Qc 6s,1,preflop call | flop check | flop call
+138,6,194275,0,189275,-5000,-210725,2500,Th 6h,Tc 7d Qc 3c 2c,0,preflop fold
+139,1,189275,0,189275,0,-210725,3000,Kd 8d,Qd Qs 5d 5s Kc,0,preflop fold
+140,2,189275,0,189275,0,-210725,0,Jd Kh,,0,preflop fold
+141,3,189275,0,189275,0,-210725,0,Jd Qd,,0,preflop fold
+142,4,189275,0,189275,0,-210725,0,Kd 3s,,0,preflop fold
+143,5,189275,0,275275,86000,-124725,9000,Qs 7s,Qd As 7h Kc Ks,1,preflop call | flop check | turn check | river call
+144,6,275275,0,265275,-10000,-134725,6000,3d 6h,Ts 4h Jd Ad Kc,0,preflop call | flop check | flop fold
+145,1,265275,0,255275,-10000,-144725,1250,9s 9d,7s Js 5s Qc 4c,1,preflop call | flop check | turn check | river check
+146,2,255275,0,255275,0,-144725,26450,9h Jh,2h Kd 6s 2c 6c,0,preflop fold
+147,3,255275,0,255275,0,-144725,30000,9d Kd,8c Ah Ks Js Th,0,preflop fold
+148,4,255275,0,255275,0,-144725,0,9d 4s,,0,preflop fold
+149,5,255275,0,269025,13750,-130975,1250,8s 8c,4s As 6s 2s 7c,1,preflop check | flop check | turn check | river check
+150,6,269025,0,264025,-5000,-135975,0,7c 8d,,0,preflop fold
+151,1,264025,0,264025,0,-135975,0,9h Qh,,0,preflop fold
+152,2,264025,0,264025,0,-135975,0,6d 9c,,0,preflop fold
+153,3,264025,0,264025,0,-135975,10750,Kh 3s,Th 3c 3d Ah Ad,0,preflop fold
+154,4,264025,0,264025,0,-135975,0,4d 2d,,0,preflop fold
+155,5,264025,0,0,-264025,-400000,26652,5c 3c,As 5d Th Ah Qc,1,preflop call | flop check | flop call | turn check | turn call
+156,6,100000,100000,95000,-5000,-405000,0,5h 6d,,0,preflop fold
+157,1,95000,0,95000,0,-405000,0,2c Ad,,0,preflop fold
+158,2,95000,0,95000,0,-405000,3750,Ks 3d,2s 7d 2d 4s,0,preflop fold
+159,3,95000,0,95000,0,-405000,0,5h 7s,,0,preflop fold
+160,4,95000,0,95000,0,-405000,25125,5d Qc,9c 3h Ad Jh 5h,0,preflop fold
+161,5,95000,0,120000,25000,-380000,2500,Jh Jd,9s 5h Qd 5d 9d,1,preflop call | flop check | turn check | river check
+162,6,120000,0,110000,-10000,-390000,1500,6h 3h,7d 8c Jc Ts Ks,1,preflop call | flop check | turn check | river check
+163,1,110000,0,110000,0,-390000,0,8c 7s,,0,preflop fold
+164,2,110000,0,110000,0,-390000,2750,Kc Td,Js 6c 7c Ks 5h,0,preflop fold
+165,3,110000,0,110000,0,-390000,0,6s 9c,,0,preflop fold
+166,4,110000,0,110000,0,-390000,3000,2c Ah,Ac 8c Ks 2d As,0,preflop fold
+167,5,110000,0,100000,-10000,-400000,1250,6h 3h,2d 4s 8c As Qs,1,preflop check | flop check | turn check | river check
+168,6,100000,0,109000,9000,-391000,1000,2c Ts,4h Td 4s 9c Qd,1,preflop call | flop check | turn check | river check
+169,1,109000,0,109000,0,-391000,0,5d Ac,,0,preflop fold
+170,2,109000,0,109000,0,-391000,0,3s 4s,,0,preflop fold
+171,3,109000,0,109000,0,-391000,1250,9d 3h,2d 8c Td 7d 9s,0,preflop fold
+172,4,109000,0,109000,0,-391000,2500,9h 8h,7s Jd 3c 5h 7d,0,preflop fold
+173,5,109000,0,211850,102850,-288150,11150,Qs 5s,Jd 5h Kc 2d 5d,1,preflop call | flop check | flop call | turn check | turn call
+174,6,211850,0,201850,-10000,-298150,30000,5c 4d,9c 7h 8c 9d Jd,0,preflop call | preflop fold
+175,1,201850,0,201850,0,-298150,0,5c 8s,,0,preflop fold
+176,2,201850,0,201850,0,-298150,7000,4s Ah,9c 8s Jc 6s 5d,0,preflop fold
+177,3,201850,0,201850,0,-298150,0,3h 7s,,0,preflop fold
+178,4,201850,0,201850,0,-298150,5500,8s 2d,5c 4s 4c 6s 3s,0,preflop fold
+179,5,201850,0,249350,47500,-250650,5000,5c 2s,5s 5d Th 4h 4s,1,preflop call | flop check | turn check | turn call | river check
+180,6,249350,0,281350,32000,-218650,3000,Qs 7h,Jh Kh 7d 8h 7s,1,preflop call | flop check | turn check | river check | river call
+181,1,281350,0,281350,0,-218650,0,5s 5h,,0,preflop fold
+182,2,281350,0,281350,0,-218650,0,4s Td,,0,preflop fold
+183,3,281350,0,281350,0,-218650,5000,Kd Jc,4h 6c 9c 2h 2c,0,preflop fold
+184,4,281350,0,281350,0,-218650,0,Ac 3s,,0,preflop fold
+185,5,281350,0,198850,-82500,-301150,30000,Jh 6d,7h 5h 7s Qc Jd,0,preflop call | preflop call | flop check | turn fold
+186,6,198850,0,188850,-10000,-311150,1000,Qc 8s,Ks Kd 3s As 4d,1,preflop call | flop check | turn check | river check
+187,1,188850,0,188850,0,-311150,1250,4d Jc,7c Kc 6h 2c Kd,0,preflop fold
+188,2,188850,0,188850,0,-311150,0,9h 8d,,0,preflop fold
+189,3,188850,0,188850,0,-311150,30000,Jc 7c,5d 3c Qd Ts 4s,0,preflop fold
+190,4,188850,0,188850,0,-311150,0,Jd 7c,,0,preflop fold
+191,5,188850,0,178850,-10000,-321150,3500,4s 9d,6d Ts 3h 4h 2c,0,preflop fold
+192,6,178850,0,197350,18500,-302650,1500,3h Jd,9s 5d 7h Jh Tc,1,preflop call | flop check | turn check | river check
+193,1,197350,0,197350,0,-302650,3750,2s 3c,2c 6s 9d 5c 3s,0,preflop fold
+194,2,197350,0,197350,0,-302650,30000,6h 2d,Ac 6d 4c Th 5s,0,preflop fold
+195,3,197350,0,197350,0,-302650,0,5s 7h,,0,preflop fold
+196,4,197350,0,236350,39000,-263650,3500,Kc Ks,Th Jc 4c Jh 7d,1,preflop call | preflop call | flop check | turn check | river check
+197,5,236350,0,188850,-47500,-311150,5000,9c 3h,Ah Jd 5c 6s,0,preflop call | flop check | flop call | turn check | turn fold
+198,6,188850,0,394440,205590,-105560,20760,Jd Ac,3c 3s 5h 9h Ah,1,preflop call | flop check | flop call | turn check | turn call
+199,1,394440,0,394440,0,-105560,2500,5h 6h,9s 7c Qd 8d 9c,0,preflop fold
+200,2,394440,0,394440,0,-105560,3750,6s 3h,7h 6d 8h Ad Js,0,preflop fold
+201,3,394440,0,394440,0,-105560,0,6c 9s,,0,preflop fold
+202,4,394440,0,394440,0,-105560,0,Tc 5h,,0,preflop fold
+203,5,394440,0,359440,-35000,-140560,3750,2d 8c,Ah 3s Kh Qh 7s,1,preflop call | flop check | turn check | river check
+204,6,359440,0,354440,-5000,-145560,3500,8h Kh,Qd Th 6s 4d Qc,0,preflop fold
+205,1,354440,0,354440,0,-145560,0,Js 7c,,0,preflop fold
+206,2,354440,0,354440,0,-145560,16000,2s Tc,Ah Ac 4c As 5s,0,preflop fold
+207,3,354440,0,354440,0,-145560,0,3d 6s,,0,preflop fold
+208,4,354440,0,354440,0,-145560,2500,6c 5s,8h Ah 9s 6s Ks,0,preflop fold
+209,5,354440,0,331940,-22500,-168060,2500,8h Qh,As 9s 7h 5c 3c,1,preflop call | flop check | turn check | river check
+210,6,331940,0,326940,-5000,-173060,2500,2h Tc,8d Jc 6d,0,preflop fold
+211,1,326940,0,326940,0,-173060,0,Kh 4c,,0,preflop fold
+212,2,326940,0,326940,0,-173060,16875,9d 9c,As 8c 8h 2h 7d,0,preflop fold
+213,3,326940,0,326940,0,-173060,0,Ks 6h,,0,preflop fold
+214,4,326940,0,326940,0,-173060,30000,Ks As,3s Jc Jh Kh Js,0,preflop fold
+215,5,326940,0,365940,39000,-134060,3500,5d 5c,Th 9c 2d 3d Ts,1,preflop call | flop check | turn check | river check
+216,6,365940,0,360940,-5000,-139060,18648,Jd 3s,Ts 8d 6h Ac Kc,0,preflop fold
+217,1,360940,0,245940,-115000,-254060,14000,Qs As,9s 8h 2c Qc 8d,1,preflop call | preflop call | flop check | turn check | river call
+218,2,245940,0,245940,0,-254060,0,Qh 8d,,0,preflop fold
+219,3,245940,0,245940,0,-254060,30000,6h 4s,Th 8s Ts Jd 8d,0,preflop fold
+220,4,245940,0,245940,0,-254060,0,2d Kc,,0,preflop fold
+221,5,245940,0,301565,55625,-198435,4375,9c 9h,6d 7s 3s 4s 8c,1,preflop call | flop check | turn check | river check
+222,6,301565,0,296565,-5000,-203435,0,7h Jc,,0,preflop fold
+223,1,296565,0,296565,0,-203435,8600,2c 7c,6h 9h 5s 6d Kd,0,preflop fold
+224,2,296565,0,296565,0,-203435,0,Jh Kc,,0,preflop fold
+225,3,296565,0,296565,0,-203435,8000,8d 4d,2d Td 5c 7c 8s,0,preflop fold
+226,4,296565,0,296565,0,-203435,0,2s 3c,,0,preflop fold
+227,5,296565,0,350565,54000,-149435,6000,9h Ah,Td 9s Kd Ad 5c,1,preflop call | flop check | turn check | river call
+228,6,350565,0,345565,-5000,-154435,0,2c 9s,,0,preflop fold
+229,1,345565,0,345565,0,-154435,0,5s 8s,,0,preflop fold
+230,2,345565,0,345565,0,-154435,4000,2h 2c,9s Ah 3h 6s Jd,0,preflop fold
+231,3,345565,0,345565,0,-154435,0,Jd Js,,0,preflop fold
+232,4,345565,0,345565,0,-154435,0,4s Ad,,0,preflop fold
+233,5,345565,0,323065,-22500,-176935,2500,5s 9h,Kc Jd 7h,0,preflop call | flop check | flop fold
+234,6,323065,0,318065,-5000,-181935,0,5s 7h,,0,preflop fold
+235,1,318065,0,318065,0,-181935,2500,Jd Td,4d 7s Tc Jh 6c,0,preflop fold
+236,2,318065,0,318065,0,-181935,2000,3s 3h,Js Ah 4h 2h 5c,0,preflop fold
+237,3,318065,0,318065,0,-181935,27000,6c Ah,Jd Ac 9h 4d Th,0,preflop fold
+238,4,318065,0,318065,0,-181935,0,7h 3h,,0,preflop fold
+239,5,318065,0,246815,-71250,-253185,8750,6d Jc,4s Td 3h 6h 7c,1,preflop call | flop check | turn check | turn call | river check
+240,6,246815,0,136815,-110000,-363185,12000,Th 3h,9h Kd 7d 9d,0,preflop call | preflop call | flop check | flop call | turn check | turn fold
+241,1,136815,0,136815,0,-363185,1250,Tc 2h,4h 7s 9s Qc 2c,0,preflop fold
+242,2,136815,0,136815,0,-363185,11818,Qd Ad,Qc 6d 4d Kh Ts,0,preflop fold
+243,3,136815,0,136815,0,-363185,0,6s 4d,,0,preflop fold
+244,4,136815,0,136815,0,-363185,0,Kd 6c,,0,preflop fold
+245,5,136815,0,163815,27000,-336185,3000,Ad 2s,8d 4c 8s As 4d,1,preflop call | flop check | turn check | river check
+246,6,163815,0,158815,-5000,-341185,0,8c 2d,,0,preflop fold
+247,1,158815,0,158815,0,-341185,3375,Qs Js,7s Jc 7c 6d 3s,0,preflop fold
+248,2,158815,0,158815,0,-341185,1250,7c 2c,9h Tc 4h 5h Th,0,preflop fold
+249,3,158815,0,158815,0,-341185,0,7c 8h,,0,preflop fold
+250,4,158815,0,158815,0,-341185,0,Kd 3d,,0,preflop fold
+251,5,158815,0,195065,36250,-304935,3750,4c Kd,Kc 4d 8h 3d Qs,1,preflop call | flop check | turn check | river check
+252,6,195065,0,190065,-5000,-309935,0,Tc 7c,,0,preflop fold
+253,1,190065,0,190065,0,-309935,0,3c 5s,,0,preflop fold
+254,2,190065,0,190065,0,-309935,7000,8s 6s,Kc 4s Jc 5d 4h,0,preflop fold
+255,3,190065,0,190065,0,-309935,0,2d 8d,,0,preflop fold
+256,4,190065,0,190065,0,-309935,24204,3d Jc,3h Ts Kh Jh 8d,0,preflop fold
+257,5,190065,0,199065,9000,-300935,1000,4c 7c,4h 9h 5s 7s Kh,1,preflop check | flop check | turn check | river check
+258,6,199065,0,228815,29750,-271185,2750,6d Ah,Ts As 6c 4s Ad,1,preflop call | flop check | turn check | river check
+259,1,228815,0,344315,115500,-155685,12000,Kd Kc,3c Th Td 4h 5h,1,preflop call | flop check | turn call | river call
+260,2,344315,0,344315,0,-155685,0,Qh Tc,,0,preflop fold
+261,3,344315,0,344315,0,-155685,0,2h Kd,,0,preflop fold
+262,4,344315,0,344315,0,-155685,0,Js 8h,,0,preflop fold
+263,5,344315,0,309315,-35000,-190685,3750,6s 8d,4c 2c Qc 3s Tc,0,preflop call | flop check | turn check | river check | river fold
+264,6,309315,0,299315,-10000,-200685,1500,3h 5c,2h 8d Th 9h As,1,preflop call | flop check | turn check | river check
+265,1,299315,0,299315,0,-200685,0,4s 4d,,0,preflop fold
+266,2,299315,0,299315,0,-200685,0,6s Kd,,0,preflop fold
+267,3,299315,0,299315,0,-200685,16250,3c Ah,2d 2c 8s 9c Jh,0,preflop fold
+268,4,299315,0,299315,0,-200685,10000,6d 9d,8d Qs 2d 5s 8h,0,preflop fold
+269,5,299315,0,276815,-22500,-223185,3375,Ad 5s,5c Jh 9h 6d 3d,1,preflop call | flop check | turn check | river check
+270,6,276815,0,271815,-5000,-228185,0,5h 7c,,0,preflop fold
+271,1,271815,0,219315,-52500,-280685,6000,Ts Tc,9h Jh 2s Kh Ad,1,preflop call | flop check | turn call | river check
+272,2,219315,0,219315,0,-280685,0,3d Kh,,0,preflop fold
+273,3,219315,0,219315,0,-280685,1750,3c Qc,Kc 4s 5d,0,preflop fold
+274,4,219315,0,219315,0,-280685,10000,9c Th,3h 6d Kh 2d 5h,0,preflop fold
+275,5,219315,0,224315,5000,-275685,0,3s 6h,,0,
+276,6,224315,0,134315,-90000,-365685,10125,Jh 8h,2s Kd 4c 5s 6d,1,preflop call | preflop call | flop check | turn check | river check
+277,1,134315,0,134315,0,-365685,30000,2c 9d,3d 9h Ac 9c Th,0,preflop fold
+278,2,134315,0,134315,0,-365685,22000,Qd Td,Kh 5h 3d As Js,0,preflop fold
+279,3,134315,0,134315,0,-365685,5250,Kd 8h,Js 3h Td 6d 3c,0,preflop fold
+280,4,134315,0,134315,0,-365685,0,7h Qc,,0,preflop fold
+281,5,134315,0,111815,-22500,-388185,6750,Tc 4c,3s Qd Kd 6h 5d,0,preflop call | flop check | turn check | river fold
+282,6,111815,0,106815,-5000,-393185,0,Th 7h,,0,preflop fold
+283,1,106815,0,106815,0,-393185,0,7s 6d,,0,preflop fold
+284,2,106815,0,106815,0,-393185,2000,4h 4d,6c Tc 7h Kd Ad,0,preflop fold
+285,3,106815,0,106815,0,-393185,0,2s 5h,,0,preflop fold
+286,4,106815,0,106815,0,-393185,8375,6h 3d,Jc Ah 5h 8d Kc,0,preflop fold
+287,5,106815,0,207698,100883,-292302,10932,Ks Td,9h Kc 3c 5d Th,1,preflop call | flop check | turn check | turn call | river check | river call
+288,6,207698,0,211323,3625,-288677,2750,Td Qd,Kc 7s 3d Ks 7c,1,preflop call | flop check | turn check | river check
+289,1,211323,0,211323,0,-288677,2500,Ts 4c,6s 2s 5c 4s Ad,0,preflop fold
+290,2,211323,0,211323,0,-288677,0,4d 6h,,0,preflop fold
+291,3,211323,0,211323,0,-288677,0,2s 6s,,0,preflop fold
+292,4,211323,0,211323,0,-288677,9481,7c 9d,Jd 3s Td As Kh,0,preflop fold
+293,5,211323,0,138823,-72500,-361177,7500,9s Kc,7s 2d Ad 7d Qh,1,preflop call | flop check | flop call | turn check | river check
+294,6,138823,0,157323,18500,-342677,1500,7d 5d,5c 9d 9h Jc 4d,1,preflop call | flop check | turn check | river check
+295,1,157323,0,157323,0,-342677,0,3d 6c,,0,preflop fold
+296,2,157323,0,157323,0,-342677,18750,9s 9c,7c 6c 7h 3s 8h,0,preflop fold
+297,3,157323,0,157323,0,-342677,0,Qs Ad,,0,preflop fold
+298,4,157323,0,157323,0,-342677,0,Ks Qd,,0,preflop fold
+299,5,157323,0,129823,-27500,-370177,4375,Js 8h,5h 5d 2d Kh Ad,1,preflop call | flop check | turn check | river check
+300,6,129823,0,246664,116841,-253336,12982,2d Ad,5s Qd 5c 2h Ts,1,preflop call | preflop call
+301,1,246664,0,316164,69500,-183836,5500,Qh Ac,4s 3d Ks 5d 2c,1,preflop call | flop check | turn check | river check
+302,2,316164,0,355164,39000,-144836,3500,Ts Th,As 7c Tc 7d 7h,1,preflop call | preflop call | flop check | turn check | river check
+303,3,355164,0,355164,0,-144836,0,8s 9c,,0,preflop fold
+304,4,355164,0,355164,0,-144836,0,4d 8h,,0,preflop fold
+305,5,355164,0,298914,-56250,-201086,6750,Ts Qh,2c Qc 6c Tc 7c,1,preflop call | flop check | turn call | river check
+306,6,298914,0,293914,-5000,-206086,3500,Jh 4d,4s Th 8s 8h Kc,0,preflop fold
+307,1,293914,0,293914,0,-206086,2500,8s 4s,6d Js As 2h Tc,0,preflop fold
+308,2,293914,0,293914,0,-206086,0,6d Jd,,0,preflop fold
+309,3,293914,0,293914,0,-206086,0,7d Qh,,0,preflop fold
+310,4,293914,0,293914,0,-206086,0,9d Ac,,0,preflop fold
+311,5,293914,0,271414,-22500,-228586,2500,3h Td,7s Qs 2s Qh 4h,1,preflop call | flop check | turn check | river check
+312,6,271414,0,261414,-10000,-238586,1000,2c 6s,4h Qd As,0,preflop call | flop check | flop fold
+313,1,261414,0,261414,0,-238586,0,5d 8d,,0,preflop fold
+314,2,261414,0,261414,0,-238586,0,3d 5c,,0,preflop fold
+315,3,261414,0,261414,0,-238586,1250,Td Kc,8d 7c As 5c Qs,0,preflop fold
+316,4,261414,0,261414,0,-238586,7000,Ac 2c,Js 8d 7s 3h Kc,0,preflop fold
+317,5,261414,0,261414,0,-238586,5000,Ah 5s,Qs Js Ks 3d Jd,1,preflop call | flop check | flop call | turn check | river check
+318,6,261414,0,279914,18500,-220086,1500,Qd 2s,4s 2h 8c Qh 6d,1,preflop call | flop check | turn check | river check
+319,1,279914,0,325414,45500,-174586,4500,Ks Jc,6d 4c 5d Ah 2d,1,preflop call | preflop call | flop check | turn check | river check
+320,2,325414,0,325414,0,-174586,0,2s 3c,,0,preflop fold
+321,3,325414,0,325414,0,-174586,5050,6d 4d,Jh 8s 2c Td 5d,0,preflop fold
+322,4,325414,0,325414,0,-174586,4375,4s Qc,5c 6d 5d Qs Th,0,preflop fold
+323,5,325414,0,330414,5000,-169586,0,Ad 3d,,0,
+324,6,330414,0,325414,-5000,-174586,3500,5h 3s,7c Js Th 6c Qh,0,preflop fold
+325,1,325414,0,325414,0,-174586,0,9d 4s,,0,preflop fold
+326,2,325414,0,215402,-110012,-284598,11501,Tc Ts,Qs Qd 4c Jd Kh,1,preflop call | preflop call
+327,3,215402,0,215402,0,-284598,0,3c 5c,,0,preflop fold
+328,4,215402,0,215402,0,-284598,24000,3c 2d,3h As 3d Qd 6c,0,preflop fold
+329,5,215402,0,271027,55625,-228973,4375,Js 7d,Jc 4d 8s 5d Jd,1,preflop call | flop check | turn check | river check
+330,6,271027,0,266027,-5000,-233973,0,Js 7h,,0,preflop fold
+331,1,266027,0,266027,0,-233973,2500,8h 9s,8d 2d 5h 9h Ad,0,preflop fold
+332,2,266027,0,266027,0,-233973,3750,Ad 2h,Qh 8h Jc Qs Kh,0,preflop fold
+333,3,266027,0,266027,0,-233973,2500,3d 9s,5s Ks 7c Qc Qh,0,preflop fold
+334,4,266027,0,266027,0,-233973,0,Jc 5s,,0,preflop fold
+335,5,266027,0,193527,-72500,-306473,7500,5d Qh,2s Ad Js 6s,0,preflop call | flop check | flop call | turn check | turn fold
+336,6,193527,0,166027,-27500,-333973,4625,Jc Kh,4s 6c 4d 2h 5c,1,preflop call | flop check | turn check | river check
+337,1,166027,0,166027,0,-333973,6000,Td 9h,4h Ad 4s 6d 8c,0,preflop fold
+338,2,166027,0,166027,0,-333973,0,4c Qh,,0,preflop fold
+339,3,166027,0,166027,0,-333973,3750,Jd 2c,2h 7d 6d 5h 9d,0,preflop fold
+340,4,166027,0,166027,0,-333973,2500,3c Kc,Qs 5d 8d 5s 5h,0,preflop fold
+341,5,166027,0,143527,-22500,-356473,3375,2d 8d,5c 7s 4d 5h 9d,1,preflop call | flop check | turn check | river check
+342,6,143527,0,93527,-50000,-406473,5500,6s Ac,Qs Kd 2h Qd Qh,1,preflop call | flop check | turn check | river check | river call
+343,1,93527,0,93527,0,-406473,0,2s Js,,0,preflop fold
+344,2,93527,0,93527,0,-406473,3375,8h 4h,3c 4d 6h 7c 6s,0,preflop fold
+345,3,93527,0,93527,0,-406473,22015,3h 2h,7s Kh 3d Qc Kc,0,preflop fold
+346,4,93527,0,93527,0,-406473,0,Jh 5s,,0,preflop fold
+347,5,93527,0,98527,5000,-401473,0,8s Ks,,0,
+348,6,98527,0,126527,28000,-373473,2000,Qh Kd,Qd 7c Jc 4h Ts,1,preflop call | flop check | turn check | river check
+349,1,126527,0,126527,0,-373473,5000,Jd 6d,Jc 2d 6s Ad 8s,0,preflop fold
+350,2,126527,0,126527,0,-373473,18125,2d Ah,As Qh 5h 6s 6d,0,preflop fold
+351,3,126527,0,126527,0,-373473,3000,5c Qc,9s Tc 6s 4d 2c,0,preflop fold
+352,4,126527,0,126527,0,-373473,0,Tc 9d,,0,preflop fold
+353,5,126527,0,104027,-22500,-395973,2500,8c 5d,3c 6c Qd 7s Jc,0,preflop check | flop check | turn check | turn call | river check | river fold
+354,6,104027,0,0,-104027,-500000,10903,As 2d,4h 5d Kd 5s Jh,1,preflop call | flop check | flop call | turn check | river check | river call
+355,1,100000,100000,70000,-30000,-530000,5000,8s Qh,6c 5s Td Th 2c,1,preflop call | preflop call | flop check | turn check | river check
+356,2,70000,0,70000,0,-530000,3000,Qd 8s,Td 8c Tc Qs 4d,0,preflop fold
+357,3,70000,0,70000,0,-530000,0,Ks 3d,,0,preflop fold
+358,4,70000,0,70000,0,-530000,5000,5d Kd,9d Ks 2d 3s 5h,0,preflop fold
+359,5,70000,0,75000,5000,-525000,0,8h 7c,,0,
+360,6,75000,0,70000,-5000,-530000,0,6s Qc,,0,preflop fold
+361,1,70000,0,70000,0,-530000,1250,6s Jc,Js Ad 4s 4c 3c,0,preflop fold
+362,2,70000,0,70000,0,-530000,3750,5d Qs,6d 9s 2s 9h Tc,0,preflop fold
+363,3,70000,0,70000,0,-530000,2500,Kh 5s,Jd 9c 6h 3h 8s,0,preflop fold
+364,4,70000,0,70000,0,-530000,0,Th Tc,,0,preflop fold
+365,5,70000,0,95000,25000,-505000,2500,Jd Jh,Kh 8s 3h Js 9c,1,preflop check | flop check | flop call | turn check | river check
+366,6,95000,0,90000,-5000,-510000,0,5c Td,,0,preflop fold
+367,1,90000,0,90000,0,-510000,5000,Qs Jd,8s 2c 7s Jc 8c,0,preflop fold
+368,2,90000,0,90000,0,-510000,0,9h 4s,,0,preflop fold
+369,3,90000,0,90000,0,-510000,30000,6d Kh,9s Td Tc 2d 4h,0,preflop fold
+370,4,90000,0,90000,0,-510000,0,3d 3s,,0,preflop fold
+371,5,90000,0,80000,-10000,-520000,1250,Qs Ac,Td 8s 6d 6s 9d,1,preflop check | flop check | turn check | river check
+372,6,80000,0,75000,-5000,-525000,0,7s 9d,,0,preflop fold
+373,1,75000,0,75000,0,-525000,9000,9c Ks,6d 2s Qd 6h 4c,0,preflop fold
+374,2,75000,0,75000,0,-525000,0,6c 3c,,0,preflop fold
+375,3,75000,0,75000,0,-525000,1250,5h 7h,3d Td 4c Qc Js,0,preflop fold
+376,4,75000,0,75000,0,-525000,0,7c Ad,,0,preflop fold
+377,5,75000,0,65000,-10000,-535000,0,8h 4h,,0,preflop fold
+378,6,65000,0,60000,-5000,-540000,0,Qd 7s,,0,preflop fold
+379,1,60000,0,60000,0,-540000,24000,Jc 6d,8h Jd Qc 2d 3c,0,preflop fold
+380,2,60000,0,60000,0,-540000,0,9h 6c,,0,preflop fold
+381,3,60000,0,60000,0,-540000,0,9h 8s,,0,preflop fold
+382,4,60000,0,60000,0,-540000,3500,3d 2s,2d 9c Qd Jd 9d,0,preflop fold
+383,5,60000,0,3750,-56250,-596250,8438,2h Tc,9s Th Qs 4d Ah,1,preflop call | flop check | turn check | river call
+384,6,3750,0,0,-3750,-600000,1188,9h 8h,4s 9d Qc 3s 2h,1,
+385,1,100000,100000,100000,0,-600000,24119,Ad Th,3h Kd 6d 2c 4c,0,preflop fold
+386,2,100000,0,100000,0,-600000,0,6s 2d,,0,preflop fold
+387,3,100000,0,100000,0,-600000,30000,4d 7d,7c As 2d 2h Qh,0,preflop fold
+388,4,100000,0,100000,0,-600000,2500,4c 9s,5h 5d Kh Qh Jd,0,preflop fold
+389,5,100000,0,141625,41625,-558375,3375,Qh Ks,6c Td 8d Qs 7d,1,preflop call | flop check | turn check | river check
+390,6,141625,0,187625,46000,-512375,4000,6d 5d,6c 8d Kd Ah 5c,1,preflop call | flop check | turn check | turn call | river check
+391,1,187625,0,187625,0,-512375,0,Kd 6h,,0,preflop fold
+392,2,187625,0,249125,61500,-450875,6000,Kd Ks,As 7c 9h Th Kh,1,preflop call | flop check | turn check | river call
+393,3,249125,0,249125,0,-450875,0,Ac Kd,,0,preflop fold
+394,4,249125,0,249125,0,-450875,3375,4h 4s,8h 8c 4d 5c 2c,0,preflop fold
+395,5,249125,0,226625,-22500,-473375,2500,Ts 9h,6c 5c Kh 4c 7d,0,preflop call | flop check | turn check | river check | river fold
+396,6,226625,0,300625,74000,-399375,6000,9d Th,9h 8d 2h 2c Js,1,preflop call | preflop call | flop check | turn check | river check
+397,1,300625,0,300625,0,-399375,0,Jc 7d,,0,preflop fold
+398,2,300625,0,300625,0,-399375,5000,7d Ad,3h 4s 8h Jh Kc,0,preflop fold
+399,3,300625,0,300625,0,-399375,0,Kc 2d,,0,preflop fold
+400,4,300625,0,300625,0,-399375,22000,5d Js,Qd Ks Kh 8h Kd,0,preflop fold
+401,5,300625,0,278125,-22500,-421875,2500,4s 2c,8c Qc 9s Ks,0,preflop call | flop check | turn check | turn fold
+402,6,278125,0,273125,-5000,-426875,0,5d 7h,,0,preflop fold
+403,1,273125,0,307625,34500,-392375,3000,Ks Qs,3s 5d 6c Kh Td,1,preflop call | flop check | turn check | river check
+404,2,307625,0,307625,0,-392375,1500,Jd 9d,8c 3c 2d 3s Qd,0,preflop fold
+405,3,307625,0,307625,0,-392375,2750,3s Qd,Ks 8c 8h 9h 6h,0,preflop fold
+406,4,307625,0,307625,0,-392375,30000,Qs 5d,Kd 7c 4c 8d 6c,0,preflop fold
+407,5,307625,0,349250,41625,-350750,3375,Ts 3h,Kc 5h 2s 8c Tc,1,preflop call | flop check | turn check | river check
+408,6,349250,0,264250,-85000,-435750,9000,4c 5h,9c 6c Kc 9h,0,preflop call | preflop call | flop check | flop call | turn check | turn fold
+409,1,264250,0,264250,0,-435750,5000,7c Ad,8h 3h 5c 9d Js,0,preflop fold
+410,2,264250,0,264250,0,-435750,0,Ts 2h,,0,preflop fold
+411,3,264250,0,264250,0,-435750,9000,9d Ah,2s Qs Qd 3s As,0,preflop fold
+412,4,264250,0,264250,0,-435750,1250,3h Kc,3d 7c Ks 4c 7d,0,preflop fold
+413,5,264250,0,241750,-22500,-458250,2500,5s Td,8s Ah Qd Js 6s,1,preflop call | flop check | turn check | river check
+414,6,241750,0,236750,-5000,-463250,3500,Qd 8c,6d 3c 5c 2c As,0,preflop fold
+415,1,236750,0,236750,0,-463250,0,Kc 3d,,0,preflop fold
+416,2,236750,0,236750,0,-463250,1000,Qd 6d,2s 5c 3d Ad 2d,0,preflop fold
+417,3,236750,0,236750,0,-463250,0,3h 5c,,0,preflop fold
+418,4,236750,0,236750,0,-463250,0,2c Kd,,0,preflop fold
+419,5,236750,0,214250,-22500,-485750,3375,Qs 7h,9c 2h Ah Ac 6s,1,preflop call | flop check | turn check | river check
+420,6,214250,0,0,-214250,-700000,22550,6c Kd,Js 8h 4s 5d 2s,1,preflop call | preflop call | flop check | flop call
+421,1,100000,100000,100000,0,-700000,30000,9h Js,9c 3c Qs Ah 5c,0,preflop fold
+422,2,100000,0,100000,0,-700000,3500,8c 3h,6d Td Ad 6h 5c,0,preflop fold
+423,3,100000,0,100000,0,-700000,8250,4d Jc,Ts 5s 2h 3s Qh,0,preflop fold
+424,4,100000,0,100000,0,-700000,2500,9d 9c,Tc 2c 3d Ks 9s,0,preflop fold
+425,5,100000,0,43750,-56250,-756250,6750,3s 2h,4d 5h 2s 7h 3h,1,preflop call | flop check | turn check | river call
+426,6,43750,0,0,-43750,-800000,18638,7d Tc,Ac Th 8c 5h 4h,1,preflop call | flop check | turn check | turn call | river check | river call
+427,1,100000,100000,100000,0,-800000,16750,Qh 3s,Jc 5c 8h 5d 8c,0,preflop fold
+428,2,100000,0,100000,0,-800000,15250,As 2h,4c Kh 3s Jd 6d,0,preflop fold
+429,3,100000,0,100000,0,-800000,0,Jh 9d,,0,preflop fold
+430,4,100000,0,100000,0,-800000,3375,6s Qs,Qc 5c 5h,0,preflop fold
+431,5,100000,0,98500,-1500,-801500,3000,Ks 8d,6h Jd Qd Th 6s,1,preflop call | flop check | turn check | river check
+432,6,98500,0,58500,-40000,-841500,6000,4h Jd,7c 6c 8s As,0,preflop call | preflop call | flop check | turn check | turn fold
+433,1,58500,0,58500,0,-841500,0,Ks 7d,,0,preflop fold
+434,2,58500,0,58500,0,-841500,1000,8c 5s,4c 2c 9s 4h 8h,0,preflop fold
+435,3,58500,0,58500,0,-841500,0,Kc Td,,0,preflop fold
+436,4,58500,0,58500,0,-841500,2500,6d Qs,Qh 2d 5d Qc 7d,0,preflop fold
+437,5,58500,0,114125,55625,-785875,4375,8d 6s,5h Kh 3d 2d 4c,1,preflop call | flop check | turn check | river check
+438,6,114125,0,109125,-5000,-790875,24975,7c Qd,Kc Qs 9d Js Jc,0,preflop fold
+439,1,109125,0,109125,0,-790875,1250,Kh 3d,Qs Ks Qc 6d 2h,0,preflop fold
+440,2,109125,0,109125,0,-790875,2750,Ad Jc,2s 7d 8d Td 5d,0,preflop fold
+441,3,109125,0,109125,0,-790875,2500,Qc Kc,Jc 4s 5h 2s Ts,0,preflop fold
+442,4,109125,0,109125,0,-790875,2500,6d 2h,2d Js Ad 3s 3c,0,preflop fold
+443,5,109125,0,86625,-22500,-813375,3375,Qs Td,5s Ad 3c 8s 4d,1,preflop call | flop check | turn check | river check
+444,6,86625,0,81625,-5000,-818375,30000,2s 5d,5c 4c 8h 6d Qd,0,preflop fold
+445,1,81625,0,81625,0,-818375,0,Ad 8c,,0,preflop fold
+446,2,81625,0,81625,0,-818375,0,Qh Ad,,0,preflop fold
+447,3,81625,0,81625,0,-818375,0,Jd 6c,,0,preflop fold
+448,4,81625,0,81625,0,-818375,4500,4c 6h,Jh Jd 2h 2c Kc,0,preflop fold
+449,5,81625,0,54125,-27500,-845875,4375,6c Kh,Js 5h Qd 7h Qs,1,preflop call | flop check | turn check | river check
+450,6,54125,0,0,-54125,-900000,5912,9s Kd,5d 5s 2h 4c Jh,1,preflop call | flop check | turn check | turn call
+451,1,100000,100000,100000,0,-900000,4500,Tc 7c,2d Qh Jc 6d 8c,0,preflop fold
+452,2,100000,0,100000,0,-900000,0,2d 4s,,0,preflop fold
+453,3,100000,0,100000,0,-900000,1250,6d Js,Kh 6h Jc 3s Td,0,preflop fold
+454,4,100000,0,100000,0,-900000,30000,Ac Qc,Js 7h 2s 8d 4h,0,preflop fold
+455,5,100000,0,141625,41625,-858375,3375,Js 6d,Jh Qh 8c Th 3d,1,preflop call | flop check | turn check | river check
+456,6,141625,0,136625,-5000,-863375,0,6c 9s,,0,preflop fold
+457,1,136625,0,136625,0,-863375,1250,7d Tc,3h 4s Th Ad 6h,0,preflop fold
+458,2,136625,0,136625,0,-863375,0,6h 8s,,0,preflop fold
+459,3,136625,0,136625,0,-863375,0,4d Kh,,0,preflop fold
+460,4,136625,0,136625,0,-863375,1250,9s Jc,4d 3s 4h Ks Kc,0,preflop fold
+461,5,136625,0,126625,-10000,-873375,14000,2s 9c,Qh 2h Ts Ah Th,0,preflop fold
+462,6,126625,0,121625,-5000,-878375,0,6h As,,0,preflop fold
+463,1,121625,0,121625,0,-878375,1250,4h Ts,5s Qh 9s Kd Td,0,preflop fold
+464,2,121625,0,121625,0,-878375,0,7s 8h,,0,preflop fold
+465,3,121625,0,121625,0,-878375,16616,3s 6h,3d Ks 6s 5c 8s,0,preflop fold
+466,4,121625,0,121625,0,-878375,2500,Ts Ah,Qs 8d 4s 7c Td,0,preflop fold
+467,5,121625,0,157875,36250,-842125,3750,Ts 9c,2d 9s 5d 2s Jd,1,preflop call | flop check | turn check | river check
+468,6,157875,0,152875,-5000,-847125,0,4h 6d,,0,preflop fold
+469,1,152875,0,152875,0,-847125,0,5h 4d,,0,preflop fold
+470,2,152875,0,152875,0,-847125,0,Qh Jc,,0,preflop fold
+471,3,152875,0,191875,39000,-808125,3500,Kc Kd,9h 9d 7s Th Td,1,preflop call | preflop call | flop check | turn check | river check
+472,4,191875,0,191875,0,-808125,3500,Ah Kh,6s 3s 7s,0,preflop fold
+473,5,191875,0,230875,39000,-769125,3500,Kd 6h,2h Ks 3c 5s Qc,1,preflop call | flop check | turn check | river check
+474,6,230875,0,225875,-5000,-774125,0,Jc 5s,,0,preflop fold
+475,1,225875,0,225875,0,-774125,0,4d Qc,,0,preflop fold
+476,2,225875,0,225875,0,-774125,9000,7c Qs,Kc 3c 5h 6h 2s,0,preflop fold
+477,3,225875,0,225875,0,-774125,4500,7c Qd,2c Kc 3h Jd 5c,0,preflop fold
+478,4,225875,0,225875,0,-774125,30000,8c 7c,5s Tc 6h 4s Qh,0,preflop fold
+479,5,225875,0,281500,55625,-718500,4375,6h 6c,Jc 5d 2h 4s 9s,1,preflop call | flop check | turn check | river check
+480,6,281500,0,276500,-5000,-723500,30000,4s 2s,9c 7d Qs Jc Ts,0,preflop fold
+481,1,276500,0,276500,0,-723500,0,6h 3h,,0,preflop fold
+482,2,276500,0,276500,0,-723500,0,2d Qc,,0,preflop fold
+483,3,276500,0,276500,0,-723500,0,5h 8s,,0,preflop fold
+484,4,276500,0,276500,0,-723500,0,3c Kh,,0,preflop fold
+485,5,276500,0,295000,18500,-705000,1500,Qd 5d,5c Qc 6s Kd As,1,preflop check | flop check | turn check | river check
+486,6,295000,0,57500,-237500,-942500,30000,8h 7s,Kc 5d 9s 8d Ks,1,preflop call | flop check | flop call | turn check | turn call | river check | river call
+487,1,57500,0,57500,0,-942500,1250,5d 4d,4c Js Kd Qh,0,preflop fold
+488,2,57500,0,57500,0,-942500,0,Kh Tc,,0,preflop fold
+489,3,57500,0,57500,0,-942500,0,Kc 4d,,0,preflop fold
+490,4,57500,0,57500,0,-942500,1250,9s Jd,5d 3h 4s Ts Th,0,preflop fold
+491,5,57500,0,0,-57500,-1000000,6250,4d Kd,As Ac 7d 2s 3d,1,preflop check | flop check | turn check | turn call | river check | river call
+492,6,100000,100000,95000,-5000,-1005000,0,9c Qd,,0,preflop fold
+493,1,95000,0,0,-95000,-1100000,9750,Qd Kc,2c 5c 4s Ts 3s,1,preflop call | preflop call
+494,2,100000,100000,100000,0,-1100000,0,3s 6d,,0,preflop fold
+495,3,100000,0,100000,0,-1100000,7000,2h Qc,Qh 5s 2s 6c,0,preflop fold
+496,4,100000,0,100000,0,-1100000,0,2c 6h,,0,preflop fold
+497,5,100000,0,136250,36250,-1063750,3750,2s Td,6s 3s 4s 8d 5d,1,preflop call | flop check | turn check | river check
+498,6,136250,0,280250,144000,-919750,14750,9c Qh,8h Kc 9s 9h 8s,1,preflop call | preflop call | flop check | flop call
+499,1,280250,0,280250,0,-919750,0,Qd Td,,0,preflop fold
+500,2,280250,0,280250,0,-919750,0,Jc 7s,,0,preflop fold

@@ -1,0 +1,19 @@
+{
+  "strategy_sha256": "841177784e3ad41cab977ce81736c9f45a44fff46ff5faaf32f78e65c93c4f37",
+  "turns": 1097,
+  "menus_offering_raise": 1097,
+  "serialized_raise_ids_accepted_by_decoder_in_mock": 4242,
+  "turns_by_number_of_raise_sizes": {
+    "3": 146,
+    "4": 951
+  },
+  "turns_by_position_of_first_raise_one_based": {
+    "2": 607,
+    "3": 490
+  },
+  "method": "Rebuilt the request from frozen source; provided a synthetic legitimate typed response to the local decoder for each offered raise. The checkpoint retained chosen actions and did not persist raw requests, confidences or probability distributions.",
+  "provider_references": [
+    "https://docs.typesafe.ai/primitives/choice",
+    "https://docs.typesafe.ai/model-jaggedness"
+  ]
+}

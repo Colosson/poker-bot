@@ -1,0 +1,551 @@
+{
+  "seed": 261129819,
+  "tables_per_depth": 32,
+  "hands_per_table": 96,
+  "tables": 64,
+  "total_hands": 6144,
+  "seats_scored_per_hand": 5,
+  "source_sha256": {
+    "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+    "experiments/calibrate_new_opponents.py": "f8e4fe73b0506f28de82c65eccca912a7a91b96db2cc83ae88997a1aa991a9e6",
+    "strategy/data/preflop_equity.csv": "05fe8d2c8c47af55700f46a9bf38a27a7d4d4708c23787c30e417d6ffe53e7c3",
+    "strategy/policy.py": "01bfe61efa7f7e3bc1a496582cd3b4193373797f8d6abe4cf2ec9c06669652b1",
+    "table/engine.py": "8b0cd8d364d69fabb0d94e7264e324773da4a84240f47cb8b82e94605ce75339"
+  },
+  "method": "Independent calibration seed family. At each new 6-seat table, score five persistent individuals, one per family, over rotating positions with 10 or 20 BB stacks reset every hand. The unscored sixth player's family varies by table. VPIP/PFR count distinct hands; postflop free bets and priced calls have distinct opportunity denominators. Empirical individual quartiles include sampling noise. These labels and rates describe synthetic behavior, not humans, skill or profitability.",
+  "pooled": {
+    "loose_passive": {
+      "hands": 6144,
+      "vpip_pct": 35.807,
+      "pfr_pct": 9.18,
+      "rfi_pct": 10.937,
+      "threebet_pct": 3.863,
+      "post_free_bet_pct": 15.748,
+      "post_call_when_priced_pct": 61.345,
+      "post_fold_when_priced_pct": 31.442,
+      "post_raise_when_priced_pct": 7.212,
+      "individuals": 64,
+      "denominators": {
+        "hands": 6144,
+        "first_in": 2807,
+        "vs_single_raise": 2226,
+        "can_bet_free": 4172,
+        "priced": 1234
+      },
+      "vpip_pct_p25_p75": [
+        31.25,
+        39.583
+      ],
+      "pfr_pct_p25_p75": [
+        6.25,
+        11.458
+      ],
+      "post_free_bet_pct_p25_p75": [
+        12.0,
+        19.048
+      ],
+      "post_call_when_priced_pct_p25_p75": [
+        50.0,
+        70.0
+      ]
+    },
+    "calling_station": {
+      "hands": 6144,
+      "vpip_pct": 51.204,
+      "pfr_pct": 6.169,
+      "rfi_pct": 8.319,
+      "threebet_pct": 1.752,
+      "post_free_bet_pct": 9.816,
+      "post_call_when_priced_pct": 77.618,
+      "post_fold_when_priced_pct": 19.045,
+      "post_raise_when_priced_pct": 3.336,
+      "individuals": 64,
+      "denominators": {
+        "hands": 6144,
+        "first_in": 2957,
+        "vs_single_raise": 2512,
+        "can_bet_free": 6194,
+        "priced": 2158
+      },
+      "vpip_pct_p25_p75": [
+        46.875,
+        55.208
+      ],
+      "pfr_pct_p25_p75": [
+        3.125,
+        8.333
+      ],
+      "post_free_bet_pct_p25_p75": [
+        7.292,
+        11.818
+      ],
+      "post_call_when_priced_pct_p25_p75": [
+        71.875,
+        81.481
+      ]
+    },
+    "tight_passive": {
+      "hands": 6144,
+      "vpip_pct": 14.974,
+      "pfr_pct": 5.68,
+      "rfi_pct": 6.623,
+      "threebet_pct": 2.98,
+      "post_free_bet_pct": 18.391,
+      "post_call_when_priced_pct": 52.51,
+      "post_fold_when_priced_pct": 39.961,
+      "post_raise_when_priced_pct": 7.529,
+      "individuals": 64,
+      "denominators": {
+        "hands": 6144,
+        "first_in": 2597,
+        "vs_single_raise": 2047,
+        "can_bet_free": 2001,
+        "priced": 518
+      },
+      "vpip_pct_p25_p75": [
+        12.5,
+        17.708
+      ],
+      "pfr_pct_p25_p75": [
+        3.125,
+        7.292
+      ],
+      "post_free_bet_pct_p25_p75": [
+        11.765,
+        23.333
+      ],
+      "post_call_when_priced_pct_p25_p75": [
+        40.0,
+        66.667
+      ]
+    },
+    "erratic_aggressive": {
+      "hands": 6144,
+      "vpip_pct": 36.995,
+      "pfr_pct": 26.107,
+      "rfi_pct": 29.789,
+      "threebet_pct": 16.162,
+      "post_free_bet_pct": 30.864,
+      "post_call_when_priced_pct": 56.152,
+      "post_fold_when_priced_pct": 34.899,
+      "post_raise_when_priced_pct": 8.949,
+      "individuals": 64,
+      "denominators": {
+        "hands": 6144,
+        "first_in": 2746,
+        "vs_single_raise": 1584,
+        "can_bet_free": 3726,
+        "priced": 894
+      },
+      "vpip_pct_p25_p75": [
+        34.375,
+        39.583
+      ],
+      "pfr_pct_p25_p75": [
+        21.875,
+        30.208
+      ],
+      "post_free_bet_pct_p25_p75": [
+        25.806,
+        36.364
+      ],
+      "post_call_when_priced_pct_p25_p75": [
+        46.154,
+        64.286
+      ]
+    },
+    "selective_aggressive": {
+      "hands": 6144,
+      "vpip_pct": 21.549,
+      "pfr_pct": 16.732,
+      "rfi_pct": 18.71,
+      "threebet_pct": 8.06,
+      "post_free_bet_pct": 28.372,
+      "post_call_when_priced_pct": 50.282,
+      "post_fold_when_priced_pct": 40.113,
+      "post_raise_when_priced_pct": 9.605,
+      "individuals": 64,
+      "denominators": {
+        "hands": 6144,
+        "first_in": 2651,
+        "vs_single_raise": 1675,
+        "can_bet_free": 2439,
+        "priced": 531
+      },
+      "vpip_pct_p25_p75": [
+        18.75,
+        23.958
+      ],
+      "pfr_pct_p25_p75": [
+        13.542,
+        19.792
+      ],
+      "post_free_bet_pct_p25_p75": [
+        21.569,
+        33.333
+      ],
+      "post_call_when_priced_pct_p25_p75": [
+        33.333,
+        60.0
+      ]
+    }
+  },
+  "by_depth": {
+    "10": {
+      "loose_passive": {
+        "hands": 3072,
+        "vpip_pct": 35.579,
+        "pfr_pct": 9.147,
+        "rfi_pct": 10.551,
+        "threebet_pct": 4.174,
+        "post_free_bet_pct": 15.617,
+        "post_call_when_priced_pct": 59.555,
+        "post_fold_when_priced_pct": 34.508,
+        "post_raise_when_priced_pct": 5.937,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1469,
+          "vs_single_raise": 1102,
+          "can_bet_free": 1921,
+          "priced": 539
+        },
+        "vpip_pct_p25_p75": [
+          31.25,
+          39.583
+        ],
+        "pfr_pct_p25_p75": [
+          6.25,
+          12.5
+        ],
+        "post_free_bet_pct_p25_p75": [
+          12.0,
+          19.048
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          50.0,
+          70.0
+        ]
+      },
+      "calling_station": {
+        "hands": 3072,
+        "vpip_pct": 50.879,
+        "pfr_pct": 5.469,
+        "rfi_pct": 7.297,
+        "threebet_pct": 1.131,
+        "post_free_bet_pct": 10.093,
+        "post_call_when_priced_pct": 77.79,
+        "post_fold_when_priced_pct": 19.979,
+        "post_raise_when_priced_pct": 2.232,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1480,
+          "vs_single_raise": 1238,
+          "can_bet_free": 2903,
+          "priced": 941
+        },
+        "vpip_pct_p25_p75": [
+          46.875,
+          55.208
+        ],
+        "pfr_pct_p25_p75": [
+          3.125,
+          6.25
+        ],
+        "post_free_bet_pct_p25_p75": [
+          7.229,
+          12.121
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          71.429,
+          81.481
+        ]
+      },
+      "tight_passive": {
+        "hands": 3072,
+        "vpip_pct": 14.681,
+        "pfr_pct": 5.371,
+        "rfi_pct": 6.139,
+        "threebet_pct": 2.705,
+        "post_free_bet_pct": 18.77,
+        "post_call_when_priced_pct": 49.78,
+        "post_fold_when_priced_pct": 45.374,
+        "post_raise_when_priced_pct": 4.846,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1352,
+          "vs_single_raise": 998,
+          "can_bet_free": 943,
+          "priced": 227
+        },
+        "vpip_pct_p25_p75": [
+          12.5,
+          18.75
+        ],
+        "pfr_pct_p25_p75": [
+          3.125,
+          7.292
+        ],
+        "post_free_bet_pct_p25_p75": [
+          11.765,
+          25.0
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          36.364,
+          66.667
+        ]
+      },
+      "erratic_aggressive": {
+        "hands": 3072,
+        "vpip_pct": 36.589,
+        "pfr_pct": 25.879,
+        "rfi_pct": 29.139,
+        "threebet_pct": 16.625,
+        "post_free_bet_pct": 28.102,
+        "post_call_when_priced_pct": 57.071,
+        "post_fold_when_priced_pct": 38.636,
+        "post_raise_when_priced_pct": 4.293,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1335,
+          "vs_single_raise": 794,
+          "can_bet_free": 1733,
+          "priced": 396
+        },
+        "vpip_pct_p25_p75": [
+          31.25,
+          41.667
+        ],
+        "pfr_pct_p25_p75": [
+          18.75,
+          32.292
+        ],
+        "post_free_bet_pct_p25_p75": [
+          23.729,
+          31.25
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          46.154,
+          68.75
+        ]
+      },
+      "selective_aggressive": {
+        "hands": 3072,
+        "vpip_pct": 22.331,
+        "pfr_pct": 17.122,
+        "rfi_pct": 19.56,
+        "threebet_pct": 7.908,
+        "post_free_bet_pct": 25.221,
+        "post_call_when_priced_pct": 46.154,
+        "post_fold_when_priced_pct": 47.436,
+        "post_raise_when_priced_pct": 6.41,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1319,
+          "vs_single_raise": 822,
+          "can_bet_free": 1130,
+          "priced": 234
+        },
+        "vpip_pct_p25_p75": [
+          18.75,
+          25.0
+        ],
+        "pfr_pct_p25_p75": [
+          13.542,
+          20.833
+        ],
+        "post_free_bet_pct_p25_p75": [
+          20.0,
+          32.432
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          25.0,
+          57.143
+        ]
+      }
+    },
+    "20": {
+      "loose_passive": {
+        "hands": 3072,
+        "vpip_pct": 36.035,
+        "pfr_pct": 9.212,
+        "rfi_pct": 11.36,
+        "threebet_pct": 3.559,
+        "post_free_bet_pct": 15.86,
+        "post_call_when_priced_pct": 62.734,
+        "post_fold_when_priced_pct": 29.065,
+        "post_raise_when_priced_pct": 8.201,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1338,
+          "vs_single_raise": 1124,
+          "can_bet_free": 2251,
+          "priced": 695
+        },
+        "vpip_pct_p25_p75": [
+          32.292,
+          39.583
+        ],
+        "pfr_pct_p25_p75": [
+          6.25,
+          11.458
+        ],
+        "post_free_bet_pct_p25_p75": [
+          12.0,
+          18.966
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          53.333,
+          70.37
+        ]
+      },
+      "calling_station": {
+        "hands": 3072,
+        "vpip_pct": 51.53,
+        "pfr_pct": 6.868,
+        "rfi_pct": 9.343,
+        "threebet_pct": 2.355,
+        "post_free_bet_pct": 9.572,
+        "post_call_when_priced_pct": 77.486,
+        "post_fold_when_priced_pct": 18.324,
+        "post_raise_when_priced_pct": 4.191,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1477,
+          "vs_single_raise": 1274,
+          "can_bet_free": 3291,
+          "priced": 1217
+        },
+        "vpip_pct_p25_p75": [
+          46.875,
+          55.208
+        ],
+        "pfr_pct_p25_p75": [
+          4.167,
+          9.375
+        ],
+        "post_free_bet_pct_p25_p75": [
+          7.292,
+          11.34
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          72.973,
+          81.818
+        ]
+      },
+      "tight_passive": {
+        "hands": 3072,
+        "vpip_pct": 15.267,
+        "pfr_pct": 5.99,
+        "rfi_pct": 7.149,
+        "threebet_pct": 3.241,
+        "post_free_bet_pct": 18.053,
+        "post_call_when_priced_pct": 54.639,
+        "post_fold_when_priced_pct": 35.739,
+        "post_raise_when_priced_pct": 9.622,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1245,
+          "vs_single_raise": 1049,
+          "can_bet_free": 1058,
+          "priced": 291
+        },
+        "vpip_pct_p25_p75": [
+          12.5,
+          17.708
+        ],
+        "pfr_pct_p25_p75": [
+          4.167,
+          7.292
+        ],
+        "post_free_bet_pct_p25_p75": [
+          11.628,
+          23.077
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          40.0,
+          71.429
+        ]
+      },
+      "erratic_aggressive": {
+        "hands": 3072,
+        "vpip_pct": 37.402,
+        "pfr_pct": 26.335,
+        "rfi_pct": 30.404,
+        "threebet_pct": 15.696,
+        "post_free_bet_pct": 33.266,
+        "post_call_when_priced_pct": 55.422,
+        "post_fold_when_priced_pct": 31.928,
+        "post_raise_when_priced_pct": 12.651,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1411,
+          "vs_single_raise": 790,
+          "can_bet_free": 1993,
+          "priced": 498
+        },
+        "vpip_pct_p25_p75": [
+          34.375,
+          39.583
+        ],
+        "pfr_pct_p25_p75": [
+          22.917,
+          29.167
+        ],
+        "post_free_bet_pct_p25_p75": [
+          27.027,
+          39.655
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          46.154,
+          63.636
+        ]
+      },
+      "selective_aggressive": {
+        "hands": 3072,
+        "vpip_pct": 20.768,
+        "pfr_pct": 16.341,
+        "rfi_pct": 17.868,
+        "threebet_pct": 8.206,
+        "post_free_bet_pct": 31.092,
+        "post_call_when_priced_pct": 53.535,
+        "post_fold_when_priced_pct": 34.343,
+        "post_raise_when_priced_pct": 12.121,
+        "individuals": 32,
+        "denominators": {
+          "hands": 3072,
+          "first_in": 1332,
+          "vs_single_raise": 853,
+          "can_bet_free": 1309,
+          "priced": 297
+        },
+        "vpip_pct_p25_p75": [
+          17.708,
+          23.958
+        ],
+        "pfr_pct_p25_p75": [
+          13.542,
+          18.75
+        ],
+        "post_free_bet_pct_p25_p75": [
+          23.913,
+          37.838
+        ],
+        "post_call_when_priced_pct_p25_p75": [
+          37.5,
+          66.667
+        ]
+      }
+    }
+  },
+  "inference_calls": 0,
+  "cost_usd": 0
+}

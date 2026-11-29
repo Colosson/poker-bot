@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "design": {
+    "seed": 451129366,
+    "blocks_per_depth": 16384,
+    "draws_per_spot": 6,
+    "depths_bb": [
+      10,
+      20
+    ],
+    "minimum_independent_spots": 16,
+    "minimum_changed_spots": 10,
+    "lower_bound_threshold_bb": 0.08,
+    "z_one_sided_simultaneous": 3.163,
+    "source_sha256": {
+      "experiments/train_value_sizing.py": "7a0ed87b63626eaca985ac5761934faca454ac9f02eb8359e3b85e777723174a",
+      "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+      "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+      "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "strategy/policy.py": "01bfe61efa7f7e3bc1a496582cd3b4193373797f8d6abe4cf2ec9c06669652b1",
+      "table/engine.py": "8b0cd8d364d69fabb0d94e7264e324773da4a84240f47cb8b82e94605ce75339"
+    }
+  },
+  "cells": {
+    "10|IP|top_pair_overpair|HU": {
+      "selected": null,
+      "spr_range": [
+        0.19444444444444445,
+        4.5
+      ]
+    },
+    "10|IP|top_pair_overpair|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.05217391304347826,
+        1.3333333333333333
+      ]
+    },
+    "10|IP|two_pair_plus|HU": {
+      "selected": null,
+      "spr_range": [
+        0.020833333333333332,
+        4.5
+      ]
+    },
+    "10|IP|two_pair_plus|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.6041666666666666,
+        1.3333333333333333
+      ]
+    },
+    "10|OOP|top_pair_overpair|HU": {
+      "selected": null,
+      "spr_range": [
+        0.07692307692307693,
+        4.5
+      ]
+    },
+    "10|OOP|top_pair_overpair|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.15555555555555556,
+        3.0
+      ]
+    },
+    "10|OOP|two_pair_plus|HU": {
+      "selected": null,
+      "spr_range": [
+        0.022222222222222223,
+        4.5
+      ]
+    },
+    "10|OOP|two_pair_plus|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.2571428571428571,
+        3.0
+      ]
+    },
+    "20|IP|top_pair_overpair|HU": {
+      "selected": null,
+      "spr_range": [
+        0.0673076923076923,
+        9.5
+      ]
+    },
+    "20|IP|top_pair_overpair|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.3560606060606061,
+        2.6296296296296298
+      ]
+    },
+    "20|IP|two_pair_plus|HU": {
+      "selected": null,
+      "spr_range": [
+        0.00625,
+        9.5
+      ]
+    },
+    "20|IP|two_pair_plus|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.21621621621621623,
+        2.6296296296296298
+      ]
+    },
+    "20|OOP|top_pair_overpair|HU": {
+      "selected": null,
+      "spr_range": [
+        0.16287878787878787,
+        9.5
+      ]
+    },
+    "20|OOP|top_pair_overpair|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.2878787878787879,
+        6.333333333333333
+      ]
+    },
+    "20|OOP|two_pair_plus|HU": {
+      "selected": "pot",
+      "spr_range": [
+        0.06944444444444445,
+        9.5
+      ]
+    },
+    "20|OOP|two_pair_plus|multiway": {
+      "selected": null,
+      "spr_range": [
+        0.328,
+        6.333333333333333
+      ]
+    }
+  }
+}

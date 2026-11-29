@@ -1,0 +1,51 @@
+{
+  "phase": "prespecified_offline_bank",
+  "seed": 281132901,
+  "spots": 48,
+  "expected_calls": 96,
+  "expected_input_tokens": 85835,
+  "expected_usd": 0.00360507,
+  "max_calls": 102,
+  "max_usd": 0.012,
+  "unknown_attempt_reserve_usd": 0.002752512,
+  "q_draws_per_action": 64,
+  "rollout_paths": 6144,
+  "historical_reference_calls": 246,
+  "request_bytes": {
+    "historical": {
+      "mean": 1206.2916666666667,
+      "min": 1111,
+      "max": 1469
+    },
+    "context": {
+      "mean": 1720.125,
+      "min": 1620,
+      "max": 1982
+    }
+  },
+  "history_input_tokens_per_body_byte": 0.6110615818607622,
+  "actual_new_provider_calls": 0,
+  "design": "First free mixed check/bet reached in each independent lineup/deck, with hero seats in a reproducibly shuffled order. Same 48 states and action sizes for both prompts. Neither prompt alters its trajectory. Q holds prior burns/private cards fixed, rerandomizes undealt cards and future policy noise, and thereafter follows the adjusted local candidate. Hypothetical 25% mixtures evaluated against candidate and each other using identical Q. No tuning or selection on the shadow outcomes.",
+  "sources": {
+    "experiments/postflop_ab.py": "719f2fd6865b8c9443645bb3d97fe5e0341411d1f2e971376d559cc5bf21f153",
+    "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+    "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+    "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+    "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+    "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+    "strategy/match_checkpoint.py": "79bf49977d2e76ea4571f621ae55761a3917919e7bf7142dc363e525a94c8320",
+    "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+    "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+    "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+    "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+    "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781",
+    "engine_and_equity": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4",
+    "tuned_advice_shadow.py": "0031a385d7f1d678ae5b188d4ea0ba7a2dd80af31a20d9e1b93de15fd2a7ad55",
+    "tuned_advice.py": "1430ea030957d1d7f634dd02b3179c7e43f9f6a9edd18d1a5f1e88d23d39bf97",
+    "tuned_policy.py": "83658785a0089b86a434ece042b7ccfbdad29e3b455639110081ed1b649d956b",
+    "tuned_frequencies.json": "7c677e24a72999c73ba967a080bce0bf582b2b56ddd7d576551a07829ce303c7",
+    "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+    "value_sizing_parameters.json": "fc2fbd0d81e8b83585e93554e6450893a1b2e0081fc6457f8859d0704881f77e"
+  },
+  "bank_sha256": "dc5848a6453b8df6003428e356c3b3dab37e2dfc9ae84d515d48d7046d66121f"
+}

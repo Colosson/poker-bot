@@ -1,0 +1,47 @@
+{
+  "status": "offline",
+  "calibration_hands": 500,
+  "predicted_hands": 500,
+  "seed": 20261128402,
+  "calibration_hero_turns": 760,
+  "calibration_eligible": 9,
+  "by_street": {
+    "preflop": {
+      "turns": 508,
+      "mixed": 34,
+      "eligible": 0,
+      "calls": 0,
+      "changed": 0
+    },
+    "flop": {
+      "turns": 103,
+      "mixed": 5,
+      "eligible": 5,
+      "calls": 0,
+      "changed": 0
+    },
+    "turn": {
+      "turns": 76,
+      "mixed": 4,
+      "eligible": 4,
+      "calls": 0,
+      "changed": 0
+    },
+    "river": {
+      "turns": 73,
+      "mixed": 0,
+      "eligible": 0,
+      "calls": 0,
+      "changed": 0
+    }
+  },
+  "expected_calls": 9.0,
+  "historical_mean_input_tokens": 746.1658986175115,
+  "expected_usd": 0.00028203,
+  "reserve_per_attempt_usd": 0.002752512,
+  "cap_calls": 300,
+  "cap_usd": 0.03,
+  "elapsed_seconds": 1.262095667,
+  "provider_calls": 0,
+  "note": "Predicción de frecuencia con otra baraja, otro elenco y recorrido local."
+}

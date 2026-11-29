@@ -1,0 +1,2088 @@
+{
+  "status": "complete",
+  "spots": 48,
+  "paired_responses": 96,
+  "fixed_weight": 0.25,
+  "usage": {
+    "attempts": 96,
+    "ok": 96,
+    "input_tokens": 77564,
+    "output_tokens": 2976,
+    "unknown_usage": 0,
+    "known_usd": 0.003257688,
+    "committed_upper_usd": 0.003257688,
+    "remote_seconds": 51.50469999999999,
+    "failures": {}
+  },
+  "bank_sha256": "dc5848a6453b8df6003428e356c3b3dab37e2dfc9ae84d515d48d7046d66121f",
+  "source_sha256": {
+    "experiments/postflop_ab.py": "719f2fd6865b8c9443645bb3d97fe5e0341411d1f2e971376d559cc5bf21f153",
+    "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+    "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+    "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+    "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+    "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+    "strategy/match_checkpoint.py": "79bf49977d2e76ea4571f621ae55761a3917919e7bf7142dc363e525a94c8320",
+    "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+    "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+    "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+    "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+    "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781",
+    "engine_and_equity": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4",
+    "tuned_advice_shadow.py": "0031a385d7f1d678ae5b188d4ea0ba7a2dd80af31a20d9e1b93de15fd2a7ad55",
+    "tuned_advice.py": "1430ea030957d1d7f634dd02b3179c7e43f9f6a9edd18d1a5f1e88d23d39bf97",
+    "tuned_policy.py": "83658785a0089b86a434ece042b7ccfbdad29e3b455639110081ed1b649d956b",
+    "tuned_frequencies.json": "7c677e24a72999c73ba967a080bce0bf582b2b56ddd7d576551a07829ce303c7",
+    "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+    "value_sizing_parameters.json": "fc2fbd0d81e8b83585e93554e6450893a1b2e0081fc6457f8859d0704881f77e"
+  },
+  "historic_vs_local": {
+    "mean_bb": -0.13557305737304687,
+    "stratified_se_bb": 0.0614175188904365,
+    "welch_df": 17.373387428205152,
+    "conditional_mc_se_bb": 0.018008107574569023,
+    "simultaneous_interval_bb": [
+      -0.2862295666910095,
+      0.015083451944915754
+    ]
+  },
+  "context_vs_local": {
+    "mean_bb": -0.11840627823893231,
+    "stratified_se_bb": 0.056414461860863435,
+    "welch_df": 16.334160518416624,
+    "conditional_mc_se_bb": 0.015822648345258913,
+    "simultaneous_interval_bb": [
+      -0.2576204263717085,
+      0.02080786989384391
+    ]
+  },
+  "context_vs_historic": {
+    "mean_bb": 0.017166779134114577,
+    "stratified_se_bb": 0.01415640680426316,
+    "welch_df": 13.7862940713404,
+    "conditional_mc_se_bb": 0.004044563084234018,
+    "simultaneous_interval_bb": [
+      -0.018425085811269042,
+      0.05275864407949819
+    ]
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "depth": 10,
+      "focal": "loose_passive",
+      "block": 2,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_77500",
+      "q": {
+        "check_net_bb": 5.274218749999999,
+        "bet_net_bb": 7.7728515625,
+        "bet_minus_check_bb": 2.4986328125,
+        "paired_mc_se_bb": 0.9543896159810904
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_77500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 764,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.37,
+        "hybrid_bet": 0.7974999999999999,
+        "shift": -0.14249999999999996,
+        "hypothesis_action": "raise_to_77500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 910,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.3685483398437499,
+      "context_gain": -0.3560551757812499,
+      "context_minus_historic": 0.012493164062500006
+    },
+    {
+      "spot": 1,
+      "depth": 10,
+      "focal": "loose_passive",
+      "block": 7,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 5.09375,
+        "bet_net_bb": 7.806640625,
+        "bet_minus_check_bb": 2.712890625,
+        "paired_mc_se_bb": 0.6628737883521412
+      },
+      "historical": {
+        "jev_bet": 0.37,
+        "hybrid_bet": 0.7974999999999999,
+        "shift": -0.14249999999999996,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 752,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.42,
+        "hybrid_bet": 0.8099999999999998,
+        "shift": -0.13,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 892,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.3865869140624999,
+      "context_gain": -0.35267578125,
+      "context_minus_historic": 0.03391113281249991
+    },
+    {
+      "spot": 2,
+      "depth": 10,
+      "focal": "loose_passive",
+      "block": 9,
+      "hero": 0,
+      "seq": 7,
+      "local": "raise_to_30000",
+      "q": {
+        "check_net_bb": -0.103125,
+        "bet_net_bb": -3.274609375,
+        "bet_minus_check_bb": -3.171484375,
+        "paired_mc_se_bb": 0.20441620075484573
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 694,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.24,
+        "hybrid_bet": 0.7649999999999999,
+        "shift": -0.17499999999999993,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 834,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.46779394531249985,
+      "context_gain": 0.5550097656249998,
+      "context_minus_historic": 0.08721582031249997
+    },
+    {
+      "spot": 3,
+      "depth": 10,
+      "focal": "loose_passive",
+      "block": 13,
+      "hero": 3,
+      "seq": 7,
+      "local": "raise_to_22500",
+      "q": {
+        "check_net_bb": 4.97265625,
+        "bet_net_bb": 4.275,
+        "bet_minus_check_bb": -0.6976562499999998,
+        "paired_mc_se_bb": 0.47056781083350135
+      },
+      "historical": {
+        "jev_bet": 0.59,
+        "hybrid_bet": 0.8524999999999998,
+        "shift": -0.08750000000000002,
+        "hypothesis_action": "raise_to_22500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 691,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.44,
+        "hybrid_bet": 0.8149999999999998,
+        "shift": -0.125,
+        "hypothesis_action": "raise_to_22500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 831,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.06104492187499999,
+      "context_gain": 0.08720703124999997,
+      "context_minus_historic": 0.02616210937499998
+    },
+    {
+      "spot": 4,
+      "depth": 10,
+      "focal": "loose_passive",
+      "block": 15,
+      "hero": 3,
+      "seq": 7,
+      "local": "raise_to_35000",
+      "q": {
+        "check_net_bb": 2.96796875,
+        "bet_net_bb": 4.12734375,
+        "bet_minus_check_bb": 1.1593750000000003,
+        "paired_mc_se_bb": 0.632401732006516
+      },
+      "historical": {
+        "jev_bet": 0.28,
+        "hybrid_bet": 0.7749999999999999,
+        "shift": -0.16499999999999992,
+        "hypothesis_action": "raise_to_35000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 757,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.31,
+        "hybrid_bet": 0.7824999999999999,
+        "shift": -0.15749999999999997,
+        "hypothesis_action": "raise_to_35000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 900,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.19129687499999995,
+      "context_gain": -0.1826015625,
+      "context_minus_historic": 0.008695312499999941
+    },
+    {
+      "spot": 5,
+      "depth": 10,
+      "focal": "calling_station",
+      "block": 17,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_10000",
+      "q": {
+        "check_net_bb": 2.107421875,
+        "bet_net_bb": 3.025,
+        "bet_minus_check_bb": 0.9175781249999999,
+        "paired_mc_se_bb": 0.33641095959032585
+      },
+      "historical": {
+        "jev_bet": 0.19,
+        "hybrid_bet": 0.7524999999999998,
+        "shift": -0.1875,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 694,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.32,
+        "hybrid_bet": 0.7849999999999998,
+        "shift": -0.15500000000000003,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 831,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.17204589843749998,
+      "context_gain": -0.142224609375,
+      "context_minus_historic": 0.029821289062499978
+    },
+    {
+      "spot": 6,
+      "depth": 10,
+      "focal": "calling_station",
+      "block": 35,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_72500",
+      "q": {
+        "check_net_bb": 15.621876562499999,
+        "bet_net_bb": 18.6727546875,
+        "bet_minus_check_bb": 3.050878125,
+        "paired_mc_se_bb": 1.5259126494275093
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 891,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.62,
+        "hybrid_bet": 0.8599999999999999,
+        "shift": -0.07999999999999996,
+        "hypothesis_action": "raise_to_72500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 1034,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.4500045234374999,
+      "context_gain": -0.24407024999999988,
+      "context_minus_historic": 0.20593427343750004
+    },
+    {
+      "spot": 7,
+      "depth": 10,
+      "focal": "calling_station",
+      "block": 49,
+      "hero": 1,
+      "seq": 6,
+      "local": "raise_to_20000",
+      "q": {
+        "check_net_bb": 1.0160156249999999,
+        "bet_net_bb": -2.82109375,
+        "bet_minus_check_bb": -3.837109375,
+        "paired_mc_se_bb": 0.46198524556702114
+      },
+      "historical": {
+        "jev_bet": 0.22,
+        "hybrid_bet": 0.7599999999999999,
+        "shift": -0.17999999999999994,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 820,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.26,
+        "hybrid_bet": 0.7699999999999998,
+        "shift": -0.17000000000000004,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 959,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.6906796874999998,
+      "context_gain": 0.6523085937500002,
+      "context_minus_historic": -0.038371093749999585
+    },
+    {
+      "spot": 8,
+      "depth": 10,
+      "focal": "calling_station",
+      "block": 61,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_10000",
+      "q": {
+        "check_net_bb": 1.80390625,
+        "bet_net_bb": 2.44140625,
+        "bet_minus_check_bb": 0.6375,
+        "paired_mc_se_bb": 0.31852962736911106
+      },
+      "historical": {
+        "jev_bet": 0.31,
+        "hybrid_bet": 0.7824999999999999,
+        "shift": -0.15749999999999997,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 691,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 828,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.10040624999999997,
+      "context_gain": -0.09403124999999997,
+      "context_minus_historic": 0.006375000000000006
+    },
+    {
+      "spot": 9,
+      "depth": 10,
+      "focal": "calling_station",
+      "block": 62,
+      "hero": 1,
+      "seq": 6,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 0.59921875,
+        "bet_net_bb": -0.9914062500000002,
+        "bet_minus_check_bb": -1.5906250000000002,
+        "paired_mc_se_bb": 0.5638540525784371
+      },
+      "historical": {
+        "jev_bet": 0.2,
+        "hybrid_bet": 0.7549999999999999,
+        "shift": -0.18499999999999994,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 755,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.28,
+        "hybrid_bet": 0.7749999999999999,
+        "shift": -0.16499999999999992,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 895,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.2942656249999999,
+      "context_gain": 0.2624531249999999,
+      "context_minus_historic": -0.03181250000000002
+    },
+    {
+      "spot": 10,
+      "depth": 10,
+      "focal": "tight_passive",
+      "block": 0,
+      "hero": 3,
+      "seq": 9,
+      "local": "check",
+      "q": {
+        "check_net_bb": 1.2734375,
+        "bet_net_bb": 0.30078124999999994,
+        "bet_minus_check_bb": -0.97265625,
+        "paired_mc_se_bb": 0.38171554598288876
+      },
+      "historical": {
+        "jev_bet": 0.25,
+        "hybrid_bet": 0.2725,
+        "shift": -0.007500000000000007,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 690,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.13,
+        "hybrid_bet": 0.24250000000000002,
+        "shift": -0.037500000000000006,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 828,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.007294921875000007,
+      "context_gain": 0.03647460937500001,
+      "context_minus_historic": 0.029179687500000002
+    },
+    {
+      "spot": 11,
+      "depth": 10,
+      "focal": "tight_passive",
+      "block": 2,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_25000",
+      "q": {
+        "check_net_bb": -2.7511718750000003,
+        "bet_net_bb": -3.5363281250000003,
+        "bet_minus_check_bb": -0.78515625,
+        "paired_mc_se_bb": 0.22820871123232012
+      },
+      "historical": {
+        "jev_bet": 0.29,
+        "hybrid_bet": 0.7774999999999999,
+        "shift": -0.16249999999999998,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 687,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.27,
+        "hybrid_bet": 0.7724999999999999,
+        "shift": -0.16749999999999998,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 825,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.12758789062499998,
+      "context_gain": 0.131513671875,
+      "context_minus_historic": 0.00392578125000001
+    },
+    {
+      "spot": 12,
+      "depth": 10,
+      "focal": "tight_passive",
+      "block": 19,
+      "hero": 5,
+      "seq": 9,
+      "local": "check",
+      "q": {
+        "check_net_bb": 5.8031250000000005,
+        "bet_net_bb": 6.9164062500000005,
+        "bet_minus_check_bb": 1.11328125,
+        "paired_mc_se_bb": 0.40503671415792447
+      },
+      "historical": {
+        "jev_bet": 0.56,
+        "hybrid_bet": 0.35000000000000003,
+        "shift": 0.07,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 693,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.2975,
+        "shift": 0.01749999999999996,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 833,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.07792968750000001,
+      "context_gain": 0.019482421874999954,
+      "context_minus_historic": -0.05844726562500006
+    },
+    {
+      "spot": 13,
+      "depth": 10,
+      "focal": "tight_passive",
+      "block": 54,
+      "hero": 3,
+      "seq": 7,
+      "local": "raise_to_80000",
+      "q": {
+        "check_net_bb": 2.7562499999999996,
+        "bet_net_bb": 3.2664062499999997,
+        "bet_minus_check_bb": 0.5101562500000001,
+        "paired_mc_se_bb": 0.6742290384131043
+      },
+      "historical": {
+        "jev_bet": 0.43,
+        "hybrid_bet": 0.8124999999999999,
+        "shift": -0.12749999999999995,
+        "hypothesis_action": "raise_to_80000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 761,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.34,
+        "hybrid_bet": 0.7899999999999998,
+        "shift": -0.15000000000000002,
+        "hypothesis_action": "raise_to_80000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 907,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.06504492187499998,
+      "context_gain": -0.07652343750000003,
+      "context_minus_historic": -0.011478515625000046
+    },
+    {
+      "spot": 14,
+      "depth": 10,
+      "focal": "tight_passive",
+      "block": 56,
+      "hero": 5,
+      "seq": 8,
+      "local": "raise_to_77500",
+      "q": {
+        "check_net_bb": 14.672265625000001,
+        "bet_net_bb": 14.582421875000001,
+        "bet_minus_check_bb": -0.08984374999999974,
+        "paired_mc_se_bb": 0.7181975682277882
+      },
+      "historical": {
+        "jev_bet": 0.26,
+        "hybrid_bet": 0.7699999999999998,
+        "shift": -0.17000000000000004,
+        "hypothesis_action": "raise_to_77500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 820,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.25,
+        "hybrid_bet": 0.7674999999999998,
+        "shift": -0.1725,
+        "hypothesis_action": "raise_to_77500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 962,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.015273437499999959,
+      "context_gain": 0.015498046874999954,
+      "context_minus_historic": 0.0002246093749999952
+    },
+    {
+      "spot": 15,
+      "depth": 10,
+      "focal": "erratic_aggressive",
+      "block": 9,
+      "hero": 2,
+      "seq": 8,
+      "local": "raise_to_50000",
+      "q": {
+        "check_net_bb": 8.964453125,
+        "bet_net_bb": 10.64375,
+        "bet_minus_check_bb": 1.679296875,
+        "paired_mc_se_bb": 0.5795964903335663
+      },
+      "historical": {
+        "jev_bet": 0.27,
+        "hybrid_bet": 0.7724999999999999,
+        "shift": -0.16749999999999998,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 691,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.25,
+        "hybrid_bet": 0.7674999999999998,
+        "shift": -0.1725,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 830,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.28128222656249996,
+      "context_gain": -0.2896787109375,
+      "context_minus_historic": -0.008396484375000013
+    },
+    {
+      "spot": 16,
+      "depth": 10,
+      "focal": "erratic_aggressive",
+      "block": 29,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_10000",
+      "q": {
+        "check_net_bb": 3.978125,
+        "bet_net_bb": 3.5964843749999997,
+        "bet_minus_check_bb": -0.381640625,
+        "paired_mc_se_bb": 0.46813095439194624
+      },
+      "historical": {
+        "jev_bet": 0.36,
+        "hybrid_bet": 0.7949999999999998,
+        "shift": -0.14500000000000002,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 690,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.51,
+        "hybrid_bet": 0.8324999999999998,
+        "shift": -0.10750000000000004,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 827,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.05533789062500001,
+      "context_gain": 0.04102636718750002,
+      "context_minus_historic": -0.014311523437499994
+    },
+    {
+      "spot": 17,
+      "depth": 10,
+      "focal": "erratic_aggressive",
+      "block": 38,
+      "hero": 0,
+      "seq": 9,
+      "local": "check",
+      "q": {
+        "check_net_bb": -0.04921875000000003,
+        "bet_net_bb": -1.540234375,
+        "bet_minus_check_bb": -1.491015625,
+        "paired_mc_se_bb": 0.4557364768758934
+      },
+      "historical": {
+        "jev_bet": 0.31,
+        "hybrid_bet": 0.28750000000000003,
+        "shift": 0.007500000000000007,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 699,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.19,
+        "hybrid_bet": 0.2575,
+        "shift": -0.02250000000000002,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 840,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.01118261718750001,
+      "context_gain": 0.03354785156250003,
+      "context_minus_historic": 0.04473046875000004
+    },
+    {
+      "spot": 18,
+      "depth": 10,
+      "focal": "erratic_aggressive",
+      "block": 52,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_20000",
+      "q": {
+        "check_net_bb": 3.0843749999999996,
+        "bet_net_bb": 4.3625,
+        "bet_minus_check_bb": 1.278125,
+        "paired_mc_se_bb": 0.44935176386489467
+      },
+      "historical": {
+        "jev_bet": 0.3,
+        "hybrid_bet": 0.7799999999999998,
+        "shift": -0.16000000000000003,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 682,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.28,
+        "hybrid_bet": 0.7749999999999999,
+        "shift": -0.16499999999999992,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 818,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.20450000000000004,
+      "context_gain": -0.2108906249999999,
+      "context_minus_historic": -0.006390624999999844
+    },
+    {
+      "spot": 19,
+      "depth": 10,
+      "focal": "erratic_aggressive",
+      "block": 72,
+      "hero": 1,
+      "seq": 7,
+      "local": "raise_to_46250",
+      "q": {
+        "check_net_bb": 0.24375,
+        "bet_net_bb": 0.1357421875,
+        "bet_minus_check_bb": -0.1080078125,
+        "paired_mc_se_bb": 0.11458853045150355
+      },
+      "historical": {
+        "jev_bet": 0.24,
+        "hybrid_bet": 0.7649999999999999,
+        "shift": -0.17499999999999993,
+        "hypothesis_action": "raise_to_46250",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 760,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.28,
+        "hybrid_bet": 0.7749999999999999,
+        "shift": -0.16499999999999992,
+        "hypothesis_action": "raise_to_46250",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 903,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.018901367187499993,
+      "context_gain": 0.017821289062499992,
+      "context_minus_historic": -0.0010800781250000016
+    },
+    {
+      "spot": 20,
+      "depth": 10,
+      "focal": "selective_aggressive",
+      "block": 8,
+      "hero": 4,
+      "seq": 9,
+      "local": "check",
+      "q": {
+        "check_net_bb": 4.2328125000000005,
+        "bet_net_bb": 4.3382812500000005,
+        "bet_minus_check_bb": 0.10546875000000003,
+        "paired_mc_se_bb": 0.11655296961709084
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.2975,
+        "shift": 0.01749999999999996,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 696,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.39,
+        "hybrid_bet": 0.3075,
+        "shift": 0.02749999999999997,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 836,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.0018457031249999962,
+      "context_gain": 0.0029003906249999976,
+      "context_minus_historic": 0.0010546875000000014
+    },
+    {
+      "spot": 21,
+      "depth": 10,
+      "focal": "selective_aggressive",
+      "block": 10,
+      "hero": 4,
+      "seq": 7,
+      "local": "raise_to_80000",
+      "q": {
+        "check_net_bb": 6.6656249999999995,
+        "bet_net_bb": 6.955078125,
+        "bet_minus_check_bb": 0.28945312499999987,
+        "paired_mc_se_bb": 0.6818071945648277
+      },
+      "historical": {
+        "jev_bet": 0.38,
+        "hybrid_bet": 0.7999999999999998,
+        "shift": -0.14,
+        "hypothesis_action": "raise_to_80000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 758,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.64,
+        "hybrid_bet": 0.8649999999999999,
+        "shift": -0.07499999999999996,
+        "hypothesis_action": "raise_to_80000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 904,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.04052343749999999,
+      "context_gain": -0.021708984374999976,
+      "context_minus_historic": 0.018814453125000012
+    },
+    {
+      "spot": 22,
+      "depth": 10,
+      "focal": "selective_aggressive",
+      "block": 13,
+      "hero": 2,
+      "seq": 10,
+      "local": "raise_to_20000",
+      "q": {
+        "check_net_bb": -1.2234375,
+        "bet_net_bb": -5.76875,
+        "bet_minus_check_bb": -4.5453125,
+        "paired_mc_se_bb": 0.30944883227943704
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 685,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.69,
+        "hybrid_bet": 0.8774999999999998,
+        "shift": -0.0625,
+        "hypothesis_action": "raise_to_20000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 821,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.6704335937499998,
+      "context_gain": 0.28408203125,
+      "context_minus_historic": -0.3863515624999998
+    },
+    {
+      "spot": 23,
+      "depth": 10,
+      "focal": "selective_aggressive",
+      "block": 20,
+      "hero": 2,
+      "seq": 8,
+      "local": "raise_to_22500",
+      "q": {
+        "check_net_bb": 4.11875,
+        "bet_net_bb": 5.853515625,
+        "bet_minus_check_bb": 1.7347656249999996,
+        "paired_mc_se_bb": 0.3011565304364124
+      },
+      "historical": {
+        "jev_bet": 0.32,
+        "hybrid_bet": 0.7849999999999998,
+        "shift": -0.15500000000000003,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 694,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.44,
+        "hybrid_bet": 0.8149999999999998,
+        "shift": -0.125,
+        "hypothesis_action": "raise_to_22500",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 834,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.268888671875,
+      "context_gain": -0.21684570312499996,
+      "context_minus_historic": 0.05204296875000003
+    },
+    {
+      "spot": 24,
+      "depth": 20,
+      "focal": "loose_passive",
+      "block": 0,
+      "hero": 2,
+      "seq": 9,
+      "local": "raise_to_60000",
+      "q": {
+        "check_net_bb": 12.1515625,
+        "bet_net_bb": 15.5875,
+        "bet_minus_check_bb": 3.4359374999999996,
+        "paired_mc_se_bb": 1.8118949006193423
+      },
+      "historical": {
+        "jev_bet": 0.34,
+        "hybrid_bet": 0.7899999999999998,
+        "shift": -0.15000000000000002,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 758,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.47,
+        "hybrid_bet": 0.8224999999999998,
+        "shift": -0.11750000000000005,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 901,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.515390625,
+      "context_gain": -0.40372265625000014,
+      "context_minus_historic": 0.11166796874999985
+    },
+    {
+      "spot": 25,
+      "depth": 20,
+      "focal": "loose_passive",
+      "block": 11,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_17500",
+      "q": {
+        "check_net_bb": -4.62295,
+        "bet_net_bb": -12.2515625,
+        "bet_minus_check_bb": -7.6286125,
+        "paired_mc_se_bb": 1.2352196206917077
+      },
+      "historical": {
+        "jev_bet": 0.34,
+        "hybrid_bet": 0.7899999999999998,
+        "shift": -0.15000000000000002,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 751,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.33,
+        "hybrid_bet": 0.7874999999999999,
+        "shift": -0.15249999999999997,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 893,
+        "output_tokens": 31
+      },
+      "historic_gain": 1.1442918750000002,
+      "context_gain": 1.1633634062499998,
+      "context_minus_historic": 0.019071531249999607
+    },
+    {
+      "spot": 26,
+      "depth": 20,
+      "focal": "loose_passive",
+      "block": 13,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 5.576465625,
+        "bet_net_bb": 8.859765625,
+        "bet_minus_check_bb": 3.2833,
+        "paired_mc_se_bb": 1.5913601455881285
+      },
+      "historical": {
+        "jev_bet": 0.38,
+        "hybrid_bet": 0.7999999999999998,
+        "shift": -0.14,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 756,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.54,
+        "hybrid_bet": 0.8399999999999999,
+        "shift": -0.09999999999999998,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 899,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.45966200000000007,
+      "context_gain": -0.32832999999999996,
+      "context_minus_historic": 0.13133200000000012
+    },
+    {
+      "spot": 27,
+      "depth": 20,
+      "focal": "loose_passive",
+      "block": 15,
+      "hero": 5,
+      "seq": 7,
+      "local": "raise_to_38750",
+      "q": {
+        "check_net_bb": 11.9765625,
+        "bet_net_bb": 9.2431640625,
+        "bet_minus_check_bb": -2.7333984374999996,
+        "paired_mc_se_bb": 1.269794262428481
+      },
+      "historical": {
+        "jev_bet": 0.4,
+        "hybrid_bet": 0.8049999999999998,
+        "shift": -0.135,
+        "hypothesis_action": "raise_to_38750",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 758,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.6,
+        "hybrid_bet": 0.8549999999999999,
+        "shift": -0.08499999999999996,
+        "hypothesis_action": "raise_to_38750",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 901,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.36900878906249995,
+      "context_gain": 0.23233886718749985,
+      "context_minus_historic": -0.1366699218750001
+    },
+    {
+      "spot": 28,
+      "depth": 20,
+      "focal": "loose_passive",
+      "block": 17,
+      "hero": 2,
+      "seq": 10,
+      "local": "raise_to_62500",
+      "q": {
+        "check_net_bb": 10.0619140625,
+        "bet_net_bb": 15.871875000000001,
+        "bet_minus_check_bb": 5.8099609375000005,
+        "paired_mc_se_bb": 1.5464092657990935
+      },
+      "historical": {
+        "jev_bet": 0.26,
+        "hybrid_bet": 0.7699999999999998,
+        "shift": -0.17000000000000004,
+        "hypothesis_action": "raise_to_62500",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 765,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.33,
+        "hybrid_bet": 0.7874999999999999,
+        "shift": -0.15249999999999997,
+        "hypothesis_action": "raise_to_62500",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 906,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.9876933593750004,
+      "context_gain": -0.8860190429687499,
+      "context_minus_historic": 0.10167431640625046
+    },
+    {
+      "spot": 29,
+      "depth": 20,
+      "focal": "calling_station",
+      "block": 0,
+      "hero": 3,
+      "seq": 7,
+      "local": "raise_to_25000",
+      "q": {
+        "check_net_bb": 6.855078125,
+        "bet_net_bb": 10.395703125,
+        "bet_minus_check_bb": 3.5406250000000004,
+        "paired_mc_se_bb": 0.5956302465666096
+      },
+      "historical": {
+        "jev_bet": 0.5,
+        "hybrid_bet": 0.8299999999999998,
+        "shift": -0.10999999999999999,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 692,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.4,
+        "hybrid_bet": 0.8049999999999998,
+        "shift": -0.135,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 830,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.38946875,
+      "context_gain": -0.4779843750000001,
+      "context_minus_historic": -0.0885156250000001
+    },
+    {
+      "spot": 30,
+      "depth": 20,
+      "focal": "calling_station",
+      "block": 1,
+      "hero": 4,
+      "seq": 12,
+      "local": "raise_to_53750",
+      "q": {
+        "check_net_bb": 10.4801734375,
+        "bet_net_bb": 16.8719625,
+        "bet_minus_check_bb": 6.3917890625,
+        "paired_mc_se_bb": 1.3780353868897643
+      },
+      "historical": {
+        "jev_bet": 0.3,
+        "hybrid_bet": 0.7799999999999998,
+        "shift": -0.16000000000000003,
+        "hypothesis_action": "raise_to_53750",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 769,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.26,
+        "hybrid_bet": 0.7699999999999998,
+        "shift": -0.17000000000000004,
+        "hypothesis_action": "raise_to_53750",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 912,
+        "output_tokens": 31
+      },
+      "historic_gain": -1.0226862500000002,
+      "context_gain": -1.0866041406250002,
+      "context_minus_historic": -0.06391789062499997
+    },
+    {
+      "spot": 31,
+      "depth": 20,
+      "focal": "calling_station",
+      "block": 5,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 3.9664062500000004,
+        "bet_net_bb": 5.4359375000000005,
+        "bet_minus_check_bb": 1.4695312500000002,
+        "paired_mc_se_bb": 0.7525424970099214
+      },
+      "historical": {
+        "jev_bet": 0.31,
+        "hybrid_bet": 0.7824999999999999,
+        "shift": -0.15749999999999997,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 755,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.42,
+        "hybrid_bet": 0.8099999999999998,
+        "shift": -0.13,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 898,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.231451171875,
+      "context_gain": -0.19103906250000002,
+      "context_minus_historic": 0.04041210937499998
+    },
+    {
+      "spot": 32,
+      "depth": 20,
+      "focal": "calling_station",
+      "block": 7,
+      "hero": 2,
+      "seq": 11,
+      "local": "raise_to_70000",
+      "q": {
+        "check_net_bb": 12.070703125000001,
+        "bet_net_bb": 19.85390625,
+        "bet_minus_check_bb": 7.783203125,
+        "paired_mc_se_bb": 1.0757095028923656
+      },
+      "historical": {
+        "jev_bet": 0.31,
+        "hybrid_bet": 0.7824999999999999,
+        "shift": -0.15749999999999997,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 760,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.47,
+        "hybrid_bet": 0.8224999999999998,
+        "shift": -0.11750000000000005,
+        "hypothesis_action": "check",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 903,
+        "output_tokens": 31
+      },
+      "historic_gain": -1.2258544921874999,
+      "context_gain": -0.9145263671875004,
+      "context_minus_historic": 0.3113281249999995
+    },
+    {
+      "spot": 33,
+      "depth": 20,
+      "focal": "calling_station",
+      "block": 10,
+      "hero": 2,
+      "seq": 9,
+      "local": "raise_to_60000",
+      "q": {
+        "check_net_bb": 13.1625,
+        "bet_net_bb": 16.515625,
+        "bet_minus_check_bb": 3.3531250000000004,
+        "paired_mc_se_bb": 1.5829134292042502
+      },
+      "historical": {
+        "jev_bet": 0.4,
+        "hybrid_bet": 0.8049999999999998,
+        "shift": -0.135,
+        "hypothesis_action": "raise_to_60000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 753,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.48,
+        "hybrid_bet": 0.8249999999999998,
+        "shift": -0.11499999999999999,
+        "hypothesis_action": "raise_to_60000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 896,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.45267187500000006,
+      "context_gain": -0.38560937500000003,
+      "context_minus_historic": 0.06706250000000002
+    },
+    {
+      "spot": 34,
+      "depth": 20,
+      "focal": "tight_passive",
+      "block": 0,
+      "hero": 2,
+      "seq": 7,
+      "local": "raise_to_10000",
+      "q": {
+        "check_net_bb": 0.8062499999999999,
+        "bet_net_bb": 0.20312499999999983,
+        "bet_minus_check_bb": -0.6031250000000001,
+        "paired_mc_se_bb": 0.5017280097659789
+      },
+      "historical": {
+        "jev_bet": 0.2,
+        "hybrid_bet": 0.7549999999999999,
+        "shift": -0.18499999999999994,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 691,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.37,
+        "hybrid_bet": 0.7974999999999999,
+        "shift": -0.14249999999999996,
+        "hypothesis_action": "raise_to_10000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 828,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.11157812499999999,
+      "context_gain": 0.0859453125,
+      "context_minus_historic": -0.02563281249999999
+    },
+    {
+      "spot": 35,
+      "depth": 20,
+      "focal": "tight_passive",
+      "block": 3,
+      "hero": 1,
+      "seq": 11,
+      "local": "raise_to_93750",
+      "q": {
+        "check_net_bb": -1.275871875,
+        "bet_net_bb": -0.47778437500000004,
+        "bet_minus_check_bb": 0.7980875,
+        "paired_mc_se_bb": 0.3489104950400706
+      },
+      "historical": {
+        "jev_bet": 0.19,
+        "hybrid_bet": 0.7524999999999998,
+        "shift": -0.1875,
+        "hypothesis_action": "raise_to_93750",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 771,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_93750",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 914,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.14964140625,
+      "context_gain": -0.11771790624999996,
+      "context_minus_historic": 0.031923500000000035
+    },
+    {
+      "spot": 36,
+      "depth": 20,
+      "focal": "tight_passive",
+      "block": 4,
+      "hero": 2,
+      "seq": 9,
+      "local": "raise_to_17500",
+      "q": {
+        "check_net_bb": 3.498046875,
+        "bet_net_bb": 5.482421875,
+        "bet_minus_check_bb": 1.9843750000000002,
+        "paired_mc_se_bb": 0.39698981278911094
+      },
+      "historical": {
+        "jev_bet": 0.29,
+        "hybrid_bet": 0.7774999999999999,
+        "shift": -0.16249999999999998,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 764,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.29,
+        "hybrid_bet": 0.7774999999999999,
+        "shift": -0.16249999999999998,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 907,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.3224609375,
+      "context_gain": -0.3224609375,
+      "context_minus_historic": 0.0
+    },
+    {
+      "spot": 37,
+      "depth": 20,
+      "focal": "tight_passive",
+      "block": 7,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_17500",
+      "q": {
+        "check_net_bb": 1.888671875,
+        "bet_net_bb": 3.5921875,
+        "bet_minus_check_bb": 1.703515625,
+        "paired_mc_se_bb": 0.7779445670935244
+      },
+      "historical": {
+        "jev_bet": 0.2,
+        "hybrid_bet": 0.7549999999999999,
+        "shift": -0.18499999999999994,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 758,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.22,
+        "hybrid_bet": 0.7599999999999999,
+        "shift": -0.17999999999999994,
+        "hypothesis_action": "raise_to_17500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 901,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.31515039062499994,
+      "context_gain": -0.3066328124999999,
+      "context_minus_historic": 0.008517578125000036
+    },
+    {
+      "spot": 38,
+      "depth": 20,
+      "focal": "tight_passive",
+      "block": 14,
+      "hero": 4,
+      "seq": 11,
+      "local": "raise_to_90625",
+      "q": {
+        "check_net_bb": 26.365921875,
+        "bet_net_bb": 26.332128124999997,
+        "bet_minus_check_bb": -0.033793750000001455,
+        "paired_mc_se_bb": 0.3968459274558186
+      },
+      "historical": {
+        "jev_bet": 0.4,
+        "hybrid_bet": 0.8049999999999998,
+        "shift": -0.135,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 766,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.51,
+        "hybrid_bet": 0.8324999999999998,
+        "shift": -0.10750000000000004,
+        "hypothesis_action": "check",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 907,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.004562156250000196,
+      "context_gain": 0.0036328281250001576,
+      "context_minus_historic": -0.0009293281250000386
+    },
+    {
+      "spot": 39,
+      "depth": 20,
+      "focal": "erratic_aggressive",
+      "block": 2,
+      "hero": 2,
+      "seq": 9,
+      "local": "raise_to_67500",
+      "q": {
+        "check_net_bb": -9.51328125,
+        "bet_net_bb": -10.4625,
+        "bet_minus_check_bb": -0.94921875,
+        "paired_mc_se_bb": 0.331663399173865
+      },
+      "historical": {
+        "jev_bet": 0.35,
+        "hybrid_bet": 0.7924999999999999,
+        "shift": -0.14749999999999996,
+        "hypothesis_action": "raise_to_67500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 694,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.29,
+        "hybrid_bet": 0.7774999999999999,
+        "shift": -0.16249999999999998,
+        "hypothesis_action": "raise_to_67500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 831,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.14000976562499998,
+      "context_gain": 0.154248046875,
+      "context_minus_historic": 0.014238281250000012
+    },
+    {
+      "spot": 40,
+      "depth": 20,
+      "focal": "erratic_aggressive",
+      "block": 9,
+      "hero": 0,
+      "seq": 8,
+      "local": "raise_to_33750",
+      "q": {
+        "check_net_bb": 8.3102546875,
+        "bet_net_bb": 11.8525390625,
+        "bet_minus_check_bb": 3.542284375,
+        "paired_mc_se_bb": 1.5253676596201238
+      },
+      "historical": {
+        "jev_bet": 0.46,
+        "hybrid_bet": 0.8199999999999998,
+        "shift": -0.12,
+        "hypothesis_action": "raise_to_33750",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 758,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.44,
+        "hybrid_bet": 0.8149999999999998,
+        "shift": -0.125,
+        "hypothesis_action": "raise_to_33750",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 901,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.42507412499999997,
+      "context_gain": -0.442785546875,
+      "context_minus_historic": -0.017711421875000022
+    },
+    {
+      "spot": 41,
+      "depth": 20,
+      "focal": "erratic_aggressive",
+      "block": 14,
+      "hero": 3,
+      "seq": 6,
+      "local": "raise_to_52500",
+      "q": {
+        "check_net_bb": -8.8173828125,
+        "bet_net_bb": -12.7796875,
+        "bet_minus_check_bb": -3.9623046875,
+        "paired_mc_se_bb": 1.3830792102273262
+      },
+      "historical": {
+        "jev_bet": 0.5,
+        "hybrid_bet": 0.8299999999999998,
+        "shift": -0.10999999999999999,
+        "hypothesis_action": "raise_to_52500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 828,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.43,
+        "hybrid_bet": 0.8124999999999999,
+        "shift": -0.12749999999999995,
+        "hypothesis_action": "raise_to_52500",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 969,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.43585351562499997,
+      "context_gain": 0.5051938476562498,
+      "context_minus_historic": 0.06934033203124979
+    },
+    {
+      "spot": 42,
+      "depth": 20,
+      "focal": "erratic_aggressive",
+      "block": 25,
+      "hero": 2,
+      "seq": 9,
+      "local": "raise_to_60000",
+      "q": {
+        "check_net_bb": 21.6765625,
+        "bet_net_bb": 26.15625,
+        "bet_minus_check_bb": 4.4796875,
+        "paired_mc_se_bb": 1.1254715274782328
+      },
+      "historical": {
+        "jev_bet": 0.56,
+        "hybrid_bet": 0.8449999999999999,
+        "shift": -0.09499999999999997,
+        "hypothesis_action": "raise_to_60000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 752,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.62,
+        "hybrid_bet": 0.8599999999999999,
+        "shift": -0.07999999999999996,
+        "hypothesis_action": "raise_to_60000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 895,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.4255703124999999,
+      "context_gain": -0.35837499999999983,
+      "context_minus_historic": 0.06719531250000005
+    },
+    {
+      "spot": 43,
+      "depth": 20,
+      "focal": "erratic_aggressive",
+      "block": 26,
+      "hero": 3,
+      "seq": 6,
+      "local": "raise_to_30000",
+      "q": {
+        "check_net_bb": 6.123828125,
+        "bet_net_bb": 12.180468750000001,
+        "bet_minus_check_bb": 6.056640625,
+        "paired_mc_se_bb": 1.0167186941135264
+      },
+      "historical": {
+        "jev_bet": 0.39,
+        "hybrid_bet": 0.8024999999999999,
+        "shift": -0.13749999999999996,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 689,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.36,
+        "hybrid_bet": 0.7949999999999998,
+        "shift": -0.14500000000000002,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 829,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.8327880859374998,
+      "context_gain": -0.8782128906250001,
+      "context_minus_historic": -0.04542480468750032
+    },
+    {
+      "spot": 44,
+      "depth": 20,
+      "focal": "selective_aggressive",
+      "block": 2,
+      "hero": 2,
+      "seq": 6,
+      "local": "raise_to_25000",
+      "q": {
+        "check_net_bb": 6.86796875,
+        "bet_net_bb": 9.26484375,
+        "bet_minus_check_bb": 2.396875,
+        "paired_mc_se_bb": 0.6721128224348567
+      },
+      "historical": {
+        "jev_bet": 0.32,
+        "hybrid_bet": 0.7849999999999998,
+        "shift": -0.15500000000000003,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 693,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.33,
+        "hybrid_bet": 0.7874999999999999,
+        "shift": -0.15249999999999997,
+        "hypothesis_action": "raise_to_25000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 831,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.37151562500000007,
+      "context_gain": -0.36552343749999994,
+      "context_minus_historic": 0.0059921875000001346
+    },
+    {
+      "spot": 45,
+      "depth": 20,
+      "focal": "selective_aggressive",
+      "block": 10,
+      "hero": 2,
+      "seq": 10,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 2.204296875,
+        "bet_net_bb": 3.35625,
+        "bet_minus_check_bb": 1.151953125,
+        "paired_mc_se_bb": 0.9449962050686188
+      },
+      "historical": {
+        "jev_bet": 0.45,
+        "hybrid_bet": 0.8174999999999999,
+        "shift": -0.12249999999999994,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 761,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.66,
+        "hybrid_bet": 0.8699999999999999,
+        "shift": -0.06999999999999995,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "raise",
+          "check"
+        ],
+        "input_tokens": 904,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.14111425781249992,
+      "context_gain": -0.08063671874999993,
+      "context_minus_historic": 0.06047753906249999
+    },
+    {
+      "spot": 46,
+      "depth": 20,
+      "focal": "selective_aggressive",
+      "block": 15,
+      "hero": 1,
+      "seq": 6,
+      "local": "raise_to_15000",
+      "q": {
+        "check_net_bb": 6.2640625,
+        "bet_net_bb": 9.65859375,
+        "bet_minus_check_bb": 3.39453125,
+        "paired_mc_se_bb": 0.8983002558648638
+      },
+      "historical": {
+        "jev_bet": 0.34,
+        "hybrid_bet": 0.7899999999999998,
+        "shift": -0.15000000000000002,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 754,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.54,
+        "hybrid_bet": 0.8399999999999999,
+        "shift": -0.09999999999999998,
+        "hypothesis_action": "raise_to_15000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 897,
+        "output_tokens": 31
+      },
+      "historic_gain": -0.5091796875000001,
+      "context_gain": -0.3394531249999999,
+      "context_minus_historic": 0.16972656250000018
+    },
+    {
+      "spot": 47,
+      "depth": 20,
+      "focal": "selective_aggressive",
+      "block": 22,
+      "hero": 4,
+      "seq": 6,
+      "local": "raise_to_30000",
+      "q": {
+        "check_net_bb": -11.781640625,
+        "bet_net_bb": -12.891015625,
+        "bet_minus_check_bb": -1.109375,
+        "paired_mc_se_bb": 0.4025847709090064
+      },
+      "historical": {
+        "jev_bet": 0.52,
+        "hybrid_bet": 0.8349999999999999,
+        "shift": -0.10499999999999998,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 689,
+        "output_tokens": 31
+      },
+      "context": {
+        "jev_bet": 0.56,
+        "hybrid_bet": 0.8449999999999999,
+        "shift": -0.09499999999999997,
+        "hypothesis_action": "raise_to_30000",
+        "order": [
+          "check",
+          "raise"
+        ],
+        "input_tokens": 829,
+        "output_tokens": 31
+      },
+      "historic_gain": 0.11648437499999997,
+      "context_gain": 0.10539062499999997,
+      "context_minus_historic": -0.01109375
+    }
+  ],
+  "scope": "Conditional incremental BB per selected free bet/check opportunity. The two primary contrasts are revised prompt versus local and versus historical prompt; historical vs local is descriptive. Independent spots clustered by sampled lineup/deck, fixed depth/composition weights. This is a shadow test; all live decisions follow the caller's local policy."
+}

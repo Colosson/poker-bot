@@ -1,0 +1,8 @@
+**
+!storage/
+!storage/__init__.py
+!storage/events.py
+!deploy/
+!deploy/__init__.py
+!deploy/ingest.py
+!deploy/Dockerfile

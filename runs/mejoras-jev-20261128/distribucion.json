@@ -1,0 +1,754 @@
+{
+  "source_fingerprint": "430a8adbb05994ba70b3834fae593d6ab3443cfc2e9f7ca7f44de8dd338c9753",
+  "archived_model": "jev-1.14.0",
+  "temperature": 0.35,
+  "model_share": 0.25,
+  "policy_mode": "distribution",
+  "historical_responses_evaluated": 24,
+  "matched_spots": 12,
+  "provider_calls_during_audit": 0,
+  "additional_cost_usd": 0,
+  "distance_definition": "Total variation distance, half the sum of absolute family probability differences.",
+  "estimand": "Action or distribution change on selected archived spots. No profit or calibration outcomes.",
+  "summary": {
+    "primary": {
+      "changed_vs_local": 0,
+      "changed_vs_top_choice": 1,
+      "top_choice_changed_vs_local": 1,
+      "mean_distance_vs_local": 0.05973809523809524,
+      "mean_distance_vs_top_choice": 0.08354166666666667,
+      "weights_changed_vs_top_choice": 12
+    },
+    "reversed": {
+      "changed_vs_local": 0,
+      "changed_vs_top_choice": 1,
+      "top_choice_changed_vs_local": 1,
+      "mean_distance_vs_local": 0.06244642857142859,
+      "mean_distance_vs_top_choice": 0.07916666666666666,
+      "weights_changed_vs_top_choice": 12
+    },
+    "order_changed_actions_distribution": 0
+  },
+  "rows": [
+    {
+      "depth_bb": 10,
+      "scenario": "unopened",
+      "deal_seed": 32009,
+      "position": "BTN",
+      "hand_class": "J9o",
+      "uniform_draw": 0.3732457593958899,
+      "local_family_weights": {
+        "fold": 0.74,
+        "raise": 0.26
+      },
+      "local_raise_target": "raise_to_200",
+      "local_action_same_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.63,
+            "raise": 0.37
+          },
+          "legacy_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "distribution_family_weights": {
+            "fold": 0.7124999999999999,
+            "raise": 0.2875
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.027500000000000024,
+          "distance_vs_top_choice": 0.0925
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.43,
+            "fold": 0.57
+          },
+          "legacy_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "distribution_family_weights": {
+            "fold": 0.6974999999999999,
+            "raise": 0.3025
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.04250000000000004,
+          "distance_vs_top_choice": 0.10750000000000001
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "limped",
+      "deal_seed": 33001,
+      "position": "HJ",
+      "hand_class": "A4s",
+      "uniform_draw": 0.17382955840294256,
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "local_raise_target": "raise_to_1000",
+      "local_action_same_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.34,
+            "fold": 0.66
+          },
+          "legacy_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "distribution_family_weights": {
+            "fold": 0.54,
+            "raise": 0.46
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.04000000000000001,
+          "distance_vs_top_choice": 0.08499999999999999
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.64,
+            "raise": 0.36
+          },
+          "legacy_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "distribution_family_weights": {
+            "fold": 0.535,
+            "raise": 0.46499999999999997
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.03500000000000003,
+          "distance_vs_top_choice": 0.08999999999999997
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "facing_open",
+      "deal_seed": 34020,
+      "position": "SB",
+      "hand_class": "KQo",
+      "uniform_draw": 0.45606935604512744,
+      "local_family_weights": {
+        "call": 0.4963571428571424,
+        "fold": 0.5036428571428576
+      },
+      "local_raise_target": "raise_to_1000",
+      "local_action_same_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.65,
+            "fold": 0.35
+          },
+          "legacy_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "distribution_family_weights": {
+            "call": 0.5347678571428568,
+            "fold": 0.4652321428571432
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.03841071428571441,
+          "distance_vs_top_choice": 0.08750000000000002
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.4,
+            "call": 0.6
+          },
+          "legacy_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "distribution_family_weights": {
+            "call": 0.5222678571428568,
+            "fold": 0.47773214285714316
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.025910714285714453,
+          "distance_vs_top_choice": 0.09999999999999998
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "postflop",
+      "deal_seed": 35151,
+      "position": "BB",
+      "hand_class": "J4s",
+      "uniform_draw": 0.7143618038236271,
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_raise_target": "raise_to_100",
+      "local_action_same_draw": "raise_to_100",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.42,
+            "check": 0.58
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.28,
+            "raise": 0.72
+          },
+          "legacy_action": "raise_to_100",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.09999999999999996,
+          "distance_vs_top_choice": 0.10500000000000001
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.67,
+            "raise": 0.33
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.3025000000000001,
+            "raise": 0.6975
+          },
+          "legacy_action": "raise_to_100",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.12249999999999998,
+          "distance_vs_top_choice": 0.08249999999999999
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "unopened",
+      "deal_seed": 42054,
+      "position": "BTN",
+      "hand_class": "A5o",
+      "uniform_draw": 0.8991062520170744,
+      "local_family_weights": {
+        "fold": 0.52,
+        "raise": 0.48000000000000004
+      },
+      "local_raise_target": "raise_to_225",
+      "local_action_same_draw": "raise_to_225",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.79,
+            "raise": 0.21
+          },
+          "legacy_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "distribution_family_weights": {
+            "fold": 0.5875,
+            "raise": 0.41250000000000003
+          },
+          "legacy_action": "raise_to_225",
+          "distribution_action": "raise_to_225",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.0675,
+          "distance_vs_top_choice": 0.05249999999999999
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.21,
+            "fold": 0.79
+          },
+          "legacy_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "distribution_family_weights": {
+            "fold": 0.5875,
+            "raise": 0.41250000000000003
+          },
+          "legacy_action": "raise_to_225",
+          "distribution_action": "raise_to_225",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.0675,
+          "distance_vs_top_choice": 0.05249999999999999
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "limped",
+      "deal_seed": 43001,
+      "position": "HJ",
+      "hand_class": "KJo",
+      "uniform_draw": 0.1569486822036903,
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "local_raise_target": "raise_to_275",
+      "local_action_same_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "raise": 0.75,
+            "fold": 0.25
+          },
+          "legacy_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "distribution_family_weights": {
+            "fold": 0.4375,
+            "raise": 0.5625
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.0625,
+          "distance_vs_top_choice": 0.0625
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "fold": 0.21,
+            "raise": 0.79
+          },
+          "legacy_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "distribution_family_weights": {
+            "fold": 0.4275,
+            "raise": 0.5725
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.07250000000000001,
+          "distance_vs_top_choice": 0.05249999999999999
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "facing_open",
+      "deal_seed": 44035,
+      "position": "BTN",
+      "hand_class": "KQs",
+      "uniform_draw": 0.2979762289730046,
+      "local_family_weights": {
+        "call": 0.8757619047619053,
+        "fold": 0.12423809523809469
+      },
+      "local_raise_target": "raise_to_900",
+      "local_action_same_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.26,
+            "call": 0.74
+          },
+          "legacy_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "distribution_family_weights": {
+            "call": 0.8418214285714289,
+            "fold": 0.158178571428571
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.03394047619047633,
+          "distance_vs_top_choice": 0.06500000000000003
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.74,
+            "fold": 0.26
+          },
+          "legacy_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "distribution_family_weights": {
+            "call": 0.8418214285714289,
+            "fold": 0.158178571428571
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.03394047619047633,
+          "distance_vs_top_choice": 0.06500000000000003
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "postflop",
+      "deal_seed": 45027,
+      "position": "BB",
+      "hand_class": "76s",
+      "uniform_draw": 0.3403573611922174,
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_raise_target": "raise_to_100",
+      "local_action_same_draw": "raise_to_100",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.76,
+            "raise": 0.24
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.32500000000000007,
+            "raise": 0.675
+          },
+          "legacy_action": "check",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "check",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.14499999999999996,
+          "distance_vs_top_choice": 0.060000000000000026
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.31,
+            "check": 0.69
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.30750000000000005,
+            "raise": 0.6925
+          },
+          "legacy_action": "check",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "check",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.12749999999999995,
+          "distance_vs_top_choice": 0.07750000000000001
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "unopened",
+      "deal_seed": 52006,
+      "position": "UTG",
+      "hand_class": "A6s",
+      "uniform_draw": 0.08858274355206197,
+      "local_family_weights": {
+        "fold": 0.55,
+        "raise": 0.44999999999999996
+      },
+      "local_raise_target": "raise_to_225",
+      "local_action_same_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.61,
+            "raise": 0.39
+          },
+          "legacy_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "distribution_family_weights": {
+            "fold": 0.5650000000000001,
+            "raise": 0.43499999999999994
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.015000000000000013,
+          "distance_vs_top_choice": 0.0975
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.33,
+            "fold": 0.67
+          },
+          "legacy_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "distribution_family_weights": {
+            "fold": 0.5800000000000001,
+            "raise": 0.42
+          },
+          "legacy_action": "fold",
+          "distribution_action": "fold",
+          "legacy_family": "fold",
+          "distribution_family": "fold",
+          "distance_vs_local": 0.03,
+          "distance_vs_top_choice": 0.08250000000000002
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "limped",
+      "deal_seed": 53004,
+      "position": "SB",
+      "hand_class": "77",
+      "uniform_draw": 0.03836615369933949,
+      "local_family_weights": {
+        "call": 0.5,
+        "raise": 0.5
+      },
+      "local_raise_target": "raise_to_400",
+      "local_action_same_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "call": 0.48,
+            "raise": 0.52
+          },
+          "legacy_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "distribution_family_weights": {
+            "call": 0.495,
+            "raise": 0.505
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.0050000000000000044,
+          "distance_vs_top_choice": 0.12
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "raise": 0.52,
+            "call": 0.48
+          },
+          "legacy_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "distribution_family_weights": {
+            "call": 0.495,
+            "raise": 0.505
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.0050000000000000044,
+          "distance_vs_top_choice": 0.12
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "facing_open",
+      "deal_seed": 54037,
+      "position": "HJ",
+      "hand_class": "AQs",
+      "uniform_draw": 0.16326050410651283,
+      "local_family_weights": {
+        "call": 0.968023809523809,
+        "fold": 0.031976190476191046
+      },
+      "local_raise_target": "raise_to_900",
+      "local_action_same_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.68,
+            "fold": 0.32
+          },
+          "legacy_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "distribution_family_weights": {
+            "call": 0.8960178571428568,
+            "fold": 0.10398214285714329
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.07200595238095223,
+          "distance_vs_top_choice": 0.07999999999999999
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.22,
+            "call": 0.78
+          },
+          "legacy_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "distribution_family_weights": {
+            "call": 0.9210178571428567,
+            "fold": 0.07898214285714328
+          },
+          "legacy_action": "call",
+          "distribution_action": "call",
+          "legacy_family": "call",
+          "distribution_family": "call",
+          "distance_vs_local": 0.04700595238095226,
+          "distance_vs_top_choice": 0.05500000000000002
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "postflop",
+      "deal_seed": 55167,
+      "position": "BB",
+      "hand_class": "87o",
+      "uniform_draw": 0.9522004449128474,
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_raise_target": "raise_to_100",
+      "local_action_same_draw": "raise_to_100",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.38,
+            "check": 0.62
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.29000000000000004,
+            "raise": 0.71
+          },
+          "legacy_action": "raise_to_100",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.10999999999999997,
+          "distance_vs_top_choice": 0.095
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.74,
+            "raise": 0.26
+          },
+          "legacy_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "distribution_family_weights": {
+            "check": 0.32000000000000006,
+            "raise": 0.6799999999999999
+          },
+          "legacy_action": "raise_to_100",
+          "distribution_action": "raise_to_100",
+          "legacy_family": "raise",
+          "distribution_family": "raise",
+          "distance_vs_local": 0.14,
+          "distance_vs_top_choice": 0.06499999999999997
+        }
+      ]
+    }
+  ]
+}

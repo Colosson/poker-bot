@@ -1,0 +1,37 @@
+{
+  "session_id": "estudio/mejoras-jev-20261128",
+  "status": "confirmed",
+  "database": "/Users/juansebastiangonzalez/Documents/poker_bot/runs/poker.sqlite3",
+  "backup": "/Users/juansebastiangonzalez/Documents/poker_bot/runs/mejoras-jev-20261128/archivo-resultados.jsonl",
+  "events": 10,
+  "confirmed": 10,
+  "pending": 0,
+  "acknowledged_this_sync": 10,
+  "files": [
+    {
+      "name": "distribucion.json",
+      "bytes": 22432,
+      "sha256": "9c97727d415cdc6b63a501ca72a3693051f5f89ed2d124a32982d04b73f1ceae"
+    },
+    {
+      "name": "continuaciones.json",
+      "bytes": 293272,
+      "sha256": "35de4954c33a4c4ed7c63a245e66a6f248b123727a86b81217782572cc11250b"
+    },
+    {
+      "name": "lecturas.json",
+      "bytes": 49297,
+      "sha256": "5576862092f13db1dd8db6359e6c279dcbb42f980470fe7251f2c64d8c4a6e94"
+    },
+    {
+      "name": "ab.json",
+      "bytes": 31805,
+      "sha256": "8a17ae410b48bbdf4ceb00e50cc7a190c146ed875eebc383da4c7847f4915e60"
+    },
+    {
+      "name": "ablacion-lecturas.json",
+      "bytes": 22055,
+      "sha256": "736bf6e7ecce87667e99c401136753f62f002c3ecbfd7dc705dab0ecee832112"
+    }
+  ]
+}

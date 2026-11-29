@@ -1,0 +1,107 @@
+{
+  "kind": "offline_quote",
+  "settings": {
+    "blocks_per_depth": 16,
+    "depths_bb": [
+      10,
+      20
+    ],
+    "seats": 6,
+    "ante": 0,
+    "small_blind": 5000,
+    "big_blind": 10000,
+    "rake_bps": 500,
+    "rake_cap_bb": 3,
+    "temperature": 0.35,
+    "model_share": 0.25,
+    "warmup_hands": 80,
+    "trials": 72,
+    "holdout_seed": 261129701,
+    "calibration_seed": 261129702,
+    "training_seed": 261129703,
+    "model": "jev-1.14.0",
+    "mode": "distribution",
+    "roster": [
+      "novice_loose",
+      "novice_station",
+      "novice_tight",
+      "novice_erratic",
+      "regular_selective"
+    ],
+    "sources": {
+      "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+      "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+      "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+      "strategy/match_checkpoint.py": "79bf49977d2e76ea4571f621ae55761a3917919e7bf7142dc363e525a94c8320",
+      "cash_strategy/__init__.py": "1fe49980d0c0d5f9af91d245d2d09b0e134a67d99ef52df3a7ee7deba55e8108",
+      "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781",
+      "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+      "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+      "cash_strategy/read_policy.py": "cc2e5b3b3987f609d188d9e7f457fc55b04b8f1ea7e5a5fb1b8a5647f3dc72bd",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+      "cash_strategy/training_pool.py": "93c01f4f265ce304d2c668998abbe44dcb8d8cab75a7fe3d17fe8cbe6d1ce00a"
+    },
+    "engine_and_equity_sha256": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4"
+  },
+  "calibration_by_depth": {
+    "10": {
+      "hands": 96,
+      "hero_turns": 152,
+      "mixed_calls": 12,
+      "mixed_calls_per_block": 0.75,
+      "ci95_mixed_calls_per_block": [
+        0.375,
+        1.1875
+      ]
+    },
+    "20": {
+      "hands": 96,
+      "hero_turns": 144,
+      "mixed_calls": 14,
+      "mixed_calls_per_block": 0.875,
+      "ci95_mixed_calls_per_block": [
+        0.5,
+        1.1875
+      ]
+    }
+  },
+  "targets": [
+    {
+      "blocks_per_depth": 128,
+      "hands_per_arm": 1536,
+      "expected_calls": 208,
+      "expected_input_tokens": 125684,
+      "expected_usd": 0.005278728,
+      "estimated_remote_seconds": 91.100958,
+      "recommended_call_limit": 333,
+      "recommended_usd_limit": 0.0113
+    },
+    {
+      "blocks_per_depth": 256,
+      "hands_per_arm": 3072,
+      "expected_calls": 416,
+      "expected_input_tokens": 251368,
+      "expected_usd": 0.010557456,
+      "estimated_remote_seconds": 182.201916,
+      "recommended_call_limit": 666,
+      "recommended_usd_limit": 0.0197
+    },
+    {
+      "blocks_per_depth": 512,
+      "hands_per_arm": 6144,
+      "expected_calls": 832,
+      "expected_input_tokens": 502736,
+      "expected_usd": 0.021114912,
+      "estimated_remote_seconds": 364.403832,
+      "recommended_call_limit": 1332,
+      "recommended_usd_limit": 0.0366
+    }
+  ],
+  "historical_receipts": 24,
+  "historical_mean_input_tokens": 604.25,
+  "historical_mean_latency_s": 0.437985375,
+  "reserved_usd_per_unknown_call": 0.002752512,
+  "elapsed_seconds": 8.297901125,
+  "limitations": "Las trayectorias con consejo pueden divergir. Los tokens y la latencia por consulta proceden del banco anterior; los resúmenes de rivales pueden alargar el mensaje."
+}

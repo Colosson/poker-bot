@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "blocks_per_cell": 160,
+    "positions_per_block": 6,
+    "depths_bb": [
+      10,
+      20
+    ],
+    "families": [
+      "loose_passive",
+      "calling_station",
+      "tight_passive",
+      "erratic_aggressive",
+      "selective_aggressive"
+    ],
+    "small_blind": 5000,
+    "big_blind": 10000,
+    "ante": 0,
+    "rake_bps": 500,
+    "rake_cap_bb": 3,
+    "holdout_seed": 281130931,
+    "calibration_seed": 281130932,
+    "training_seed": 281130933,
+    "model": "jev-1.14.0",
+    "model_share": 0.25,
+    "temperature": 0.35,
+    "trials": 72,
+    "warmup_hands_per_lineup": 48,
+    "strategy": "decide_study",
+    "scope": "mixed_postflop_only",
+    "reads": "prior_completed_public_hands_for_prompt_only",
+    "ci_bootstrap_draws": 4000,
+    "sources": {
+      "experiments/postflop_ab.py": "719f2fd6865b8c9443645bb3d97fe5e0341411d1f2e971376d559cc5bf21f153",
+      "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+      "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+      "experiments/short_stack_ab.py": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+      "experiments/short_stack_study.py": "c2ba9d9a9aa48683c5b45f1ab764a487308615c8266bf1d60854926e33ad4a07",
+      "experiments/cash_opponents.py": "99f25f189aabf45387f29a04dcfe482332d46d40e6445f55390e8e3e609ba975",
+      "strategy/match_checkpoint.py": "79bf49977d2e76ea4571f621ae55761a3917919e7bf7142dc363e525a94c8320",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "cash_strategy/ranges.py": "dc1e171cf57f6ab059f1182d402c91374ff87d97c7a4b429874473ebbbfd9fa1",
+      "cash_strategy/studied_jev.py": "5b63bcb3f481e845924fb862b4dfd405659ef05d999c5763a4052d7096260abe",
+      "cash_strategy/opponent_reads.py": "39e8aa6b4bed48b80389c22a87ba86d4b9e646da6664314555e6045cc2c26956",
+      "cash_strategy/data/short_cash_styles.json": "9739dd313087ffa35812c8d65207db623145e7ee58a85e6d451b339bb95cb781"
+    },
+    "engine_and_equity_sha256": "ce971a28cdaa249cc6a86743063f503f4b735c127727ede5276259973c3bbdd4",
+    "max_calls": 1800,
+    "max_usd": 0.12
+  },
+  "phase": "offline",
+  "calibration_blocks_per_cell": 24,
+  "cells": {
+    "10/loose_passive": {
+      "hands": 144,
+      "turns": 187,
+      "mixed": 2
+    },
+    "10/calling_station": {
+      "hands": 144,
+      "turns": 210,
+      "mixed": 5
+    },
+    "10/tight_passive": {
+      "hands": 144,
+      "turns": 202,
+      "mixed": 1
+    },
+    "10/erratic_aggressive": {
+      "hands": 144,
+      "turns": 186,
+      "mixed": 3
+    },
+    "10/selective_aggressive": {
+      "hands": 144,
+      "turns": 206,
+      "mixed": 6
+    },
+    "20/loose_passive": {
+      "hands": 144,
+      "turns": 242,
+      "mixed": 6
+    },
+    "20/calling_station": {
+      "hands": 144,
+      "turns": 237,
+      "mixed": 8
+    },
+    "20/tight_passive": {
+      "hands": 144,
+      "turns": 213,
+      "mixed": 3
+    },
+    "20/erratic_aggressive": {
+      "hands": 144,
+      "turns": 172,
+      "mixed": 1
+    },
+    "20/selective_aggressive": {
+      "hands": 144,
+      "turns": 228,
+      "mixed": 3
+    }
+  },
+  "expected_calls": 254,
+  "expected_input_tokens": 189029,
+  "expected_usd": 0.007939218,
+  "expected_remote_seconds": 148.9131919152691,
+  "estimated_simulation_seconds_for_live": 139.18796194,
+  "historical_postflop_input_tokens_per_call": 746.1658986175115,
+  "source_receipts": 217,
+  "warmup_hands_per_lineup": 48,
+  "elapsed_seconds": 20.878194833,
+  "note": "La calibración usa semillas separadas. Las decisiones del tratamiento pueden cambiar cuántos nodos mixtos se alcanzan. El consumo histórico incluye lecturas públicas."
+}

@@ -1,0 +1,107 @@
+{
+  "surface": "FrameHost",
+  "policy": "rules",
+  "decisions": 1000,
+  "occupancies": {
+    "2": {
+      "seed": 42002,
+      "decisions": 200,
+      "hands_touched": 52,
+      "verified_button_centers": 911,
+      "streets": {
+        "preflop": 54,
+        "flop": 52,
+        "turn": 50,
+        "river": 44
+      },
+      "actions": {
+        "call": 47,
+        "raise": 41,
+        "check": 107,
+        "fold": 5
+      }
+    },
+    "3": {
+      "seed": 42003,
+      "decisions": 200,
+      "hands_touched": 66,
+      "verified_button_centers": 985,
+      "streets": {
+        "preflop": 75,
+        "flop": 55,
+        "turn": 40,
+        "river": 30
+      },
+      "actions": {
+        "call": 46,
+        "check": 81,
+        "fold": 36,
+        "raise": 37
+      }
+    },
+    "4": {
+      "seed": 42004,
+      "decisions": 200,
+      "hands_touched": 90,
+      "verified_button_centers": 1051,
+      "streets": {
+        "preflop": 94,
+        "flop": 52,
+        "turn": 30,
+        "river": 24
+      },
+      "actions": {
+        "fold": 71,
+        "check": 66,
+        "call": 43,
+        "raise": 20
+      }
+    },
+    "5": {
+      "seed": 42005,
+      "decisions": 200,
+      "hands_touched": 101,
+      "verified_button_centers": 1072,
+      "streets": {
+        "preflop": 112,
+        "flop": 46,
+        "turn": 27,
+        "river": 15
+      },
+      "actions": {
+        "fold": 85,
+        "call": 47,
+        "check": 52,
+        "raise": 16
+      }
+    },
+    "6": {
+      "seed": 42006,
+      "decisions": 200,
+      "hands_touched": 114,
+      "verified_button_centers": 1069,
+      "streets": {
+        "preflop": 121,
+        "flop": 45,
+        "turn": 23,
+        "river": 11
+      },
+      "actions": {
+        "fold": 102,
+        "check": 43,
+        "call": 51,
+        "raise": 4
+      }
+    }
+  },
+  "side_pot_showdowns": 3,
+  "rejected_cases": {
+    "covered_frames": 3,
+    "foreign_frame": 1,
+    "outside_controls": 3,
+    "stale_optical_turn": 1,
+    "stale_host_version": 1,
+    "opponent_turn": 1
+  },
+  "native_window_tested": false
+}

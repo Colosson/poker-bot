@@ -1,0 +1,8294 @@
+{
+  "kind": "independent_frozen_sizing_single_cell_confirmation",
+  "seed": 78135921,
+  "training_seed": 451129366,
+  "generated_hands": 24576,
+  "blind_cop": 10000,
+  "draws_per_action": 8,
+  "bootstrap_draws": 8000,
+  "cell": "20|OOP|two_pair_plus|HU",
+  "frozen_spr_range": [
+    0.06944444444444445,
+    9.5
+  ],
+  "eligibility_counts": {
+    "no_value_opportunity": 23096,
+    "different_cell": 1231,
+    "qualified": 249
+  },
+  "overall": {
+    "deals": 249,
+    "changed_size_deals": 189,
+    "continuations_per_arm": 1992,
+    "delta_bb": 0.7947477409638554,
+    "delta_cop": 7947.477409638554,
+    "paired_ci95_bb": [
+      0.5045288968373495,
+      1.0948942645582327
+    ],
+    "paired_ci95_cop": [
+      5045.288968373495,
+      10948.942645582327
+    ],
+    "paired_cluster_se_bb": 0.15086658702221778,
+    "arms": {
+      "standard": {
+        "ev_bb": 14.749146987951807,
+        "contested_rate": 0.8614457831325302,
+        "worse_continuation_rate": 0.7971887550200804
+      },
+      "pot": {
+        "ev_bb": 15.543894728915664,
+        "contested_rate": 0.7911646586345381,
+        "worse_continuation_rate": 0.7269076305220884
+      }
+    },
+    "by_street": {
+      "turn": 98,
+      "flop": 32,
+      "river": 119
+    }
+  },
+  "descriptive_by_actual_rival_family": {
+    "loose_passive": {
+      "deals": 54,
+      "changed_size_deals": 42,
+      "continuations_per_arm": 432,
+      "delta_bb": 0.6976851851851852,
+      "delta_cop": 6976.851851851852,
+      "paired_ci95_bb": [
+        -0.021150173611111062,
+        1.4184244791666665
+      ],
+      "paired_ci95_cop": [
+        -211.50173611111063,
+        14184.244791666664
+      ],
+      "paired_cluster_se_bb": 0.37187875449162533,
+      "arms": {
+        "standard": {
+          "ev_bb": 13.54134837962963,
+          "contested_rate": 0.7870370370370371,
+          "worse_continuation_rate": 0.7129629629629629
+        },
+        "pot": {
+          "ev_bb": 14.239033564814815,
+          "contested_rate": 0.7060185185185185,
+          "worse_continuation_rate": 0.6319444444444444
+        }
+      },
+      "by_street": {
+        "river": 31,
+        "turn": 18,
+        "flop": 5
+      }
+    },
+    "calling_station": {
+      "deals": 141,
+      "changed_size_deals": 109,
+      "continuations_per_arm": 1128,
+      "delta_bb": 0.9379765070921986,
+      "delta_cop": 9379.765070921985,
+      "paired_ci95_bb": [
+        0.5462705008865248,
+        1.330173703457447
+      ],
+      "paired_ci95_cop": [
+        5462.705008865249,
+        13301.73703457447
+      ],
+      "paired_cluster_se_bb": 0.207857911547405,
+      "arms": {
+        "standard": {
+          "ev_bb": 14.550421808510638,
+          "contested_rate": 0.924645390070922,
+          "worse_continuation_rate": 0.8608156028368794
+        },
+        "pot": {
+          "ev_bb": 15.488398315602836,
+          "contested_rate": 0.8457446808510638,
+          "worse_continuation_rate": 0.7819148936170213
+        }
+      },
+      "by_street": {
+        "turn": 62,
+        "river": 60,
+        "flop": 19
+      }
+    },
+    "tight_passive": {
+      "deals": 14,
+      "changed_size_deals": 11,
+      "continuations_per_arm": 112,
+      "delta_bb": 0.22165178571428562,
+      "delta_cop": 2216.5178571428564,
+      "paired_ci95_bb": [
+        -0.35563058035714296,
+        0.84375
+      ],
+      "paired_ci95_cop": [
+        -3556.3058035714294,
+        8437.5
+      ],
+      "paired_cluster_se_bb": 0.322646484264332,
+      "arms": {
+        "standard": {
+          "ev_bb": 14.677901785714287,
+          "contested_rate": 0.7857142857142857,
+          "worse_continuation_rate": 0.7142857142857143
+        },
+        "pot": {
+          "ev_bb": 14.899553571428571,
+          "contested_rate": 0.7232142857142857,
+          "worse_continuation_rate": 0.6517857142857143
+        }
+      },
+      "by_street": {
+        "flop": 2,
+        "river": 10,
+        "turn": 2
+      }
+    },
+    "erratic_aggressive": {
+      "deals": 23,
+      "changed_size_deals": 16,
+      "continuations_per_arm": 184,
+      "delta_bb": 0.35095108695652183,
+      "delta_cop": 3509.5108695652184,
+      "paired_ci95_bb": [
+        -0.28008831521739114,
+        1.134782608695652
+      ],
+      "paired_ci95_cop": [
+        -2800.883152173911,
+        11347.82608695652
+      ],
+      "paired_cluster_se_bb": 0.3729604986040318,
+      "arms": {
+        "standard": {
+          "ev_bb": 16.894633152173913,
+          "contested_rate": 0.6630434782608695,
+          "worse_continuation_rate": 0.6630434782608695
+        },
+        "pot": {
+          "ev_bb": 17.245584239130434,
+          "contested_rate": 0.6304347826086957,
+          "worse_continuation_rate": 0.6304347826086957
+        }
+      },
+      "by_street": {
+        "flop": 3,
+        "turn": 10,
+        "river": 10
+      }
+    },
+    "selective_aggressive": {
+      "deals": 17,
+      "changed_size_deals": 11,
+      "continuations_per_arm": 136,
+      "delta_bb": 0.9874999999999999,
+      "delta_cop": 9875.0,
+      "paired_ci95_bb": [
+        0.2382352941176471,
+        1.9088235294117646
+      ],
+      "paired_ci95_cop": [
+        2382.352941176471,
+        19088.235294117647
+      ],
+      "paired_cluster_se_bb": 0.44707741713462196,
+      "arms": {
+        "standard": {
+          "ev_bb": 17.389889705882354,
+          "contested_rate": 0.9044117647058824,
+          "worse_continuation_rate": 0.7867647058823529
+        },
+        "pot": {
+          "ev_bb": 18.377389705882354,
+          "contested_rate": 0.8823529411764706,
+          "worse_continuation_rate": 0.7647058823529411
+        }
+      },
+      "by_street": {
+        "turn": 6,
+        "river": 8,
+        "flop": 3
+      }
+    }
+  },
+  "parameters_sha256": "fc2fbd0d81e8b83585e93554e6450893a1b2e0081fc6457f8859d0704881f77e",
+  "frozen_sources": {
+    "experiments/train_value_sizing.py": "7a0ed87b63626eaca985ac5761934faca454ac9f02eb8359e3b85e777723174a",
+    "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+    "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+    "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+    "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+    "strategy/policy.py": "01bfe61efa7f7e3bc1a496582cd3b4193373797f8d6abe4cf2ec9c06669652b1",
+    "table/engine.py": "8b0cd8d364d69fabb0d94e7264e324773da4a84240f47cb8b82e94605ce75339"
+  },
+  "confirmation_source_sha256": "6f3aca3a1b20d037b451fd147f836d70b8494dbaebd510c0f519335b8a017651",
+  "api_calls": 0,
+  "cost_usd": 0,
+  "protocol": [
+    "Only the one previously deployed size/cell is tested on a fixed, fresh sample. Use the original six-seat 20 BB setup, public decision model, independently generated lineup and one random qualified street per original deal. Select the target cell and pre-existing SPR range only after this draw. Include identical standard and pot-size actions (zero contrast). No refitting or table search.",
+    "Condition each simulated spot on that generated deal's latent hands and past burns. Opponents and hero make decisions only with their own cards and public state. Eight independent future decks and policy-noise seeds per spot, exactly paired across the two legal first bets. All later choices follow the same historical local continuation. Evaluate net remaining play including table rake, excluding prior sunk contributions. A pot target can be capped by remaining chips.",
+    "Primary two-sided 95% paired percentile bootstrap resamples independent deals uniformly, after averaging their eight paired continuations. Outcome is BB per qualifying first bet. Position is out of position against the sole active opponent. Continuation with worse counts a same-street call or raise by a player holding a currently lower made hand, per bet. Families of the actual remaining simulated opponent are recorded only after sampling, for exploratory descriptive slices. Family intervals are pointwise, without multiplicity adjustment."
+  ],
+  "deals": [
+    {
+      "block": 100,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "4h",
+        "4c"
+      ],
+      "board": [
+        "8h",
+        "2c",
+        "4s",
+        "7h"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.84375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.84375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 172,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "erratic_aggressive",
+      "cards": [
+        "5s",
+        "Qs"
+      ],
+      "board": [
+        "Qc",
+        "Qh",
+        "Td"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.703125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 6.987500000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": -1.7156249999999993
+    },
+    {
+      "block": 194,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7d",
+        "3c"
+      ],
+      "board": [
+        "Kd",
+        "4s",
+        "7s",
+        "3h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 8.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 534,
+      "street": "river",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "4h",
+        "6h"
+      ],
+      "board": [
+        "3s",
+        "Td",
+        "2h",
+        "5s",
+        "6d"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 537,
+      "street": "river",
+      "spr": 9.5,
+      "family": "calling_station",
+      "cards": [
+        "9d",
+        "7c"
+      ],
+      "board": [
+        "5c",
+        "2c",
+        "6h",
+        "3h",
+        "4c"
+      ],
+      "pot_cop": 20000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_20000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 3.7,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.9000000000000004
+    },
+    {
+      "block": 606,
+      "street": "flop",
+      "spr": 2.9583333333333335,
+      "family": "tight_passive",
+      "cards": [
+        "Ts",
+        "Td"
+      ],
+      "board": [
+        "2h",
+        "Th",
+        "As"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 689,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Jh",
+        "4d"
+      ],
+      "board": [
+        "Td",
+        "9d",
+        "Qc",
+        "2c",
+        "Kc"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.21875,
+          "contested_rate": 0.75,
+          "worse_continuation_rate": 0.75
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.84375
+    },
+    {
+      "block": 719,
+      "street": "turn",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "9c"
+      ],
+      "board": [
+        "5c",
+        "Qh",
+        "Tc",
+        "7c"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 23.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 806,
+      "street": "river",
+      "spr": 1.75,
+      "family": "loose_passive",
+      "cards": [
+        "5d",
+        "Ah"
+      ],
+      "board": [
+        "3s",
+        "6c",
+        "7s",
+        "4d",
+        "2d"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.65,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.049999999999999
+    },
+    {
+      "block": 1255,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "loose_passive",
+      "cards": [
+        "8h",
+        "7h"
+      ],
+      "board": [
+        "Kc",
+        "7d",
+        "2c",
+        "8d"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.83125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.456250000000001
+    },
+    {
+      "block": 1279,
+      "street": "river",
+      "spr": 1.75,
+      "family": "calling_station",
+      "cards": [
+        "2s",
+        "Kd"
+      ],
+      "board": [
+        "Ad",
+        "Qd",
+        "7d",
+        "8d",
+        "2c"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.65,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.049999999999999
+    },
+    {
+      "block": 1281,
+      "street": "river",
+      "spr": 1.3636363636363635,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "Ts"
+      ],
+      "board": [
+        "3d",
+        "Kd",
+        "Jc",
+        "6c",
+        "Qd"
+      ],
+      "pot_cop": 110000,
+      "standard_id": "raise_to_55000",
+      "pot_id": "raise_to_110000",
+      "arms": {
+        "standard": {
+          "ev_bb": 20.74375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.8562500000000028
+    },
+    {
+      "block": 1303,
+      "street": "river",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": [
+        "9s",
+        "4h",
+        "8s",
+        "9h",
+        "Ah"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 1374,
+      "street": "river",
+      "spr": 4.5,
+      "family": "calling_station",
+      "cards": [
+        "Kc",
+        "4d"
+      ],
+      "board": [
+        "6d",
+        "6s",
+        "6c",
+        "4s",
+        "Kh"
+      ],
+      "pot_cop": 40000,
+      "standard_id": "raise_to_20000",
+      "pot_id": "raise_to_40000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 7.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.8000000000000007
+    },
+    {
+      "block": 1497,
+      "street": "turn",
+      "spr": 0.8257575757575758,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Jh",
+        "9h"
+      ],
+      "board": [
+        "6h",
+        "Qc",
+        "Ah",
+        "5h"
+      ],
+      "pot_cop": 165000,
+      "standard_id": "raise_to_82500",
+      "pot_id": "raise_to_136250",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.9375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.9375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 1659,
+      "street": "river",
+      "spr": 3.55,
+      "family": "loose_passive",
+      "cards": [
+        "2s",
+        "7s"
+      ],
+      "board": [
+        "5s",
+        "2d",
+        "Jc",
+        "7c",
+        "6c"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.71875,
+          "contested_rate": 0.875,
+          "worse_continuation_rate": 0.875
+        },
+        "pot": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -1.96875
+    },
+    {
+      "block": 1830,
+      "street": "river",
+      "spr": 1.4761904761904763,
+      "family": "calling_station",
+      "cards": [
+        "8c",
+        "As"
+      ],
+      "board": [
+        "6h",
+        "4h",
+        "5h",
+        "Jd",
+        "7d"
+      ],
+      "pot_cop": 105000,
+      "standard_id": "raise_to_52500",
+      "pot_id": "raise_to_105000",
+      "arms": {
+        "standard": {
+          "ev_bb": 9.975,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 9.975,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 2022,
+      "street": "river",
+      "spr": 0.3541666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "7d",
+        "8h"
+      ],
+      "board": [
+        "8d",
+        "Js",
+        "9h",
+        "8c",
+        "Kh"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_85000",
+      "pot_id": "raise_to_85000",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 2088,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "3s",
+        "Qs"
+      ],
+      "board": [
+        "9h",
+        "3h",
+        "7d",
+        "4c",
+        "Qd"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.9375,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.5625
+    },
+    {
+      "block": 2213,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "Jc",
+        "Qd"
+      ],
+      "board": [
+        "Ts",
+        "Ah",
+        "5h",
+        "Kc"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.328125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.171875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.84375
+    },
+    {
+      "block": 2232,
+      "street": "river",
+      "spr": 0.09121621621621621,
+      "family": "calling_station",
+      "cards": [
+        "Jh",
+        "Kc"
+      ],
+      "board": [
+        "Js",
+        "6s",
+        "Kd",
+        "5h",
+        "Ah"
+      ],
+      "pot_cop": 370000,
+      "standard_id": "raise_to_33750",
+      "pot_id": "raise_to_33750",
+      "arms": {
+        "standard": {
+          "ev_bb": 38.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 38.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 2236,
+      "street": "river",
+      "spr": 2.8333333333333335,
+      "family": "calling_station",
+      "cards": [
+        "4c",
+        "As"
+      ],
+      "board": [
+        "4d",
+        "Qd",
+        "8d",
+        "6s",
+        "4h"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.375,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        },
+        "pot": {
+          "ev_bb": 5.7,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.6749999999999998
+    },
+    {
+      "block": 2496,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "erratic_aggressive",
+      "cards": [
+        "2h",
+        "4h"
+      ],
+      "board": [
+        "4s",
+        "9s",
+        "Th",
+        "4d"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.759375000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.040625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.28125
+    },
+    {
+      "block": 2759,
+      "street": "river",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "5c"
+      ],
+      "board": [
+        "2c",
+        "Ad",
+        "7c",
+        "Ac",
+        "Jc"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 11.1,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.6999999999999993
+    },
+    {
+      "block": 2778,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "calling_station",
+      "cards": [
+        "Kd",
+        "Ks"
+      ],
+      "board": [
+        "8h",
+        "Kh",
+        "As"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 2863,
+      "street": "river",
+      "spr": 0.5340909090909091,
+      "family": "calling_station",
+      "cards": [
+        "9h",
+        "Ah"
+      ],
+      "board": [
+        "Ts",
+        "Jc",
+        "2h",
+        "8h",
+        "Qd"
+      ],
+      "pot_cop": 220000,
+      "standard_id": "raise_to_117500",
+      "pot_id": "raise_to_117500",
+      "arms": {
+        "standard": {
+          "ev_bb": 31.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 31.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3016,
+      "street": "turn",
+      "spr": 1.3636363636363635,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "9h"
+      ],
+      "board": [
+        "7d",
+        "4s",
+        "9s",
+        "9d"
+      ],
+      "pot_cop": 110000,
+      "standard_id": "raise_to_55000",
+      "pot_id": "raise_to_110000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.0125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.08125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.0687500000000014
+    },
+    {
+      "block": 3061,
+      "street": "flop",
+      "spr": 2.8333333333333335,
+      "family": "calling_station",
+      "cards": [
+        "9h",
+        "9s"
+      ],
+      "board": [
+        "9c",
+        "Qc",
+        "As"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3076,
+      "street": "river",
+      "spr": 0.85,
+      "family": "loose_passive",
+      "cards": [
+        "6h",
+        "Ah"
+      ],
+      "board": [
+        "Kd",
+        "7h",
+        "Jd",
+        "9h",
+        "4h"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3198,
+      "street": "turn",
+      "spr": 2.2,
+      "family": "erratic_aggressive",
+      "cards": [
+        "2c",
+        "Jh"
+      ],
+      "board": [
+        "2s",
+        "As",
+        "Qd",
+        "Js"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.356250000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.356250000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3238,
+      "street": "turn",
+      "spr": 0.8951612903225806,
+      "family": "erratic_aggressive",
+      "cards": [
+        "8c",
+        "8d"
+      ],
+      "board": [
+        "7s",
+        "8h",
+        "Kh",
+        "Kc"
+      ],
+      "pot_cop": 155000,
+      "standard_id": "raise_to_138750",
+      "pot_id": "raise_to_138750",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.076562499999998,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.076562499999998,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3376,
+      "street": "river",
+      "spr": 2.125,
+      "family": "erratic_aggressive",
+      "cards": [
+        "6c",
+        "Qd"
+      ],
+      "board": [
+        "Jc",
+        "5h",
+        "6d",
+        "Ac",
+        "6h"
+      ],
+      "pot_cop": 80000,
+      "standard_id": "raise_to_40000",
+      "pot_id": "raise_to_80000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.6,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 7.6,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3538,
+      "street": "turn",
+      "spr": 0.9821428571428571,
+      "family": "loose_passive",
+      "cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": [
+        "2h",
+        "Qh",
+        "Jc",
+        "6d"
+      ],
+      "pot_cop": 140000,
+      "standard_id": "raise_to_137500",
+      "pot_id": "raise_to_137500",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.3,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 13.3,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3563,
+      "street": "river",
+      "spr": 2.4642857142857144,
+      "family": "calling_station",
+      "cards": [
+        "Th",
+        "Jh"
+      ],
+      "board": [
+        "Qc",
+        "9d",
+        "9h",
+        "Qh",
+        "7h"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 9.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.1499999999999986
+    },
+    {
+      "block": 3671,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "5s",
+        "3s"
+      ],
+      "board": [
+        "Ts",
+        "2h",
+        "4c",
+        "6c"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 3848,
+      "street": "river",
+      "spr": 1.1666666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Ad",
+        "2d"
+      ],
+      "board": [
+        "Ks",
+        "2s",
+        "Qd",
+        "2h",
+        "6h"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_140000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.4,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 16.8,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        }
+      },
+      "delta_bb": 5.4
+    },
+    {
+      "block": 4099,
+      "street": "turn",
+      "spr": 0.7357142857142858,
+      "family": "selective_aggressive",
+      "cards": [
+        "As",
+        "4h"
+      ],
+      "board": [
+        "5h",
+        "Ac",
+        "4c",
+        "Ah"
+      ],
+      "pot_cop": 175000,
+      "standard_id": "raise_to_128750",
+      "pot_id": "raise_to_128750",
+      "arms": {
+        "standard": {
+          "ev_bb": 28.2125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 28.2125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 4139,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "Jc",
+        "Th"
+      ],
+      "board": [
+        "Ts",
+        "2h",
+        "4h",
+        "Jh",
+        "4s"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.5
+    },
+    {
+      "block": 4149,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "loose_passive",
+      "cards": [
+        "Ah",
+        "Ad"
+      ],
+      "board": [
+        "2d",
+        "4d",
+        "As"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.959375000000001,
+          "contested_rate": 0.75,
+          "worse_continuation_rate": 0.75
+        },
+        "pot": {
+          "ev_bb": 7.125,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -6.834375000000001
+    },
+    {
+      "block": 4182,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "Qd",
+        "Th"
+      ],
+      "board": [
+        "Td",
+        "Ts",
+        "6c",
+        "3s"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.653125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 8.74375,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        }
+      },
+      "delta_bb": -3.909374999999999
+    },
+    {
+      "block": 4336,
+      "street": "flop",
+      "spr": 2.9583333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Qs",
+        "As"
+      ],
+      "board": [
+        "4d",
+        "Qh",
+        "Ac"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 4419,
+      "street": "turn",
+      "spr": 2.4642857142857144,
+      "family": "loose_passive",
+      "cards": [
+        "Ts",
+        "5c"
+      ],
+      "board": [
+        "5s",
+        "Kh",
+        "Th",
+        "3d"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.234375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 7.390625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": -0.84375
+    },
+    {
+      "block": 4464,
+      "street": "river",
+      "spr": 2.2,
+      "family": "loose_passive",
+      "cards": [
+        "Tc",
+        "Ah"
+      ],
+      "board": [
+        "8c",
+        "7h",
+        "4c",
+        "5c",
+        "Jc"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.125,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 7.125,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 4572,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Ts",
+        "9s"
+      ],
+      "board": [
+        "6d",
+        "Tc",
+        "Jh",
+        "Th"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -2.8125
+    },
+    {
+      "block": 4575,
+      "street": "turn",
+      "spr": 0.4166666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Kc",
+        "Ad"
+      ],
+      "board": [
+        "As",
+        "Ks",
+        "7d",
+        "2d"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_100000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 31.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 31.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 4672,
+      "street": "river",
+      "spr": 1.525,
+      "family": "loose_passive",
+      "cards": [
+        "6h",
+        "Qc"
+      ],
+      "board": [
+        "3s",
+        "6s",
+        "6c",
+        "9c",
+        "2c"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.0625,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        },
+        "pot": {
+          "ev_bb": 9.5,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.5625
+    },
+    {
+      "block": 4977,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "loose_passive",
+      "cards": [
+        "9h",
+        "Qc"
+      ],
+      "board": [
+        "Qd",
+        "7c",
+        "9d",
+        "4d"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 7.309375,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        }
+      },
+      "delta_bb": -0.8156249999999998
+    },
+    {
+      "block": 5030,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "selective_aggressive",
+      "cards": [
+        "Kh",
+        "3s"
+      ],
+      "board": [
+        "9c",
+        "3c",
+        "Ad",
+        "3h"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5075,
+      "street": "river",
+      "spr": 7.6,
+      "family": "tight_passive",
+      "cards": [
+        "9d",
+        "2h"
+      ],
+      "board": [
+        "4d",
+        "3h",
+        "Ad",
+        "4s",
+        "5s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 2.65625,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        }
+      },
+      "delta_bb": -0.84375
+    },
+    {
+      "block": 5114,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "9c",
+        "6s"
+      ],
+      "board": [
+        "5c",
+        "8s",
+        "7c",
+        "Jd"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.090625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.290625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 7.200000000000003
+    },
+    {
+      "block": 5154,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Kd",
+        "8d"
+      ],
+      "board": [
+        "2d",
+        "8s",
+        "3h",
+        "Kh"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.756250000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 6.693749999999998
+    },
+    {
+      "block": 5182,
+      "street": "river",
+      "spr": 1.75,
+      "family": "loose_passive",
+      "cards": [
+        "Ac",
+        "7s"
+      ],
+      "board": [
+        "7c",
+        "2s",
+        "Ks",
+        "Kd",
+        "Kh"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.65,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.049999999999999
+    },
+    {
+      "block": 5241,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "Jh",
+        "8s"
+      ],
+      "board": [
+        "6h",
+        "8c",
+        "8h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.99375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.171875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.1781249999999996
+    },
+    {
+      "block": 5267,
+      "street": "river",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "Jc",
+        "Ks"
+      ],
+      "board": [
+        "8d",
+        "Ts",
+        "6d",
+        "Qh",
+        "9h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 2.65625,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        }
+      },
+      "delta_bb": -0.84375
+    },
+    {
+      "block": 5278,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Qc",
+        "Kh"
+      ],
+      "board": [
+        "2d",
+        "5s",
+        "Ad",
+        "Jh",
+        "Ts"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 9.69375,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        },
+        "pot": {
+          "ev_bb": 9.69375,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5405,
+      "street": "river",
+      "spr": 2.2,
+      "family": "loose_passive",
+      "cards": [
+        "Jc",
+        "Ad"
+      ],
+      "board": [
+        "7s",
+        "2d",
+        "5h",
+        "3d",
+        "4d"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.8968749999999996,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.8499999999999996,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.046875
+    },
+    {
+      "block": 5415,
+      "street": "river",
+      "spr": 0.8125,
+      "family": "loose_passive",
+      "cards": [
+        "4c",
+        "4d"
+      ],
+      "board": [
+        "4h",
+        "Td",
+        "Jh",
+        "Kh",
+        "2s"
+      ],
+      "pot_cop": 160000,
+      "standard_id": "raise_to_130000",
+      "pot_id": "raise_to_130000",
+      "arms": {
+        "standard": {
+          "ev_bb": 26.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 26.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5574,
+      "street": "river",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": [
+        "9s",
+        "9c",
+        "Jh",
+        "9d",
+        "Kc"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 11.1,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.6999999999999993
+    },
+    {
+      "block": 5632,
+      "street": "river",
+      "spr": 0.16287878787878787,
+      "family": "calling_station",
+      "cards": [
+        "Ks",
+        "Qc"
+      ],
+      "board": [
+        "Tc",
+        "Kh",
+        "Jh",
+        "9c",
+        "Ac"
+      ],
+      "pot_cop": 330000,
+      "standard_id": "raise_to_53750",
+      "pot_id": "raise_to_53750",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.4063,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 15.4063,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5672,
+      "street": "river",
+      "spr": 0.4318181818181818,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Td",
+        "Ts"
+      ],
+      "board": [
+        "8c",
+        "Qs",
+        "Ad",
+        "Qh",
+        "Qd"
+      ],
+      "pot_cop": 220000,
+      "standard_id": "raise_to_95000",
+      "pot_id": "raise_to_95000",
+      "arms": {
+        "standard": {
+          "ev_bb": 20.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 20.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5729,
+      "street": "river",
+      "spr": 4.5,
+      "family": "loose_passive",
+      "cards": [
+        "8c",
+        "7h"
+      ],
+      "board": [
+        "Qc",
+        "8h",
+        "3s",
+        "Tc",
+        "7d"
+      ],
+      "pot_cop": 40000,
+      "standard_id": "raise_to_20000",
+      "pot_id": "raise_to_40000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 7.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.8000000000000007
+    },
+    {
+      "block": 5787,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "calling_station",
+      "cards": [
+        "6c",
+        "6h"
+      ],
+      "board": [
+        "Th",
+        "Kc",
+        "2s",
+        "2c",
+        "6s"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.059375000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.421875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.362499999999999
+    },
+    {
+      "block": 5806,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "7h"
+      ],
+      "board": [
+        "4d",
+        "7c",
+        "Ad"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 5980,
+      "street": "turn",
+      "spr": 4.0,
+      "family": "erratic_aggressive",
+      "cards": [
+        "4s",
+        "5d"
+      ],
+      "board": [
+        "5c",
+        "8d",
+        "4c",
+        "Qc"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.275,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 4.275,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6165,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "Jc"
+      ],
+      "board": [
+        "Ad",
+        "Td",
+        "As",
+        "Qd"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.70625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 24.05625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.3499999999999979
+    },
+    {
+      "block": 6199,
+      "street": "flop",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "2c"
+      ],
+      "board": [
+        "Kh",
+        "As",
+        "Ah"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 3.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6200,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "9d",
+        "9h"
+      ],
+      "board": [
+        "7h",
+        "9c",
+        "8s",
+        "3c"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.037500000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.506250000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.46875
+    },
+    {
+      "block": 6289,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7s",
+        "3c"
+      ],
+      "board": [
+        "3h",
+        "4s",
+        "7h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.153125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": -0.6906249999999998,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": -3.84375
+    },
+    {
+      "block": 6351,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "9d"
+      ],
+      "board": [
+        "Ah",
+        "Qd",
+        "9h",
+        "3s"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 19.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6387,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "6c",
+        "4d"
+      ],
+      "board": [
+        "4c",
+        "Ts",
+        "4h",
+        "As"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.66875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.78125
+    },
+    {
+      "block": 6500,
+      "street": "river",
+      "spr": 0.8125,
+      "family": "tight_passive",
+      "cards": [
+        "2s",
+        "2h"
+      ],
+      "board": [
+        "Jd",
+        "3h",
+        "Ks",
+        "Qs",
+        "2c"
+      ],
+      "pot_cop": 160000,
+      "standard_id": "raise_to_130000",
+      "pot_id": "raise_to_130000",
+      "arms": {
+        "standard": {
+          "ev_bb": 26.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 26.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6521,
+      "street": "turn",
+      "spr": 2.4642857142857144,
+      "family": "calling_station",
+      "cards": [
+        "Kh",
+        "3c"
+      ],
+      "board": [
+        "2c",
+        "9d",
+        "Kd",
+        "Kc"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.246875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.246875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6539,
+      "street": "river",
+      "spr": 4.0,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "7h"
+      ],
+      "board": [
+        "7d",
+        "Qd",
+        "Jc",
+        "8h",
+        "Ah"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.3,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 8.325,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.0249999999999995
+    },
+    {
+      "block": 6588,
+      "street": "turn",
+      "spr": 2.9583333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Js",
+        "Tc"
+      ],
+      "board": [
+        "Ah",
+        "9d",
+        "7s",
+        "8h"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.775,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.3875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.612499999999999
+    },
+    {
+      "block": 6660,
+      "street": "river",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "9h"
+      ],
+      "board": [
+        "Jd",
+        "9d",
+        "3h",
+        "Ac",
+        "Kc"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.29375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 14.98125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.6875
+    },
+    {
+      "block": 6673,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "erratic_aggressive",
+      "cards": [
+        "6c",
+        "6h"
+      ],
+      "board": [
+        "Td",
+        "Kh",
+        "Kd",
+        "6d"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 19.009375000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.290625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.28125
+    },
+    {
+      "block": 6893,
+      "street": "river",
+      "spr": 0.85,
+      "family": "erratic_aggressive",
+      "cards": [
+        "4s",
+        "5s"
+      ],
+      "board": [
+        "9d",
+        "2s",
+        "As",
+        "6c",
+        "6s"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 6901,
+      "street": "river",
+      "spr": 1.2083333333333333,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "8d"
+      ],
+      "board": [
+        "3d",
+        "Ah",
+        "As",
+        "Js",
+        "Jd"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.2,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.399999999999999
+    },
+    {
+      "block": 7088,
+      "street": "river",
+      "spr": 1.2083333333333333,
+      "family": "calling_station",
+      "cards": [
+        "Jd",
+        "9h"
+      ],
+      "board": [
+        "Jc",
+        "Ks",
+        "Qd",
+        "6c",
+        "9c"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.775,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.625
+        },
+        "pot": {
+          "ev_bb": 11.4,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -3.375
+    },
+    {
+      "block": 7114,
+      "street": "river",
+      "spr": 0.3645833333333333,
+      "family": "loose_passive",
+      "cards": [
+        "7h",
+        "Ah"
+      ],
+      "board": [
+        "7c",
+        "Qs",
+        "Qh",
+        "Kh",
+        "3h"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_87500",
+      "pot_id": "raise_to_87500",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 7231,
+      "street": "turn",
+      "spr": 0.375,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "7c"
+      ],
+      "board": [
+        "7s",
+        "Ac",
+        "2c",
+        "9h"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_90000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 7290,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "6h",
+        "3d"
+      ],
+      "board": [
+        "5c",
+        "8c",
+        "7s",
+        "9c"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.59375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 2.75,
+          "contested_rate": 0.375,
+          "worse_continuation_rate": 0.375
+        }
+      },
+      "delta_bb": 0.15625
+    },
+    {
+      "block": 7551,
+      "street": "flop",
+      "spr": 2.8333333333333335,
+      "family": "loose_passive",
+      "cards": [
+        "Kc",
+        "9s"
+      ],
+      "board": [
+        "Kh",
+        "Kd",
+        "8h"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.275,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.725000000000001
+    },
+    {
+      "block": 7563,
+      "street": "turn",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "7s"
+      ],
+      "board": [
+        "8c",
+        "7d",
+        "2s",
+        "Ah"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 7810,
+      "street": "river",
+      "spr": 1.1666666666666667,
+      "family": "tight_passive",
+      "cards": [
+        "9h",
+        "Th"
+      ],
+      "board": [
+        "Ah",
+        "Jd",
+        "3h",
+        "Ks",
+        "Qc"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_140000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.325,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": -0.6750000000000007
+    },
+    {
+      "block": 7816,
+      "street": "turn",
+      "spr": 2.8333333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "Jc"
+      ],
+      "board": [
+        "3d",
+        "Ac",
+        "2c",
+        "4c"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.7,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 5.7,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 7868,
+      "street": "river",
+      "spr": 0.6,
+      "family": "loose_passive",
+      "cards": [
+        "6c",
+        "Kc"
+      ],
+      "board": [
+        "9s",
+        "6s",
+        "6h",
+        "4s",
+        "Tc"
+      ],
+      "pot_cop": 200000,
+      "standard_id": "raise_to_120000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 29.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 29.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 8101,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7s",
+        "Ts"
+      ],
+      "board": [
+        "9c",
+        "9s",
+        "5s",
+        "6s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.046875,
+          "contested_rate": 0.875,
+          "worse_continuation_rate": 0.875
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -2.671875
+    },
+    {
+      "block": 8297,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "2d",
+        "Kh"
+      ],
+      "board": [
+        "Kd",
+        "2s",
+        "3c",
+        "8s",
+        "Kc"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.5
+    },
+    {
+      "block": 8374,
+      "street": "river",
+      "spr": 0.16287878787878787,
+      "family": "calling_station",
+      "cards": [
+        "As",
+        "Tc"
+      ],
+      "board": [
+        "Ac",
+        "5h",
+        "Jc",
+        "6d",
+        "Ah"
+      ],
+      "pot_cop": 330000,
+      "standard_id": "raise_to_53750",
+      "pot_id": "raise_to_53750",
+      "arms": {
+        "standard": {
+          "ev_bb": 36.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 36.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 8531,
+      "street": "river",
+      "spr": 0.06944444444444445,
+      "family": "calling_station",
+      "cards": [
+        "Tc",
+        "Th"
+      ],
+      "board": [
+        "9d",
+        "Qc",
+        "9c",
+        "Kc",
+        "Js"
+      ],
+      "pot_cop": 360000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 36.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 36.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 8893,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "5h",
+        "8c"
+      ],
+      "board": [
+        "9d",
+        "5c",
+        "Jc",
+        "8d"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 8913,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Jc",
+        "3d"
+      ],
+      "board": [
+        "Jd",
+        "8h",
+        "3s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 1.7750000000000004,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 0.8937500000000007,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": -0.8812499999999996
+    },
+    {
+      "block": 9028,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Td",
+        "Ks"
+      ],
+      "board": [
+        "Js",
+        "Qs",
+        "6d",
+        "5s",
+        "2s"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": -8.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -12.6875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -4.5
+    },
+    {
+      "block": 9189,
+      "street": "turn",
+      "spr": 0.4880952380952381,
+      "family": "calling_station",
+      "cards": [
+        "9s",
+        "7d"
+      ],
+      "board": [
+        "7s",
+        "Ts",
+        "9d",
+        "5h"
+      ],
+      "pot_cop": 210000,
+      "standard_id": "raise_to_102500",
+      "pot_id": "raise_to_102500",
+      "arms": {
+        "standard": {
+          "ev_bb": 19.31875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.31875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 9338,
+      "street": "river",
+      "spr": 1.525,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Kd",
+        "Td"
+      ],
+      "board": [
+        "Jd",
+        "7d",
+        "4s",
+        "Tc",
+        "4d"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.153125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.715625,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.625
+        }
+      },
+      "delta_bb": 0.5625
+    },
+    {
+      "block": 9498,
+      "street": "turn",
+      "spr": 0.8257575757575758,
+      "family": "calling_station",
+      "cards": [
+        "Kd",
+        "Qc"
+      ],
+      "board": [
+        "Kc",
+        "6c",
+        "Kh",
+        "7h"
+      ],
+      "pot_cop": 165000,
+      "standard_id": "raise_to_82500",
+      "pot_id": "raise_to_136250",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.5328125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.7421875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.2093750000000014
+    },
+    {
+      "block": 9588,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "5d",
+        "7c"
+      ],
+      "board": [
+        "6d",
+        "8d",
+        "4h",
+        "7h"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 13.553125000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.0531250000000014
+    },
+    {
+      "block": 9679,
+      "street": "river",
+      "spr": 3.55,
+      "family": "loose_passive",
+      "cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": [
+        "5s",
+        "9d",
+        "Tc",
+        "Ac",
+        "Qs"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.715625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 10.684375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.96875
+    },
+    {
+      "block": 9795,
+      "street": "turn",
+      "spr": 2.9583333333333335,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Qc",
+        "Jh"
+      ],
+      "board": [
+        "2c",
+        "9d",
+        "Kd",
+        "Th"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.418750000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.03125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.612499999999999
+    },
+    {
+      "block": 9797,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Jh",
+        "Th"
+      ],
+      "board": [
+        "8s",
+        "7d",
+        "9d",
+        "5h"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.450000000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.8625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 6.4125
+    },
+    {
+      "block": 9940,
+      "street": "river",
+      "spr": 1.525,
+      "family": "tight_passive",
+      "cards": [
+        "Tc",
+        "As"
+      ],
+      "board": [
+        "Ah",
+        "Jh",
+        "Ad",
+        "Kd",
+        "8h"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.459375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.271875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.8125
+    },
+    {
+      "block": 9951,
+      "street": "river",
+      "spr": 3.6,
+      "family": "calling_station",
+      "cards": [
+        "2s",
+        "9h"
+      ],
+      "board": [
+        "9s",
+        "Qd",
+        "Js",
+        "6s",
+        "4s"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -2.25
+    },
+    {
+      "block": 9960,
+      "street": "river",
+      "spr": 0.9821428571428571,
+      "family": "selective_aggressive",
+      "cards": [
+        "2d",
+        "3h"
+      ],
+      "board": [
+        "4s",
+        "5h",
+        "6c",
+        "3d",
+        "9c"
+      ],
+      "pot_cop": 140000,
+      "standard_id": "raise_to_137500",
+      "pot_id": "raise_to_137500",
+      "arms": {
+        "standard": {
+          "ev_bb": -13.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -13.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 10211,
+      "street": "river",
+      "spr": 3.55,
+      "family": "tight_passive",
+      "cards": [
+        "7c",
+        "3c"
+      ],
+      "board": [
+        "7h",
+        "Ac",
+        "Ts",
+        "7d",
+        "2s"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.146875000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 13.553125000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.40625
+    },
+    {
+      "block": 10218,
+      "street": "turn",
+      "spr": 1.525,
+      "family": "tight_passive",
+      "cards": [
+        "7c",
+        "8c"
+      ],
+      "board": [
+        "Td",
+        "9c",
+        "8s",
+        "8d"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 23.196875000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.02812499999999929
+    },
+    {
+      "block": 10263,
+      "street": "river",
+      "spr": 0.6111111111111112,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Jc",
+        "7c"
+      ],
+      "board": [
+        "5c",
+        "3s",
+        "6h",
+        "2c",
+        "Ac"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_110000",
+      "pot_id": "raise_to_110000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 10393,
+      "street": "flop",
+      "spr": 1.4761904761904763,
+      "family": "calling_station",
+      "cards": [
+        "Kh",
+        "Ts"
+      ],
+      "board": [
+        "Ks",
+        "5s",
+        "Td"
+      ],
+      "pot_cop": 105000,
+      "standard_id": "raise_to_52500",
+      "pot_id": "raise_to_105000",
+      "arms": {
+        "standard": {
+          "ev_bb": 23.925,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.181250000000002,
+          "contested_rate": 0.875,
+          "worse_continuation_rate": 0.875
+        }
+      },
+      "delta_bb": -1.7437499999999986
+    },
+    {
+      "block": 10401,
+      "street": "turn",
+      "spr": 0.625,
+      "family": "calling_station",
+      "cards": [
+        "Jh",
+        "8h"
+      ],
+      "board": [
+        "8s",
+        "Ac",
+        "6h",
+        "Jc"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_112500",
+      "pot_id": "raise_to_112500",
+      "arms": {
+        "standard": {
+          "ev_bb": -6.440625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -6.440625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 10422,
+      "street": "river",
+      "spr": 1.3863636363636365,
+      "family": "calling_station",
+      "cards": [
+        "4d",
+        "4s"
+      ],
+      "board": [
+        "Ad",
+        "2s",
+        "6c",
+        "3d",
+        "5h"
+      ],
+      "pot_cop": 110000,
+      "standard_id": "raise_to_55000",
+      "pot_id": "raise_to_110000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.496875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.828125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.331250000000001
+    },
+    {
+      "block": 10552,
+      "street": "flop",
+      "spr": 1.4761904761904763,
+      "family": "calling_station",
+      "cards": [
+        "Td",
+        "Ts"
+      ],
+      "board": [
+        "5h",
+        "Tc",
+        "Qc"
+      ],
+      "pot_cop": 105000,
+      "standard_id": "raise_to_52500",
+      "pot_id": "raise_to_105000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.996875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.996875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 10680,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "tight_passive",
+      "cards": [
+        "Qh",
+        "Ad"
+      ],
+      "board": [
+        "Th",
+        "9s",
+        "5c",
+        "Jh",
+        "8c"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.7,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 5.7,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 10864,
+      "street": "flop",
+      "spr": 2.8333333333333335,
+      "family": "selective_aggressive",
+      "cards": [
+        "Jd",
+        "Js"
+      ],
+      "board": [
+        "Qs",
+        "Jh",
+        "Qd"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.85,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.525,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.6749999999999972
+    },
+    {
+      "block": 11116,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7h",
+        "2h"
+      ],
+      "board": [
+        "Ts",
+        "2c",
+        "8s",
+        "7d"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.565625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 3.640625,
+          "contested_rate": 0.375,
+          "worse_continuation_rate": 0.375
+        }
+      },
+      "delta_bb": -2.925
+    },
+    {
+      "block": 11156,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "erratic_aggressive",
+      "cards": [
+        "7s",
+        "Ks"
+      ],
+      "board": [
+        "Kd",
+        "Kc",
+        "5c"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 11237,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "Jh"
+      ],
+      "board": [
+        "4d",
+        "5d",
+        "3c",
+        "Td",
+        "2s"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 11.1,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.6999999999999993
+    },
+    {
+      "block": 11239,
+      "street": "river",
+      "spr": 1.525,
+      "family": "loose_passive",
+      "cards": [
+        "9c",
+        "Qs"
+      ],
+      "board": [
+        "Td",
+        "Kc",
+        "Jc",
+        "9d",
+        "6c"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.6125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.8625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 11267,
+      "street": "turn",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": [
+        "Kc",
+        "2h",
+        "3s",
+        "5s"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 11341,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "5h",
+        "7c"
+      ],
+      "board": [
+        "8c",
+        "7d",
+        "Ts",
+        "7s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 8.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 11408,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Qc",
+        "Jd"
+      ],
+      "board": [
+        "6d",
+        "2d",
+        "8d",
+        "Tc",
+        "Qd"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": -9.28125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -13.03125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -3.75
+    },
+    {
+      "block": 11453,
+      "street": "river",
+      "spr": 1.525,
+      "family": "loose_passive",
+      "cards": [
+        "6s",
+        "8c"
+      ],
+      "board": [
+        "5s",
+        "4d",
+        "7s",
+        "2s",
+        "Ad"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.153125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.090625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.9375
+    },
+    {
+      "block": 11617,
+      "street": "flop",
+      "spr": 1.0740740740740742,
+      "family": "calling_station",
+      "cards": [
+        "9s",
+        "9d"
+      ],
+      "board": [
+        "2c",
+        "2h",
+        "9h"
+      ],
+      "pot_cop": 135000,
+      "standard_id": "raise_to_145000",
+      "pot_id": "raise_to_135000",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 11658,
+      "street": "turn",
+      "spr": 4.5,
+      "family": "loose_passive",
+      "cards": [
+        "Jd",
+        "8h"
+      ],
+      "board": [
+        "Qc",
+        "Ad",
+        "8c",
+        "8d"
+      ],
+      "pot_cop": 40000,
+      "standard_id": "raise_to_20000",
+      "pot_id": "raise_to_40000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.25,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.25,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 11729,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "Ad"
+      ],
+      "board": [
+        "Ks",
+        "As",
+        "Js"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 11822,
+      "street": "river",
+      "spr": 0.7357142857142858,
+      "family": "loose_passive",
+      "cards": [
+        "9c",
+        "Jd"
+      ],
+      "board": [
+        "3s",
+        "Kc",
+        "Jc",
+        "8c",
+        "Qc"
+      ],
+      "pot_cop": 175000,
+      "standard_id": "raise_to_128750",
+      "pot_id": "raise_to_128750",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.0734375,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        },
+        "pot": {
+          "ev_bb": 18.0734375,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 12027,
+      "street": "river",
+      "spr": 4.0,
+      "family": "calling_station",
+      "cards": [
+        "Th",
+        "2s"
+      ],
+      "board": [
+        "Kc",
+        "3h",
+        "8c",
+        "Td",
+        "Tc"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.3,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 8.325,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.0249999999999995
+    },
+    {
+      "block": 12169,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Ac",
+        "4h"
+      ],
+      "board": [
+        "2h",
+        "9h",
+        "5c",
+        "3c"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.6125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 13.7375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.125
+    },
+    {
+      "block": 12421,
+      "street": "river",
+      "spr": 9.5,
+      "family": "loose_passive",
+      "cards": [
+        "Ts",
+        "4s"
+      ],
+      "board": [
+        "8h",
+        "Qh",
+        "9d",
+        "8s",
+        "Jd"
+      ],
+      "pot_cop": 20000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_20000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.2375,
+          "contested_rate": 0.375,
+          "worse_continuation_rate": 0.375
+        },
+        "pot": {
+          "ev_bb": 1.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.3374999999999999
+    },
+    {
+      "block": 12495,
+      "street": "turn",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "Ks",
+        "Th"
+      ],
+      "board": [
+        "Qs",
+        "Jd",
+        "As",
+        "Qh"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 12520,
+      "street": "turn",
+      "spr": 1.0714285714285714,
+      "family": "calling_station",
+      "cards": [
+        "5s",
+        "Kd"
+      ],
+      "board": [
+        "Js",
+        "Qd",
+        "5d",
+        "Kc"
+      ],
+      "pot_cop": 140000,
+      "standard_id": "raise_to_150000",
+      "pot_id": "raise_to_140000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.35,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.35,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 12709,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "Tc"
+      ],
+      "board": [
+        "Qs",
+        "Qd",
+        "Js",
+        "Kh"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 13027,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "3h",
+        "Qh"
+      ],
+      "board": [
+        "3s",
+        "4h",
+        "8h",
+        "2h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.896875000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.303125000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.40625
+    },
+    {
+      "block": 13119,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "Ah"
+      ],
+      "board": [
+        "Jd",
+        "Tc",
+        "5s",
+        "9h",
+        "8s"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.037500000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.3875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.3499999999999979
+    },
+    {
+      "block": 13803,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "9s",
+        "Ts"
+      ],
+      "board": [
+        "9d",
+        "Ad",
+        "9h",
+        "3s"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 13957,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "Ts",
+        "9h"
+      ],
+      "board": [
+        "Td",
+        "9s",
+        "Jd",
+        "5h"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.7125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.7125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 14114,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "Js",
+        "Td"
+      ],
+      "board": [
+        "Jh",
+        "9d",
+        "8d",
+        "Ts"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": -1.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -0.9453124999999997,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.6796875000000003
+    },
+    {
+      "block": 14187,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7h",
+        "2c"
+      ],
+      "board": [
+        "2h",
+        "8c",
+        "Jh",
+        "3c",
+        "2s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 4.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.125
+    },
+    {
+      "block": 14231,
+      "street": "flop",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "As",
+        "6d"
+      ],
+      "board": [
+        "Ah",
+        "6h",
+        "3h"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.212499999999999,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 13.212499999999999,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 14303,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "2h",
+        "3c"
+      ],
+      "board": [
+        "Ts",
+        "2s",
+        "3h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.278125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 11.450000000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.171875000000001
+    },
+    {
+      "block": 14364,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "9h",
+        "9c"
+      ],
+      "board": [
+        "9d",
+        "2d",
+        "Tc",
+        "8d"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.1,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 17.1,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 14407,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Th",
+        "Kd"
+      ],
+      "board": [
+        "Kc",
+        "6h",
+        "Td",
+        "Ad"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.1,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 7.15625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.0562500000000004
+    },
+    {
+      "block": 14506,
+      "street": "turn",
+      "spr": 1.525,
+      "family": "selective_aggressive",
+      "cards": [
+        "Ah",
+        "5c"
+      ],
+      "board": [
+        "5s",
+        "5d",
+        "Ac",
+        "6s"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 23.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 14731,
+      "street": "river",
+      "spr": 0.9166666666666666,
+      "family": "calling_station",
+      "cards": [
+        "Tc",
+        "Qd"
+      ],
+      "board": [
+        "9h",
+        "4d",
+        "Qh",
+        "Ts",
+        "Ad"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_137500",
+      "pot_id": "raise_to_137500",
+      "arms": {
+        "standard": {
+          "ev_bb": 26.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 26.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 14736,
+      "street": "flop",
+      "spr": 9.5,
+      "family": "selective_aggressive",
+      "cards": [
+        "Qs",
+        "6c"
+      ],
+      "board": [
+        "Qh",
+        "9d",
+        "Qc"
+      ],
+      "pot_cop": 20000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_20000",
+      "arms": {
+        "standard": {
+          "ev_bb": -0.2625000000000001,
+          "contested_rate": 0.375,
+          "worse_continuation_rate": 0.375
+        },
+        "pot": {
+          "ev_bb": 1.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 2.1625
+    },
+    {
+      "block": 15095,
+      "street": "river",
+      "spr": 0.4166666666666667,
+      "family": "selective_aggressive",
+      "cards": [
+        "Jd",
+        "9c"
+      ],
+      "board": [
+        "Qc",
+        "As",
+        "Tc",
+        "7h",
+        "Kc"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_100000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 31.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 31.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 15137,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "9d",
+        "As"
+      ],
+      "board": [
+        "5s",
+        "Ad",
+        "7d",
+        "9c"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 15180,
+      "street": "turn",
+      "spr": 0.828125,
+      "family": "calling_station",
+      "cards": [
+        "Td",
+        "Js"
+      ],
+      "board": [
+        "6c",
+        "Jd",
+        "Kd",
+        "Jh"
+      ],
+      "pot_cop": 160000,
+      "standard_id": "raise_to_132500",
+      "pot_id": "raise_to_132500",
+      "arms": {
+        "standard": {
+          "ev_bb": -5.6796875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -5.6796875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 15427,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Jd",
+        "8c"
+      ],
+      "board": [
+        "Js",
+        "5h",
+        "8h",
+        "Ad"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 6.84375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.65625
+    },
+    {
+      "block": 15480,
+      "street": "river",
+      "spr": 2.9166666666666665,
+      "family": "tight_passive",
+      "cards": [
+        "4d",
+        "Ad"
+      ],
+      "board": [
+        "4h",
+        "Qh",
+        "7d",
+        "8h",
+        "Ah"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": -8.4375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -10.3125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -1.875
+    },
+    {
+      "block": 15493,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "loose_passive",
+      "cards": [
+        "6d",
+        "4d"
+      ],
+      "board": [
+        "3d",
+        "5d",
+        "8c",
+        "Kd"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.706250000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 9.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.0437499999999993
+    },
+    {
+      "block": 15520,
+      "street": "river",
+      "spr": 0.5125,
+      "family": "selective_aggressive",
+      "cards": [
+        "Qs",
+        "Kc"
+      ],
+      "board": [
+        "Qc",
+        "5c",
+        "3c",
+        "Tc",
+        "8d"
+      ],
+      "pot_cop": 200000,
+      "standard_id": "raise_to_102500",
+      "pot_id": "raise_to_102500",
+      "arms": {
+        "standard": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 15814,
+      "street": "flop",
+      "spr": 1.7777777777777777,
+      "family": "loose_passive",
+      "cards": [
+        "9c",
+        "9s"
+      ],
+      "board": [
+        "4c",
+        "Ah",
+        "9h"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 16067,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "3s",
+        "Jd"
+      ],
+      "board": [
+        "Js",
+        "Ks",
+        "3c",
+        "Jc",
+        "Ah"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.3125,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.625
+        },
+        "pot": {
+          "ev_bb": 9.5,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -2.8125
+    },
+    {
+      "block": 16094,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Jc",
+        "Ad"
+      ],
+      "board": [
+        "Js",
+        "4c",
+        "Ac",
+        "Kd"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.282812500000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.282812500000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 16144,
+      "street": "turn",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "8s",
+        "8c"
+      ],
+      "board": [
+        "Ts",
+        "Qh",
+        "8h",
+        "4d"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 16507,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Js",
+        "Ts"
+      ],
+      "board": [
+        "4d",
+        "Td",
+        "7c",
+        "Jh"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.818750000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 14.818750000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 16798,
+      "street": "river",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "9d",
+        "4h"
+      ],
+      "board": [
+        "7d",
+        "3d",
+        "Qd",
+        "7s",
+        "Kd"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 9.25,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 16837,
+      "street": "river",
+      "spr": 1.7179487179487178,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "Ts"
+      ],
+      "board": [
+        "Jd",
+        "Qd",
+        "3d",
+        "8h",
+        "9c"
+      ],
+      "pot_cop": 97500,
+      "standard_id": "raise_to_48750",
+      "pot_id": "raise_to_97500",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.65,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.0375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.387500000000001
+    },
+    {
+      "block": 16913,
+      "street": "flop",
+      "spr": 2.9583333333333335,
+      "family": "erratic_aggressive",
+      "cards": [
+        "8s",
+        "8h"
+      ],
+      "board": [
+        "Td",
+        "7d",
+        "8c"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.0625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 14.3625,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.625
+        }
+      },
+      "delta_bb": -2.6999999999999993
+    },
+    {
+      "block": 16942,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "Jc",
+        "8s"
+      ],
+      "board": [
+        "Td",
+        "Jd",
+        "Jh",
+        "Ad",
+        "9h"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 9.5,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -4.5
+    },
+    {
+      "block": 17028,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "2s",
+        "Qs"
+      ],
+      "board": [
+        "Qh",
+        "6s",
+        "Qd",
+        "9d"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.418750000000003,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.3062499999999986
+    },
+    {
+      "block": 17082,
+      "street": "river",
+      "spr": 0.3645833333333333,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "Qd"
+      ],
+      "board": [
+        "5s",
+        "9h",
+        "Qs",
+        "Tc",
+        "Kc"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_87500",
+      "pot_id": "raise_to_87500",
+      "arms": {
+        "standard": {
+          "ev_bb": -8.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -8.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17091,
+      "street": "river",
+      "spr": 1.525,
+      "family": "loose_passive",
+      "cards": [
+        "Kd",
+        "9h"
+      ],
+      "board": [
+        "Kh",
+        "Kc",
+        "Qd",
+        "5c",
+        "6h"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.5
+    },
+    {
+      "block": 17323,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7s",
+        "9c"
+      ],
+      "board": [
+        "9h",
+        "5d",
+        "7h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.278125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.015625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.737500000000001
+    },
+    {
+      "block": 17326,
+      "street": "river",
+      "spr": 2.9583333333333335,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Ad",
+        "9c"
+      ],
+      "board": [
+        "8d",
+        "5d",
+        "6h",
+        "2d",
+        "Jd"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 20.015625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.353125000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.33750000000000213
+    },
+    {
+      "block": 17346,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "2d",
+        "Kc"
+      ],
+      "board": [
+        "Kd",
+        "7c",
+        "2c",
+        "Ac"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.8249999999999993
+    },
+    {
+      "block": 17418,
+      "street": "river",
+      "spr": 1.3636363636363635,
+      "family": "calling_station",
+      "cards": [
+        "6d",
+        "Ad"
+      ],
+      "board": [
+        "7d",
+        "Td",
+        "Kh",
+        "9c",
+        "Qd"
+      ],
+      "pot_cop": 110000,
+      "standard_id": "raise_to_55000",
+      "pot_id": "raise_to_110000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.4,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17486,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "3c"
+      ],
+      "board": [
+        "3h",
+        "Qd",
+        "5h",
+        "7h"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 9.8125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 10.09375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.28125
+    },
+    {
+      "block": 17584,
+      "street": "turn",
+      "spr": 1.525,
+      "family": "selective_aggressive",
+      "cards": [
+        "Ts",
+        "Ks"
+      ],
+      "board": [
+        "Td",
+        "9c",
+        "Js",
+        "Qc"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.9875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 3.9875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17681,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "Tc"
+      ],
+      "board": [
+        "Kd",
+        "Ks",
+        "Jh",
+        "9h",
+        "4c"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.2,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.399999999999999
+    },
+    {
+      "block": 17853,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "As",
+        "Ac"
+      ],
+      "board": [
+        "Kd",
+        "5h",
+        "5c",
+        "5s"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 19.6875,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        },
+        "pot": {
+          "ev_bb": 19.6875,
+          "contested_rate": 0.25,
+          "worse_continuation_rate": 0.25
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17906,
+      "street": "river",
+      "spr": 2.4642857142857144,
+      "family": "loose_passive",
+      "cards": [
+        "Qc",
+        "2d"
+      ],
+      "board": [
+        "Tc",
+        "2h",
+        "8c",
+        "2c",
+        "2s"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.9875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.5625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.5749999999999993
+    },
+    {
+      "block": 17919,
+      "street": "turn",
+      "spr": 2.8333333333333335,
+      "family": "calling_station",
+      "cards": [
+        "3s",
+        "3c"
+      ],
+      "board": [
+        "Td",
+        "4h",
+        "As",
+        "3d"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17921,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "loose_passive",
+      "cards": [
+        "Qc",
+        "As"
+      ],
+      "board": [
+        "Ad",
+        "Ac",
+        "Ts",
+        "3s"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 17982,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Js",
+        "9c"
+      ],
+      "board": [
+        "Td",
+        "Ks",
+        "6s",
+        "Qh"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 10.896875000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.303125000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.40625
+    },
+    {
+      "block": 18140,
+      "street": "turn",
+      "spr": 0.30357142857142855,
+      "family": "loose_passive",
+      "cards": [
+        "8s",
+        "Ah"
+      ],
+      "board": [
+        "8c",
+        "Th",
+        "2d",
+        "8h"
+      ],
+      "pot_cop": 280000,
+      "standard_id": "raise_to_85000",
+      "pot_id": "raise_to_85000",
+      "arms": {
+        "standard": {
+          "ev_bb": 28.90625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 28.90625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 18241,
+      "street": "flop",
+      "spr": 0.6527777777777778,
+      "family": "loose_passive",
+      "cards": [
+        "Js",
+        "Jc"
+      ],
+      "board": [
+        "Jd",
+        "5c",
+        "4d"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_117500",
+      "pot_id": "raise_to_117500",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 18442,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "2s",
+        "4s"
+      ],
+      "board": [
+        "8h",
+        "5s",
+        "7s",
+        "8c",
+        "9s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.34375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 6.48125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.1375
+    },
+    {
+      "block": 18562,
+      "street": "river",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "2c",
+        "4d"
+      ],
+      "board": [
+        "Qd",
+        "4s",
+        "3h",
+        "7c",
+        "4h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 18598,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Ac",
+        "Kc"
+      ],
+      "board": [
+        "Jh",
+        "5c",
+        "Qc",
+        "6s",
+        "Td"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 5.290625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 5.065625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.22500000000000053
+    },
+    {
+      "block": 18678,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "Qs"
+      ],
+      "board": [
+        "4d",
+        "6h",
+        "Qd",
+        "Qh"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 18965,
+      "street": "river",
+      "spr": 3.55,
+      "family": "selective_aggressive",
+      "cards": [
+        "Kc",
+        "Jd"
+      ],
+      "board": [
+        "9c",
+        "Qd",
+        "4s",
+        "6d",
+        "Th"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 18993,
+      "street": "river",
+      "spr": 2.0,
+      "family": "loose_passive",
+      "cards": [
+        "8c",
+        "9s"
+      ],
+      "board": [
+        "Ac",
+        "8s",
+        "4d",
+        "9d",
+        "2d"
+      ],
+      "pot_cop": 80000,
+      "standard_id": "raise_to_40000",
+      "pot_id": "raise_to_80000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.6,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 7.6,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 19022,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "8s",
+        "Qh"
+      ],
+      "board": [
+        "6s",
+        "8h",
+        "7c",
+        "Kd",
+        "Qc"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 4.625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.125
+    },
+    {
+      "block": 19154,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "loose_passive",
+      "cards": [
+        "7c",
+        "5d"
+      ],
+      "board": [
+        "6h",
+        "4h",
+        "Th",
+        "8s"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.515625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.509375000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 1.9937500000000021
+    },
+    {
+      "block": 19264,
+      "street": "turn",
+      "spr": 0.7424242424242424,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Kc",
+        "Qh"
+      ],
+      "board": [
+        "Jh",
+        "3h",
+        "7h",
+        "6h"
+      ],
+      "pot_cop": 165000,
+      "standard_id": "raise_to_122500",
+      "pot_id": "raise_to_122500",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.675,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 15.675,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 19401,
+      "street": "turn",
+      "spr": 0.6388888888888888,
+      "family": "loose_passive",
+      "cards": [
+        "As",
+        "2d"
+      ],
+      "board": [
+        "7s",
+        "Ah",
+        "Ad",
+        "3h"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 19557,
+      "street": "river",
+      "spr": 0.6388888888888888,
+      "family": "calling_station",
+      "cards": [
+        "Ah",
+        "Qc"
+      ],
+      "board": [
+        "5h",
+        "6s",
+        "Jc",
+        "Qh",
+        "Ad"
+      ],
+      "pot_cop": 180000,
+      "standard_id": "raise_to_115000",
+      "pot_id": "raise_to_115000",
+      "arms": {
+        "standard": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 27.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 19707,
+      "street": "turn",
+      "spr": 4.0,
+      "family": "calling_station",
+      "cards": [
+        "Kh",
+        "9h"
+      ],
+      "board": [
+        "9s",
+        "6c",
+        "3h",
+        "Ks"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": 15.412500000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.0625
+    },
+    {
+      "block": 19905,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "8s",
+        "Ah"
+      ],
+      "board": [
+        "Jc",
+        "Td",
+        "Qh",
+        "6h",
+        "9s"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": -10.375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -13.375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -3.0
+    },
+    {
+      "block": 19940,
+      "street": "flop",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "Qh",
+        "Jd"
+      ],
+      "board": [
+        "8h",
+        "Qc",
+        "Jc"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.08125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.68125,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.625
+        }
+      },
+      "delta_bb": -5.4
+    },
+    {
+      "block": 19958,
+      "street": "turn",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "Ts",
+        "9h"
+      ],
+      "board": [
+        "Th",
+        "Td",
+        "8d",
+        "Ah"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 7.649999999999999
+    },
+    {
+      "block": 19959,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Jd",
+        "Kh"
+      ],
+      "board": [
+        "9c",
+        "Js",
+        "Ks",
+        "5h"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.0375,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        }
+      },
+      "delta_bb": -6.637499999999999
+    },
+    {
+      "block": 19988,
+      "street": "river",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "Jh",
+        "7c"
+      ],
+      "board": [
+        "5s",
+        "9s",
+        "8c",
+        "8s",
+        "Tc"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.796875,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        },
+        "pot": {
+          "ev_bb": 3.078125,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        }
+      },
+      "delta_bb": 0.28125
+    },
+    {
+      "block": 20061,
+      "street": "river",
+      "spr": 0.85,
+      "family": "calling_station",
+      "cards": [
+        "7s",
+        "As"
+      ],
+      "board": [
+        "8s",
+        "9s",
+        "Td",
+        "Qc",
+        "Ts"
+      ],
+      "pot_cop": 150000,
+      "standard_id": "raise_to_127500",
+      "pot_id": "raise_to_127500",
+      "arms": {
+        "standard": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 25.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20134,
+      "street": "river",
+      "spr": 2.9166666666666665,
+      "family": "calling_station",
+      "cards": [
+        "4h",
+        "Ac"
+      ],
+      "board": [
+        "Js",
+        "6c",
+        "6d",
+        "Ad",
+        "6s"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 8.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 11.1,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.6999999999999993
+    },
+    {
+      "block": 20309,
+      "street": "turn",
+      "spr": 0.375,
+      "family": "calling_station",
+      "cards": [
+        "Qd",
+        "Qh"
+      ],
+      "board": [
+        "7c",
+        "7d",
+        "7h",
+        "9d"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_90000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.9,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20311,
+      "street": "river",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "Td",
+        "9h"
+      ],
+      "board": [
+        "Kh",
+        "Qc",
+        "Qd",
+        "5h",
+        "Js"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.893749999999999,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.4375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.543750000000001
+    },
+    {
+      "block": 20369,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "Jd",
+        "Qh"
+      ],
+      "board": [
+        "8h",
+        "9h",
+        "9s",
+        "Th"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.796875,
+          "contested_rate": 0.125,
+          "worse_continuation_rate": 0.125
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.421875
+    },
+    {
+      "block": 20409,
+      "street": "river",
+      "spr": 3.55,
+      "family": "tight_passive",
+      "cards": [
+        "6d",
+        "Ah"
+      ],
+      "board": [
+        "9d",
+        "Td",
+        "4d",
+        "3d",
+        "3c"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 4.75,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20537,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Kc",
+        "As"
+      ],
+      "board": [
+        "Td",
+        "Qc",
+        "Qd",
+        "Jd",
+        "Ac"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.2,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.399999999999999
+    },
+    {
+      "block": 20562,
+      "street": "turn",
+      "spr": 9.5,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "6h"
+      ],
+      "board": [
+        "Tc",
+        "3c",
+        "8c",
+        "Kc"
+      ],
+      "pot_cop": 20000,
+      "standard_id": "raise_to_10000",
+      "pot_id": "raise_to_20000",
+      "arms": {
+        "standard": {
+          "ev_bb": 1.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 1.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20855,
+      "street": "turn",
+      "spr": 0.7357142857142858,
+      "family": "calling_station",
+      "cards": [
+        "3c",
+        "3h"
+      ],
+      "board": [
+        "4s",
+        "Jh",
+        "2s",
+        "3d"
+      ],
+      "pot_cop": 175000,
+      "standard_id": "raise_to_128750",
+      "pot_id": "raise_to_128750",
+      "arms": {
+        "standard": {
+          "ev_bb": 23.076562499999998,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.076562499999998,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20904,
+      "street": "flop",
+      "spr": 2.8333333333333335,
+      "family": "calling_station",
+      "cards": [
+        "Qs",
+        "Qc"
+      ],
+      "board": [
+        "Qh",
+        "Ts",
+        "Th"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 20935,
+      "street": "turn",
+      "spr": 4.5,
+      "family": "selective_aggressive",
+      "cards": [
+        "6h",
+        "4h"
+      ],
+      "board": [
+        "3s",
+        "5d",
+        "8c",
+        "2s"
+      ],
+      "pot_cop": 40000,
+      "standard_id": "raise_to_20000",
+      "pot_id": "raise_to_40000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.4
+    },
+    {
+      "block": 21003,
+      "street": "river",
+      "spr": 0.7357142857142858,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Ks",
+        "5s"
+      ],
+      "board": [
+        "Jh",
+        "2s",
+        "6s",
+        "6d",
+        "8s"
+      ],
+      "pot_cop": 175000,
+      "standard_id": "raise_to_128750",
+      "pot_id": "raise_to_128750",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.625,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 16.625,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 21470,
+      "street": "river",
+      "spr": 0.3645833333333333,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "Th"
+      ],
+      "board": [
+        "Ts",
+        "Tc",
+        "7d",
+        "Qs",
+        "5h"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_87500",
+      "pot_id": "raise_to_87500",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 21586,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "9h",
+        "3d"
+      ],
+      "board": [
+        "5h",
+        "9d",
+        "3s",
+        "Qd",
+        "2d"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.75,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        },
+        "pot": {
+          "ev_bb": 9.5,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -2.25
+    },
+    {
+      "block": 21729,
+      "street": "turn",
+      "spr": 2.2,
+      "family": "calling_station",
+      "cards": [
+        "Qs",
+        "9s"
+      ],
+      "board": [
+        "Jc",
+        "Kc",
+        "6d",
+        "Td"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 21786,
+      "street": "river",
+      "spr": 1.525,
+      "family": "selective_aggressive",
+      "cards": [
+        "Kc",
+        "7c"
+      ],
+      "board": [
+        "6s",
+        "Ks",
+        "Tc",
+        "Jh",
+        "Kd"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.5
+    },
+    {
+      "block": 21835,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "tight_passive",
+      "cards": [
+        "As",
+        "Kc"
+      ],
+      "board": [
+        "Kh",
+        "Ad",
+        "Td"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.165625000000002,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 21868,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "calling_station",
+      "cards": [
+        "Qd",
+        "Jc"
+      ],
+      "board": [
+        "8c",
+        "Tc",
+        "Kh",
+        "Jh",
+        "Js"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 19.753125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 23.128125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.375
+    },
+    {
+      "block": 21963,
+      "street": "river",
+      "spr": 1.525,
+      "family": "calling_station",
+      "cards": [
+        "Tc",
+        "Jd"
+      ],
+      "board": [
+        "7d",
+        "Kc",
+        "9s",
+        "6c",
+        "Qc"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 18.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.5
+    },
+    {
+      "block": 21991,
+      "street": "river",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "8c",
+        "Jc"
+      ],
+      "board": [
+        "4h",
+        "6h",
+        "Kh",
+        "7d",
+        "5d"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.6,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.65,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.049999999999999
+    },
+    {
+      "block": 22086,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "2d",
+        "Td"
+      ],
+      "board": [
+        "6d",
+        "8h",
+        "5d",
+        "Kd"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.328125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.171875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.84375
+    },
+    {
+      "block": 22158,
+      "street": "turn",
+      "spr": 0.5125,
+      "family": "loose_passive",
+      "cards": [
+        "Jh",
+        "Kd"
+      ],
+      "board": [
+        "Qc",
+        "Kh",
+        "8s",
+        "Jd"
+      ],
+      "pot_cop": 200000,
+      "standard_id": "raise_to_102500",
+      "pot_id": "raise_to_102500",
+      "arms": {
+        "standard": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22184,
+      "street": "river",
+      "spr": 0.8125,
+      "family": "loose_passive",
+      "cards": [
+        "Jc",
+        "Td"
+      ],
+      "board": [
+        "3c",
+        "Qc",
+        "Jd",
+        "8s",
+        "Tc"
+      ],
+      "pot_cop": 160000,
+      "standard_id": "raise_to_80000",
+      "pot_id": "raise_to_130000",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.4,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 15.2,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -7.199999999999999
+    },
+    {
+      "block": 22211,
+      "street": "flop",
+      "spr": 2.2,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "Ac"
+      ],
+      "board": [
+        "As",
+        "9h",
+        "8c"
+      ],
+      "pot_cop": 75000,
+      "standard_id": "raise_to_37500",
+      "pot_id": "raise_to_75000",
+      "arms": {
+        "standard": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 21.975,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22469,
+      "street": "river",
+      "spr": 0.3645833333333333,
+      "family": "selective_aggressive",
+      "cards": [
+        "Qh",
+        "9h"
+      ],
+      "board": [
+        "4h",
+        "Kh",
+        "9s",
+        "9c",
+        "Th"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_87500",
+      "pot_id": "raise_to_87500",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22475,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "erratic_aggressive",
+      "cards": [
+        "Ks",
+        "Ad"
+      ],
+      "board": [
+        "5s",
+        "3s",
+        "Ah",
+        "Ac"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22518,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "8h",
+        "9d"
+      ],
+      "board": [
+        "6d",
+        "7s",
+        "4c",
+        "Th"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22531,
+      "street": "river",
+      "spr": 7.6,
+      "family": "loose_passive",
+      "cards": [
+        "9h",
+        "Kd"
+      ],
+      "board": [
+        "7d",
+        "6s",
+        "7c",
+        "8d",
+        "5d"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 2.375,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22587,
+      "street": "river",
+      "spr": 1.2083333333333333,
+      "family": "erratic_aggressive",
+      "cards": [
+        "5c",
+        "5d"
+      ],
+      "board": [
+        "5s",
+        "Jd",
+        "Js",
+        "2s",
+        "As"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.4,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 11.4,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22651,
+      "street": "turn",
+      "spr": 4.0,
+      "family": "loose_passive",
+      "cards": [
+        "5c",
+        "6c"
+      ],
+      "board": [
+        "9d",
+        "5s",
+        "Jh",
+        "5h"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.146875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 6.328125000000002
+    },
+    {
+      "block": 22828,
+      "street": "turn",
+      "spr": 0.3541666666666667,
+      "family": "tight_passive",
+      "cards": [
+        "2s",
+        "Ad"
+      ],
+      "board": [
+        "6d",
+        "As",
+        "5d",
+        "Ah"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_85000",
+      "pot_id": "raise_to_85000",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.45,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22861,
+      "street": "river",
+      "spr": 0.5125,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "4d"
+      ],
+      "board": [
+        "6s",
+        "Td",
+        "5s",
+        "Ac",
+        "As"
+      ],
+      "pot_cop": 200000,
+      "standard_id": "raise_to_102500",
+      "pot_id": "raise_to_102500",
+      "arms": {
+        "standard": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 28.225,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 22865,
+      "street": "flop",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "7h",
+        "Tc"
+      ],
+      "board": [
+        "7d",
+        "Th",
+        "Td"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 11.403125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 19.475,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 8.071875000000002
+    },
+    {
+      "block": 22892,
+      "street": "river",
+      "spr": 0.4318181818181818,
+      "family": "erratic_aggressive",
+      "cards": [
+        "7s",
+        "7h"
+      ],
+      "board": [
+        "5h",
+        "6d",
+        "Tc",
+        "9c",
+        "7d"
+      ],
+      "pot_cop": 220000,
+      "standard_id": "raise_to_95000",
+      "pot_id": "raise_to_95000",
+      "arms": {
+        "standard": {
+          "ev_bb": 20.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 20.9,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23032,
+      "street": "river",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "Qc",
+        "As"
+      ],
+      "board": [
+        "Jc",
+        "Tc",
+        "7h",
+        "8d",
+        "9s"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.893749999999999,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 17.4375,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.543750000000001
+    },
+    {
+      "block": 23168,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "selective_aggressive",
+      "cards": [
+        "Ad",
+        "8d"
+      ],
+      "board": [
+        "6c",
+        "Kd",
+        "Td",
+        "3s",
+        "5d"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.76875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.81875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 4.050000000000001
+    },
+    {
+      "block": 23248,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "selective_aggressive",
+      "cards": [
+        "4h",
+        "4c"
+      ],
+      "board": [
+        "Ks",
+        "8s",
+        "Jh",
+        "4d"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23307,
+      "street": "river",
+      "spr": 2.4642857142857144,
+      "family": "calling_station",
+      "cards": [
+        "4c",
+        "5h"
+      ],
+      "board": [
+        "3h",
+        "Ac",
+        "Qs",
+        "2h",
+        "Kc"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 9.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 3.1499999999999986
+    },
+    {
+      "block": 23317,
+      "street": "river",
+      "spr": 0.10806451612903226,
+      "family": "calling_station",
+      "cards": [
+        "6s",
+        "As"
+      ],
+      "board": [
+        "5s",
+        "9s",
+        "Kc",
+        "6c",
+        "Ad"
+      ],
+      "pot_cop": 387500,
+      "standard_id": "raise_to_41875",
+      "pot_id": "raise_to_41875",
+      "arms": {
+        "standard": {
+          "ev_bb": 40.5813,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 40.5813,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23375,
+      "street": "turn",
+      "spr": 2.4642857142857144,
+      "family": "loose_passive",
+      "cards": [
+        "Tc",
+        "8h"
+      ],
+      "board": [
+        "8s",
+        "3d",
+        "6c",
+        "Td"
+      ],
+      "pot_cop": 70000,
+      "standard_id": "raise_to_35000",
+      "pot_id": "raise_to_70000",
+      "arms": {
+        "standard": {
+          "ev_bb": 12.318750000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 12.318750000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23508,
+      "street": "flop",
+      "spr": 1.7777777777777777,
+      "family": "calling_station",
+      "cards": [
+        "Js",
+        "As"
+      ],
+      "board": [
+        "Ks",
+        "Jc",
+        "Jd"
+      ],
+      "pot_cop": 90000,
+      "standard_id": "raise_to_45000",
+      "pot_id": "raise_to_90000",
+      "arms": {
+        "standard": {
+          "ev_bb": 22.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.95,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23683,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "Ad",
+        "8d"
+      ],
+      "board": [
+        "3c",
+        "Jd",
+        "Th",
+        "9d",
+        "Qs"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 0.7625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 0.546875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -0.21562499999999996
+    },
+    {
+      "block": 23797,
+      "street": "river",
+      "spr": 0.9821428571428571,
+      "family": "tight_passive",
+      "cards": [
+        "Qs",
+        "6d"
+      ],
+      "board": [
+        "3s",
+        "2s",
+        "Qd",
+        "3d",
+        "Qc"
+      ],
+      "pot_cop": 140000,
+      "standard_id": "raise_to_137500",
+      "pot_id": "raise_to_137500",
+      "arms": {
+        "standard": {
+          "ev_bb": 13.3,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": 13.3,
+          "contested_rate": 0,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 23927,
+      "street": "flop",
+      "spr": 2.9583333333333335,
+      "family": "selective_aggressive",
+      "cards": [
+        "4s",
+        "4h"
+      ],
+      "board": [
+        "4d",
+        "Td",
+        "6s"
+      ],
+      "pot_cop": 60000,
+      "standard_id": "raise_to_30000",
+      "pot_id": "raise_to_60000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 16.746875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 24097,
+      "street": "river",
+      "spr": 1.525,
+      "family": "tight_passive",
+      "cards": [
+        "5c",
+        "9c"
+      ],
+      "board": [
+        "Qd",
+        "Jc",
+        "Kc",
+        "8h",
+        "8c"
+      ],
+      "pot_cop": 100000,
+      "standard_id": "raise_to_50000",
+      "pot_id": "raise_to_100000",
+      "arms": {
+        "standard": {
+          "ev_bb": 18.6125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.8625,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 24099,
+      "street": "turn",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "5h",
+        "3h"
+      ],
+      "board": [
+        "6h",
+        "Kh",
+        "8s",
+        "2h"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 6.03125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 9.0125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.9812499999999993
+    },
+    {
+      "block": 24115,
+      "street": "river",
+      "spr": 7.6,
+      "family": "calling_station",
+      "cards": [
+        "6c",
+        "3h"
+      ],
+      "board": [
+        "4h",
+        "5h",
+        "4c",
+        "6h",
+        "4s"
+      ],
+      "pot_cop": 25000,
+      "standard_id": "raise_to_12500",
+      "pot_id": "raise_to_25000",
+      "arms": {
+        "standard": {
+          "ev_bb": 3.5,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 3.5,
+          "contested_rate": 0.5,
+          "worse_continuation_rate": 0.5
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 24165,
+      "street": "turn",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "8s",
+        "As"
+      ],
+      "board": [
+        "7s",
+        "4s",
+        "Ac",
+        "Js"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 24.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 24227,
+      "street": "turn",
+      "spr": 0.6842105263157895,
+      "family": "calling_station",
+      "cards": [
+        "Qs",
+        "Jd"
+      ],
+      "board": [
+        "Qd",
+        "Qc",
+        "2c",
+        "Ah"
+      ],
+      "pot_cop": 190000,
+      "standard_id": "raise_to_130000",
+      "pot_id": "raise_to_130000",
+      "arms": {
+        "standard": {
+          "ev_bb": 29.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 29.75,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    },
+    {
+      "block": 24309,
+      "street": "river",
+      "spr": 4.0,
+      "family": "calling_station",
+      "cards": [
+        "5s",
+        "Jd"
+      ],
+      "board": [
+        "Qh",
+        "Tc",
+        "Th",
+        "As",
+        "Ks"
+      ],
+      "pot_cop": 45000,
+      "standard_id": "raise_to_22500",
+      "pot_id": "raise_to_45000",
+      "arms": {
+        "standard": {
+          "ev_bb": -6.1875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        },
+        "pot": {
+          "ev_bb": -7.875,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0
+        }
+      },
+      "delta_bb": -1.6875
+    },
+    {
+      "block": 24315,
+      "street": "turn",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "3h",
+        "Ad"
+      ],
+      "board": [
+        "Ac",
+        "8c",
+        "3c",
+        "As"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 14.959375000000001,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 20.725,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.765625
+    },
+    {
+      "block": 24320,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Th",
+        "9h"
+      ],
+      "board": [
+        "Qs",
+        "2h",
+        "7d",
+        "8h",
+        "Js"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.2,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.399999999999999
+    },
+    {
+      "block": 24384,
+      "street": "river",
+      "spr": 1.2291666666666667,
+      "family": "loose_passive",
+      "cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": [
+        "Kc",
+        "Qc",
+        "Ac",
+        "Td",
+        "6h"
+      ],
+      "pot_cop": 120000,
+      "standard_id": "raise_to_60000",
+      "pot_id": "raise_to_120000",
+      "arms": {
+        "standard": {
+          "ev_bb": 16.8,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 22.2,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 5.399999999999999
+    },
+    {
+      "block": 24411,
+      "street": "river",
+      "spr": 3.55,
+      "family": "calling_station",
+      "cards": [
+        "Th",
+        "2h"
+      ],
+      "board": [
+        "Ac",
+        "2c",
+        "7h",
+        "2s",
+        "Qs"
+      ],
+      "pot_cop": 50000,
+      "standard_id": "raise_to_25000",
+      "pot_id": "raise_to_50000",
+      "arms": {
+        "standard": {
+          "ev_bb": 7.0,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 9.25,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 2.25
+    },
+    {
+      "block": 24453,
+      "street": "river",
+      "spr": 0.3645833333333333,
+      "family": "selective_aggressive",
+      "cards": [
+        "Qd",
+        "Kh"
+      ],
+      "board": [
+        "Qs",
+        "3c",
+        "2c",
+        "Qc",
+        "As"
+      ],
+      "pot_cop": 240000,
+      "standard_id": "raise_to_87500",
+      "pot_id": "raise_to_87500",
+      "arms": {
+        "standard": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "pot": {
+          "ev_bb": 30.675,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        }
+      },
+      "delta_bb": 0.0
+    }
+  ]
+}

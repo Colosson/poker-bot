@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "completed_pairs": 500,
+  "usage": {
+    "attempts": 9,
+    "ok": 9,
+    "input_tokens": 6725,
+    "output_tokens": 279,
+    "unknown_usage": 0,
+    "known_usd": 0.00028245,
+    "committed_upper_usd": 0.00028245,
+    "remote_seconds": 8.727272000000001,
+    "failures": {}
+  }
+}

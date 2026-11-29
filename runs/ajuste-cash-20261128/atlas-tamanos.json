@@ -1,0 +1,3069 @@
+{
+  "design": {
+    "seed": 451129366,
+    "blocks_per_depth": 16384,
+    "draws_per_spot": 6,
+    "depths_bb": [
+      10,
+      20
+    ],
+    "minimum_independent_spots": 16,
+    "minimum_changed_spots": 10,
+    "lower_bound_threshold_bb": 0.08,
+    "z_one_sided_simultaneous": 3.163,
+    "source_sha256": {
+      "experiments/train_value_sizing.py": "7a0ed87b63626eaca985ac5761934faca454ac9f02eb8359e3b85e777723174a",
+      "value_sizing.py": "75f3e09acfc9ebe9497b631a1bd476f7343d11d2f0b14fc61dbde8e3722f33d0",
+      "experiments/postflop_advice.py": "338dc2b95a446d14d8f3dfa4efbd25bd6701940e6daf5e83652d017c02326186",
+      "experiments/new_opponents.py": "62e024d810cb16801e00db6b22ad441890c79bac523d8b63a0a404c9041e4db5",
+      "cash_strategy/short_stack.py": "f9a6197e2da6ad002f9e3491b938755e4aecef6d37dcd58f9b90e58f6c84391b",
+      "strategy/policy.py": "01bfe61efa7f7e3bc1a496582cd3b4193373797f8d6abe4cf2ec9c06669652b1",
+      "table/engine.py": "8b0cd8d364d69fabb0d94e7264e324773da4a84240f47cb8b82e94605ce75339"
+    }
+  },
+  "generated_hands": 32768,
+  "distinct_deals_with_spot": 1621,
+  "simulated_action_branches": 44754,
+  "cells": {
+    "10|IP|top_pair_overpair|HU": {
+      "spots": 99,
+      "by_street": {
+        "flop": 49,
+        "turn": 33,
+        "river": 17
+      },
+      "selected": null,
+      "spr_range": [
+        0.19444444444444445,
+        4.5
+      ],
+      "standard_ev_bb": 8.667129646464646,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -0.8959175151515151,
+          "ci95_bb": [
+            -1.2631762680281136,
+            -0.5286587622749166
+          ],
+          "simultaneous_lower_bb": -1.4885906964518627,
+          "changed_spots": 99,
+          "from_decision_ev_bb": 7.771212131313131,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.43682661616161617,
+          "ci95_bb": [
+            -0.737724796339895,
+            -0.13592843598333731
+          ],
+          "simultaneous_lower_bb": -0.9224087303982977,
+          "changed_spots": 94,
+          "from_decision_ev_bb": 8.23030303030303,
+          "contested_rate": 0.9427609494949495,
+          "worse_continuation_rate": 0.8821548888888889
+        },
+        "half_pot": {
+          "mean_bb": -0.014393939393939374,
+          "ci95_bb": [
+            -0.12532258039292726,
+            0.09653470160504853
+          ],
+          "simultaneous_lower_bb": -0.1934078636183265,
+          "changed_spots": 24,
+          "from_decision_ev_bb": 8.652735707070708,
+          "contested_rate": 0.8535353636363636,
+          "worse_continuation_rate": 0.7929293030303031
+        },
+        "pot": {
+          "mean_bb": -0.17752523232323233,
+          "ci95_bb": [
+            -0.4412316232696901,
+            0.08618115862322548
+          ],
+          "simultaneous_lower_bb": -0.6030881479169292,
+          "changed_spots": 69,
+          "from_decision_ev_bb": 8.489604414141414,
+          "contested_rate": 0.7424242424242424,
+          "worse_continuation_rate": 0.6818181818181818
+        },
+        "all_in": {
+          "mean_bb": -0.2121212121212121,
+          "ci95_bb": [
+            -0.5630762634079514,
+            0.1388338391655271
+          ],
+          "simultaneous_lower_bb": -0.7784838790701694,
+          "changed_spots": 64,
+          "from_decision_ev_bb": 8.455008434343434,
+          "contested_rate": 0.6902356767676767,
+          "worse_continuation_rate": 0.6296296161616162
+        }
+      },
+      "examples": [
+        {
+          "block": 96,
+          "depth_bb": 10,
+          "cell": "10|IP|top_pair_overpair|HU",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Qh",
+            "Tc"
+          ],
+          "board": [
+            "6c",
+            "Qs",
+            "9c"
+          ],
+          "pot_cop": 45000,
+          "spr": 1.7777777777777777,
+          "standard": "raise_to_22500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_22500",
+            "pot": "raise_to_45000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              5.304167,
+              0,
+              0
+            ],
+            "minimum": [
+              4.779167,
+              0.666667,
+              0.666667
+            ],
+            "half_pot": [
+              4.275,
+              0,
+              0
+            ],
+            "pot": [
+              4.275,
+              0,
+              0
+            ],
+            "all_in": [
+              4.275,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 4.275,
+          "unique_arms": 5
+        },
+        {
+          "block": 368,
+          "depth_bb": 10,
+          "cell": "10|IP|top_pair_overpair|HU",
+          "street": "turn",
+          "position": "CO",
+          "hole": [
+            "Jh",
+            "Ah"
+          ],
+          "board": [
+            "Tc",
+            "8c",
+            "8d",
+            "As"
+          ],
+          "pot_cop": 100000,
+          "spr": 0.55,
+          "standard": "raise_to_55000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_50000",
+            "pot": "raise_to_55000",
+            "all_in": "raise_to_55000"
+          },
+          "results": {
+            "check": [
+              13.625,
+              0,
+              0
+            ],
+            "minimum": [
+              13.775,
+              1,
+              1
+            ],
+            "half_pot": [
+              14.45,
+              1,
+              1
+            ],
+            "pot": [
+              14.45,
+              1,
+              1
+            ],
+            "all_in": [
+              14.45,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 14.45,
+          "unique_arms": 4
+        }
+      ]
+    },
+    "10|IP|top_pair_overpair|multiway": {
+      "spots": 12,
+      "by_street": {
+        "turn": 2,
+        "flop": 9,
+        "river": 1
+      },
+      "selected": null,
+      "spr_range": [
+        0.05217391304347826,
+        1.3333333333333333
+      ],
+      "standard_ev_bb": 6.8359375,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -0.1621528333333334,
+          "ci95_bb": [
+            -2.4065776734262245,
+            2.082272006759558
+          ],
+          "simultaneous_lower_bb": -3.784150674768953,
+          "changed_spots": 12,
+          "from_decision_ev_bb": 6.673784666666667,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": 0.5887154166666665,
+          "ci95_bb": [
+            -1.3286332326691594,
+            2.5060640660024927
+          ],
+          "simultaneous_lower_bb": -2.505454878154363,
+          "changed_spots": 12,
+          "from_decision_ev_bb": 7.424652916666667,
+          "contested_rate": 0.9166666666666666,
+          "worse_continuation_rate": 0.8333333333333334
+        },
+        "half_pot": {
+          "mean_bb": 0.18125000000000005,
+          "ci95_bb": [
+            -0.17400000000000002,
+            0.5365000000000001
+          ],
+          "simultaneous_lower_bb": -0.39204375000000014,
+          "changed_spots": 2,
+          "from_decision_ev_bb": 7.0171875,
+          "contested_rate": 0.7916666666666666,
+          "worse_continuation_rate": 0.7083333333333334
+        },
+        "pot": {
+          "mean_bb": -0.9430555833333335,
+          "ci95_bb": [
+            -2.2375045760854295,
+            0.3513934094187626
+          ],
+          "simultaneous_lower_bb": -3.032005667045007,
+          "changed_spots": 8,
+          "from_decision_ev_bb": 5.892881916666667,
+          "contested_rate": 0.625,
+          "worse_continuation_rate": 0.5416666666666666
+        },
+        "all_in": {
+          "mean_bb": -1.35,
+          "ci95_bb": [
+            -2.8257795474688194,
+            0.12577954746881903
+          ],
+          "simultaneous_lower_bb": -3.731576892165242,
+          "changed_spots": 8,
+          "from_decision_ev_bb": 5.4859375,
+          "contested_rate": 0.5833333333333334,
+          "worse_continuation_rate": 0.5
+        }
+      },
+      "examples": [
+        {
+          "block": 506,
+          "depth_bb": 10,
+          "cell": "10|IP|top_pair_overpair|multiway",
+          "street": "turn",
+          "position": "CO",
+          "hole": [
+            "Qc",
+            "Jc"
+          ],
+          "board": [
+            "Qd",
+            "Td",
+            "9h",
+            "7h"
+          ],
+          "pot_cop": 150000,
+          "spr": 0.3333333333333333,
+          "standard": "raise_to_50000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_50000",
+            "pot": "raise_to_50000",
+            "all_in": "raise_to_50000"
+          },
+          "results": {
+            "check": [
+              7.833333,
+              0,
+              0
+            ],
+            "minimum": [
+              10.833333,
+              1,
+              1
+            ],
+            "half_pot": [
+              10.833333,
+              1,
+              1
+            ],
+            "pot": [
+              10.833333,
+              1,
+              1
+            ],
+            "all_in": [
+              10.833333,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 10.833333,
+          "unique_arms": 3
+        },
+        {
+          "block": 823,
+          "depth_bb": 10,
+          "cell": "10|IP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "CO",
+          "hole": [
+            "Qd",
+            "Qs"
+          ],
+          "board": [
+            "7d",
+            "8d",
+            "Jc"
+          ],
+          "pot_cop": 60000,
+          "spr": 1.3333333333333333,
+          "standard": "raise_to_30000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_30000",
+            "pot": "raise_to_60000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              1.716667,
+              0,
+              0
+            ],
+            "minimum": [
+              4.466667,
+              1,
+              1
+            ],
+            "half_pot": [
+              12.15,
+              1,
+              1
+            ],
+            "pot": [
+              8.1,
+              0.333333,
+              0.333333
+            ],
+            "all_in": [
+              5.7,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 12.15,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "10|IP|two_pair_plus|HU": {
+      "spots": 44,
+      "by_street": {
+        "river": 18,
+        "turn": 15,
+        "flop": 11
+      },
+      "selected": null,
+      "spr_range": [
+        0.020833333333333332,
+        4.5
+      ],
+      "standard_ev_bb": 9.928787886363637,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.0855113636363636,
+          "ci95_bb": [
+            -1.8083721670888373,
+            -0.36265056018388986
+          ],
+          "simultaneous_lower_bb": -2.2520464255344117,
+          "changed_spots": 44,
+          "from_decision_ev_bb": 8.843276522727272,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.46761363636363623,
+          "ci95_bb": [
+            -0.9486921655628582,
+            0.013464892835585662
+          ],
+          "simultaneous_lower_bb": -1.2439663852703398,
+          "changed_spots": 40,
+          "from_decision_ev_bb": 9.46117425,
+          "contested_rate": 0.950757590909091,
+          "worse_continuation_rate": 0.9280303181818181
+        },
+        "half_pot": {
+          "mean_bb": -0.1227272727272727,
+          "ci95_bb": [
+            -0.28635331098501887,
+            0.04089876553047349
+          ],
+          "simultaneous_lower_bb": -0.3867829660993396,
+          "changed_spots": 16,
+          "from_decision_ev_bb": 9.806060613636363,
+          "contested_rate": 0.8030303181818181,
+          "worse_continuation_rate": 0.7803030454545454
+        },
+        "pot": {
+          "mean_bb": -0.027272727272727195,
+          "ci95_bb": [
+            -0.4840561923162329,
+            0.4295107377707786
+          ],
+          "simultaneous_lower_bb": -0.764418696626099,
+          "changed_spots": 26,
+          "from_decision_ev_bb": 9.90151515909091,
+          "contested_rate": 0.7159090909090909,
+          "worse_continuation_rate": 0.6931818181818182
+        },
+        "all_in": {
+          "mean_bb": 0.19772727272727275,
+          "ci95_bb": [
+            -0.48638985187489503,
+            0.8818443973294405
+          ],
+          "simultaneous_lower_bb": -0.9062841890669397,
+          "changed_spots": 24,
+          "from_decision_ev_bb": 10.126515159090909,
+          "contested_rate": 0.6856060681818181,
+          "worse_continuation_rate": 0.6628787954545454
+        }
+      },
+      "examples": [
+        {
+          "block": 370,
+          "depth_bb": 10,
+          "cell": "10|IP|two_pair_plus|HU",
+          "street": "river",
+          "position": "BTN",
+          "hole": [
+            "Jc",
+            "Ts"
+          ],
+          "board": [
+            "Qh",
+            "Kd",
+            "5d",
+            "5c",
+            "As"
+          ],
+          "pot_cop": 45000,
+          "spr": 1.7777777777777777,
+          "standard": "raise_to_22500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_22500",
+            "pot": "raise_to_45000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              4.275,
+              0,
+              0
+            ],
+            "minimum": [
+              8.325,
+              1,
+              1
+            ],
+            "half_pot": [
+              8.8875,
+              1,
+              1
+            ],
+            "pot": [
+              9.9,
+              1,
+              1
+            ],
+            "all_in": [
+              11.475,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 8.8875,
+          "unique_arms": 5
+        },
+        {
+          "block": 1469,
+          "depth_bb": 10,
+          "cell": "10|IP|two_pair_plus|HU",
+          "street": "turn",
+          "position": "UTG",
+          "hole": [
+            "Qh",
+            "Jh"
+          ],
+          "board": [
+            "6s",
+            "Th",
+            "8h",
+            "4h"
+          ],
+          "pot_cop": 90000,
+          "spr": 0.6388888888888888,
+          "standard": "raise_to_57500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_45000",
+            "pot": "raise_to_57500",
+            "all_in": "raise_to_57500"
+          },
+          "results": {
+            "check": [
+              13.725,
+              0,
+              0
+            ],
+            "minimum": [
+              13.725,
+              1,
+              1
+            ],
+            "half_pot": [
+              13.725,
+              1,
+              1
+            ],
+            "pot": [
+              13.725,
+              1,
+              1
+            ],
+            "all_in": [
+              13.725,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 13.725,
+          "unique_arms": 4
+        }
+      ]
+    },
+    "10|IP|two_pair_plus|multiway": {
+      "spots": 7,
+      "by_street": {
+        "flop": 7
+      },
+      "selected": null,
+      "spr_range": [
+        0.6041666666666666,
+        1.3333333333333333
+      ],
+      "standard_ev_bb": 13.980357142857143,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -0.2479167142857148,
+          "ci95_bb": [
+            -2.6251675306377296,
+            2.1293341020663004
+          ],
+          "simultaneous_lower_bb": -4.084265863327258,
+          "changed_spots": 7,
+          "from_decision_ev_bb": 13.732440428571428,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.7505952857142859,
+          "ci95_bb": [
+            -3.802886039389371,
+            2.3016954679607995
+          ],
+          "simultaneous_lower_bb": -5.676307354017497,
+          "changed_spots": 7,
+          "from_decision_ev_bb": 13.229761857142858,
+          "contested_rate": 1,
+          "worse_continuation_rate": 1
+        },
+        "half_pot": {
+          "mean_bb": 0.7473214285714286,
+          "ci95_bb": [
+            -0.7174285714285712,
+            2.2120714285714285
+          ],
+          "simultaneous_lower_bb": -1.6164562499999997,
+          "changed_spots": 2,
+          "from_decision_ev_bb": 14.727678571428571,
+          "contested_rate": 0.9761904285714286,
+          "worse_continuation_rate": 0.9761904285714286
+        },
+        "pot": {
+          "mean_bb": -0.11309514285714263,
+          "ci95_bb": [
+            -2.667428850800337,
+            2.441238565086052
+          ],
+          "simultaneous_lower_bb": -4.235216325624655,
+          "changed_spots": 5,
+          "from_decision_ev_bb": 13.867262,
+          "contested_rate": 0.8571428571428571,
+          "worse_continuation_rate": 0.8571428571428571
+        },
+        "all_in": {
+          "mean_bb": -0.7916667142857142,
+          "ci95_bb": [
+            -3.7782773257631557,
+            2.194943897191727
+          ],
+          "simultaneous_lower_bb": -5.611385777603646,
+          "changed_spots": 5,
+          "from_decision_ev_bb": 13.188690428571428,
+          "contested_rate": 0.8571428571428571,
+          "worse_continuation_rate": 0.8571428571428571
+        }
+      },
+      "examples": [
+        {
+          "block": 3623,
+          "depth_bb": 10,
+          "cell": "10|IP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Jh",
+            "Js"
+          ],
+          "board": [
+            "Jc",
+            "2s",
+            "8c"
+          ],
+          "pot_cop": 60000,
+          "spr": 1.3333333333333333,
+          "standard": "raise_to_30000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_30000",
+            "pot": "raise_to_60000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              18.441667,
+              0,
+              0
+            ],
+            "minimum": [
+              18.283333,
+              1,
+              1
+            ],
+            "half_pot": [
+              20.5,
+              1,
+              1
+            ],
+            "pot": [
+              17.966667,
+              1,
+              1
+            ],
+            "all_in": [
+              15.433333,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 20.5,
+          "unique_arms": 5
+        },
+        {
+          "block": 4413,
+          "depth_bb": 10,
+          "cell": "10|IP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Kc",
+            "6c"
+          ],
+          "board": [
+            "6s",
+            "6d",
+            "Ah"
+          ],
+          "pot_cop": 60000,
+          "spr": 1.3333333333333333,
+          "standard": "raise_to_30000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_30000",
+            "pot": "raise_to_60000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              10.975,
+              0,
+              0
+            ],
+            "minimum": [
+              8.6,
+              1,
+              1
+            ],
+            "half_pot": [
+              16.541667,
+              1,
+              1
+            ],
+            "pot": [
+              15.116667,
+              1,
+              1
+            ],
+            "all_in": [
+              12.9,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 16.541667,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "10|OOP|top_pair_overpair|HU": {
+      "spots": 147,
+      "by_street": {
+        "turn": 55,
+        "flop": 70,
+        "river": 22
+      },
+      "selected": null,
+      "spr_range": [
+        0.07692307692307693,
+        4.5
+      ],
+      "standard_ev_bb": 6.3422124965986395,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -0.6240079523809524,
+          "ci95_bb": [
+            -0.8775787895647873,
+            -0.3704371151971176
+          ],
+          "simultaneous_lower_bb": -1.0332143595301715,
+          "changed_spots": 147,
+          "from_decision_ev_bb": 5.718204544217687,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.23956917687074827,
+          "ci95_bb": [
+            -0.4229592218310787,
+            -0.05617913191041782
+          ],
+          "simultaneous_lower_bb": -0.535519540242955,
+          "changed_spots": 126,
+          "from_decision_ev_bb": 6.102643319727891,
+          "contested_rate": 0.9535147414965987,
+          "worse_continuation_rate": 0.7834467142857143
+        },
+        "half_pot": {
+          "mean_bb": 0.036139448979591836,
+          "ci95_bb": [
+            -0.006470171188128919,
+            0.07874906914731258
+          ],
+          "simultaneous_lower_bb": -0.03262291254617384,
+          "changed_spots": 24,
+          "from_decision_ev_bb": 6.378351945578231,
+          "contested_rate": 0.8911564693877551,
+          "worse_continuation_rate": 0.7210884421768707
+        },
+        "pot": {
+          "mean_bb": -0.0012188299319727785,
+          "ci95_bb": [
+            -0.18410658737890118,
+            0.1816689275149556
+          ],
+          "simultaneous_lower_bb": -0.2963586140159699,
+          "changed_spots": 110,
+          "from_decision_ev_bb": 6.340993666666667,
+          "contested_rate": 0.8151927551020408,
+          "worse_continuation_rate": 0.6451247278911565
+        },
+        "all_in": {
+          "mean_bb": -0.10195578231292517,
+          "ci95_bb": [
+            -0.405157685282755,
+            0.20124612065690461
+          ],
+          "simultaneous_lower_bb": -0.5912555879729107,
+          "changed_spots": 109,
+          "from_decision_ev_bb": 6.240256714285715,
+          "contested_rate": 0.7346938707482993,
+          "worse_continuation_rate": 0.564625843537415
+        }
+      },
+      "examples": [
+        {
+          "block": 77,
+          "depth_bb": 10,
+          "cell": "10|OOP|top_pair_overpair|HU",
+          "street": "turn",
+          "position": "BB",
+          "hole": [
+            "Jh",
+            "9c"
+          ],
+          "board": [
+            "Tc",
+            "Js",
+            "7c",
+            "7s"
+          ],
+          "pot_cop": 70000,
+          "spr": 1.0357142857142858,
+          "standard": "raise_to_72500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_35000",
+            "pot": "raise_to_70000",
+            "all_in": "raise_to_72500"
+          },
+          "results": {
+            "check": [
+              8.825,
+              0,
+              0
+            ],
+            "minimum": [
+              11.3,
+              1,
+              1
+            ],
+            "half_pot": [
+              13.175,
+              1,
+              1
+            ],
+            "pot": [
+              13.175,
+              1,
+              1
+            ],
+            "all_in": [
+              12.0875,
+              0.833333,
+              0.833333
+            ]
+          },
+          "standard_ev_bb": 12.0875,
+          "unique_arms": 5
+        },
+        {
+          "block": 178,
+          "depth_bb": 10,
+          "cell": "10|OOP|top_pair_overpair|HU",
+          "street": "turn",
+          "position": "BB",
+          "hole": [
+            "Ad",
+            "6d"
+          ],
+          "board": [
+            "5c",
+            "Ac",
+            "5d",
+            "4s"
+          ],
+          "pot_cop": 50000,
+          "spr": 1.55,
+          "standard": "raise_to_25000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_25000",
+            "pot": "raise_to_50000",
+            "all_in": "raise_to_77500"
+          },
+          "results": {
+            "check": [
+              6.25,
+              0,
+              0
+            ],
+            "minimum": [
+              9.7,
+              1,
+              1
+            ],
+            "half_pot": [
+              10.15,
+              1,
+              1
+            ],
+            "pot": [
+              11.725,
+              1,
+              1
+            ],
+            "all_in": [
+              10.5625,
+              0.833333,
+              0.833333
+            ]
+          },
+          "standard_ev_bb": 10.15,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "10|OOP|top_pair_overpair|multiway": {
+      "spots": 120,
+      "by_street": {
+        "flop": 82,
+        "river": 17,
+        "turn": 21
+      },
+      "selected": null,
+      "spr_range": [
+        0.15555555555555556,
+        3.0
+      ],
+      "standard_ev_bb": 4.9030215,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.1481077333333334,
+          "ci95_bb": [
+            -1.6001602503517702,
+            -0.6960552163148965
+          ],
+          "simultaneous_lower_bb": -1.8776190146238005,
+          "changed_spots": 120,
+          "from_decision_ev_bb": 3.7549137666666668,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.37563370833333337,
+          "ci95_bb": [
+            -0.7737582389632218,
+            0.02249082229655508
+          ],
+          "simultaneous_lower_bb": -1.0181173258753422,
+          "changed_spots": 120,
+          "from_decision_ev_bb": 4.5273877916666665,
+          "contested_rate": 0.9986111083333333,
+          "worse_continuation_rate": 0.9013888916666667
+        },
+        "half_pot": {
+          "mean_bb": 0.2937726666666666,
+          "ci95_bb": [
+            0.052251214437794125,
+            0.5352941188955391
+          ],
+          "simultaneous_lower_bb": -0.09598873812921283,
+          "changed_spots": 47,
+          "from_decision_ev_bb": 5.196794166666667,
+          "contested_rate": 0.9680555583333333,
+          "worse_continuation_rate": 0.8277777916666667
+        },
+        "pot": {
+          "mean_bb": -0.0038802583333333415,
+          "ci95_bb": [
+            -0.2779894163415966,
+            0.2702288996749299
+          ],
+          "simultaneous_lower_bb": -0.44623090464972953,
+          "changed_spots": 78,
+          "from_decision_ev_bb": 4.899141241666666,
+          "contested_rate": 0.9000000083333334,
+          "worse_continuation_rate": 0.7069444666666667
+        },
+        "all_in": {
+          "mean_bb": -0.028168458333333347,
+          "ci95_bb": [
+            -0.3617563466991684,
+            0.30541943003250166
+          ],
+          "simultaneous_lower_bb": -0.566504423078811,
+          "changed_spots": 62,
+          "from_decision_ev_bb": 4.874853041666666,
+          "contested_rate": 0.8875000083333333,
+          "worse_continuation_rate": 0.680555575
+        }
+      },
+      "examples": [
+        {
+          "block": 76,
+          "depth_bb": 10,
+          "cell": "10|OOP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "HJ",
+          "hole": [
+            "Qd",
+            "Js"
+          ],
+          "board": [
+            "9d",
+            "Qs",
+            "3d"
+          ],
+          "pot_cop": 85000,
+          "spr": 0.9411764705882353,
+          "standard": "raise_to_80000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_42500",
+            "pot": "raise_to_80000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              9.4875,
+              0,
+              0
+            ],
+            "minimum": [
+              10.366667,
+              1,
+              1
+            ],
+            "half_pot": [
+              11.395833,
+              1,
+              1
+            ],
+            "pot": [
+              12.583333,
+              1,
+              1
+            ],
+            "all_in": [
+              12.583333,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 12.583333,
+          "unique_arms": 4
+        },
+        {
+          "block": 298,
+          "depth_bb": 10,
+          "cell": "10|OOP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "SB",
+          "hole": [
+            "Ts",
+            "Tc"
+          ],
+          "board": [
+            "7h",
+            "3c",
+            "2h"
+          ],
+          "pot_cop": 100000,
+          "spr": 0.775,
+          "standard": "raise_to_50000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_50000",
+            "pot": "raise_to_77500",
+            "all_in": "raise_to_77500"
+          },
+          "results": {
+            "check": [
+              -7.75,
+              0,
+              0
+            ],
+            "minimum": [
+              -7.75,
+              1,
+              0.833333
+            ],
+            "half_pot": [
+              -7.75,
+              1,
+              1
+            ],
+            "pot": [
+              -7.75,
+              1,
+              1
+            ],
+            "all_in": [
+              -7.75,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": -7.75,
+          "unique_arms": 4
+        }
+      ]
+    },
+    "10|OOP|two_pair_plus|HU": {
+      "spots": 124,
+      "by_street": {
+        "turn": 50,
+        "flop": 18,
+        "river": 56
+      },
+      "selected": null,
+      "spr_range": [
+        0.022222222222222223,
+        4.5
+      ],
+      "standard_ev_bb": 8.418212362903226,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.3590389758064516,
+          "ci95_bb": [
+            -1.6921118273535987,
+            -1.0259661242593046
+          ],
+          "simultaneous_lower_bb": -1.8965437867470771,
+          "changed_spots": 124,
+          "from_decision_ev_bb": 7.0591733870967746,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.5664146370967742,
+          "ci95_bb": [
+            -0.8141012481387435,
+            -0.3187280260548049
+          ],
+          "simultaneous_lower_bb": -0.9661252242017482,
+          "changed_spots": 118,
+          "from_decision_ev_bb": 7.851797725806452,
+          "contested_rate": 0.9516128951612903,
+          "worse_continuation_rate": 0.8629032177419355
+        },
+        "half_pot": {
+          "mean_bb": 0.04196908870967744,
+          "ci95_bb": [
+            -0.046703445074268435,
+            0.13064162249362332
+          ],
+          "simultaneous_lower_bb": -0.10112847473859848,
+          "changed_spots": 25,
+          "from_decision_ev_bb": 8.460181451612904,
+          "contested_rate": 0.8924731129032258,
+          "worse_continuation_rate": 0.803763435483871
+        },
+        "pot": {
+          "mean_bb": 0.14338037903225803,
+          "ci95_bb": [
+            -0.027622002444956828,
+            0.3143827605094729
+          ],
+          "simultaneous_lower_bb": -0.13257907638224736,
+          "changed_spots": 85,
+          "from_decision_ev_bb": 8.561592741935483,
+          "contested_rate": 0.8172042983870967,
+          "worse_continuation_rate": 0.728494620967742
+        },
+        "all_in": {
+          "mean_bb": 0.19111223387096773,
+          "ci95_bb": [
+            -0.22384373266897448,
+            0.6060682004109099
+          ],
+          "simultaneous_lower_bb": -0.4785335427442552,
+          "changed_spots": 81,
+          "from_decision_ev_bb": 8.609324596774194,
+          "contested_rate": 0.7405913951612904,
+          "worse_continuation_rate": 0.6518817177419355
+        }
+      },
+      "examples": [
+        {
+          "block": 117,
+          "depth_bb": 10,
+          "cell": "10|OOP|two_pair_plus|HU",
+          "street": "turn",
+          "position": "SB",
+          "hole": [
+            "Th",
+            "9h"
+          ],
+          "board": [
+            "6s",
+            "Qd",
+            "Jc",
+            "Kd"
+          ],
+          "pot_cop": 120000,
+          "spr": 0.3333333333333333,
+          "standard": "raise_to_40000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_40000",
+            "pot": "raise_to_40000",
+            "all_in": "raise_to_40000"
+          },
+          "results": {
+            "check": [
+              13.416667,
+              0,
+              0
+            ],
+            "minimum": [
+              13.416667,
+              1,
+              1
+            ],
+            "half_pot": [
+              13.416667,
+              1,
+              1
+            ],
+            "pot": [
+              13.416667,
+              1,
+              1
+            ],
+            "all_in": [
+              13.416667,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 13.416667,
+          "unique_arms": 3
+        },
+        {
+          "block": 287,
+          "depth_bb": 10,
+          "cell": "10|OOP|two_pair_plus|HU",
+          "street": "turn",
+          "position": "SB",
+          "hole": [
+            "Jh",
+            "8d"
+          ],
+          "board": [
+            "Jc",
+            "7h",
+            "8c",
+            "Kc"
+          ],
+          "pot_cop": 40000,
+          "spr": 2.0,
+          "standard": "raise_to_20000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_20000",
+            "pot": "raise_to_40000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              4.4,
+              0,
+              0
+            ],
+            "minimum": [
+              6.2,
+              1,
+              1
+            ],
+            "half_pot": [
+              7.1,
+              1,
+              1
+            ],
+            "pot": [
+              8.0,
+              0.833333,
+              0.833333
+            ],
+            "all_in": [
+              3.8,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 7.1,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "10|OOP|two_pair_plus|multiway": {
+      "spots": 82,
+      "by_street": {
+        "river": 31,
+        "flop": 30,
+        "turn": 21
+      },
+      "selected": null,
+      "spr_range": [
+        0.2571428571428571,
+        3.0
+      ],
+      "standard_ev_bb": 9.481914829268293,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -0.6409595487804878,
+          "ci95_bb": [
+            -1.2629453531576402,
+            -0.018973744403335213
+          ],
+          "simultaneous_lower_bb": -1.6447050075789231,
+          "changed_spots": 82,
+          "from_decision_ev_bb": 8.840955280487805,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -0.2627668902439024,
+          "ci95_bb": [
+            -0.7253289440047064,
+            0.19979516351690157
+          ],
+          "simultaneous_lower_bb": -1.0092382045527915,
+          "changed_spots": 82,
+          "from_decision_ev_bb": 9.21914793902439,
+          "contested_rate": 0.9837398414634146,
+          "worse_continuation_rate": 0.922764231707317
+        },
+        "half_pot": {
+          "mean_bb": 0.06526971951219511,
+          "ci95_bb": [
+            -0.08313377936743678,
+            0.213673218391827
+          ],
+          "simultaneous_lower_bb": -0.1742202126083537,
+          "changed_spots": 25,
+          "from_decision_ev_bb": 9.547184548780487,
+          "contested_rate": 0.9349593414634146,
+          "worse_continuation_rate": 0.873983731707317
+        },
+        "pot": {
+          "mean_bb": 0.2288618048780488,
+          "ci95_bb": [
+            -0.09677263695020694,
+            0.5544962467063046
+          ],
+          "simultaneous_lower_bb": -0.29663908262336586,
+          "changed_spots": 60,
+          "from_decision_ev_bb": 9.710776634146342,
+          "contested_rate": 0.9105690975609756,
+          "worse_continuation_rate": 0.8313008048780488
+        },
+        "all_in": {
+          "mean_bb": 0.018368902439024448,
+          "ci95_bb": [
+            -0.6370705774961319,
+            0.6738083823741808
+          ],
+          "simultaneous_lower_bb": -1.0393632787012304,
+          "changed_spots": 50,
+          "from_decision_ev_bb": 9.500283731707317,
+          "contested_rate": 0.8069105731707317,
+          "worse_continuation_rate": 0.7215447195121951
+        }
+      },
+      "examples": [
+        {
+          "block": 38,
+          "depth_bb": 10,
+          "cell": "10|OOP|two_pair_plus|multiway",
+          "street": "river",
+          "position": "BB",
+          "hole": [
+            "Ts",
+            "3s"
+          ],
+          "board": [
+            "Th",
+            "Qd",
+            "9s",
+            "9h",
+            "Tc"
+          ],
+          "pot_cop": 30000,
+          "spr": 3.0,
+          "standard": "raise_to_15000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_15000",
+            "pot": "raise_to_30000",
+            "all_in": "raise_to_90000"
+          },
+          "results": {
+            "check": [
+              2.85,
+              0,
+              0
+            ],
+            "minimum": [
+              3.75,
+              1,
+              1
+            ],
+            "half_pot": [
+              4.2,
+              1,
+              1
+            ],
+            "pot": [
+              5.55,
+              1,
+              1
+            ],
+            "all_in": [
+              2.85,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 4.2,
+          "unique_arms": 5
+        },
+        {
+          "block": 90,
+          "depth_bb": 10,
+          "cell": "10|OOP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "HJ",
+          "hole": [
+            "3c",
+            "3h"
+          ],
+          "board": [
+            "Js",
+            "3d",
+            "2s"
+          ],
+          "pot_cop": 65000,
+          "spr": 1.2307692307692308,
+          "standard": "raise_to_32500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_32500",
+            "pot": "raise_to_65000",
+            "all_in": "raise_to_80000"
+          },
+          "results": {
+            "check": [
+              13.889583,
+              0,
+              0
+            ],
+            "minimum": [
+              13.691667,
+              1,
+              1
+            ],
+            "half_pot": [
+              13.375,
+              1,
+              1
+            ],
+            "pot": [
+              13.375,
+              1,
+              1
+            ],
+            "all_in": [
+              13.375,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 13.375,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|IP|top_pair_overpair|HU": {
+      "spots": 145,
+      "by_street": {
+        "river": 32,
+        "flop": 54,
+        "turn": 59
+      },
+      "selected": null,
+      "spr_range": [
+        0.0673076923076923,
+        9.5
+      ],
+      "standard_ev_bb": 13.634339068965517,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -2.854051724137931,
+          "ci95_bb": [
+            -3.598237211438312,
+            -2.1098662368375503
+          ],
+          "simultaneous_lower_bb": -4.055000038592576,
+          "changed_spots": 145,
+          "from_decision_ev_bb": 10.780287344827586,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.6492097655172413,
+          "ci95_bb": [
+            -2.2038186456309834,
+            -1.0946008854034994
+          ],
+          "simultaneous_lower_bb": -2.5442239939865092,
+          "changed_spots": 137,
+          "from_decision_ev_bb": 11.985129303448275,
+          "contested_rate": 0.9816091931034483,
+          "worse_continuation_rate": 0.8712643655172414
+        },
+        "half_pot": {
+          "mean_bb": -0.07969827586206894,
+          "ci95_bb": [
+            -0.32734437139961264,
+            0.16794781967547479
+          ],
+          "simultaneous_lower_bb": -0.47934348003821725,
+          "changed_spots": 26,
+          "from_decision_ev_bb": 13.554640793103449,
+          "contested_rate": 0.8954022965517241,
+          "worse_continuation_rate": 0.7850574689655172
+        },
+        "pot": {
+          "mean_bb": 0.20423851724137923,
+          "ci95_bb": [
+            -0.20062240439684378,
+            0.6090994388796023
+          ],
+          "simultaneous_lower_bb": -0.44911612313703886,
+          "changed_spots": 110,
+          "from_decision_ev_bb": 13.838577586206897,
+          "contested_rate": 0.7999999931034483,
+          "worse_continuation_rate": 0.6896551655172414
+        },
+        "all_in": {
+          "mean_bb": -0.5800718206896552,
+          "ci95_bb": [
+            -1.3035786588105123,
+            0.14343501743120168
+          ],
+          "simultaneous_lower_bb": -1.747649437514283,
+          "changed_spots": 107,
+          "from_decision_ev_bb": 13.054267248275861,
+          "contested_rate": 0.688505751724138,
+          "worse_continuation_rate": 0.5781609241379311
+        }
+      },
+      "examples": [
+        {
+          "block": 53,
+          "depth_bb": 20,
+          "cell": "20|IP|top_pair_overpair|HU",
+          "street": "river",
+          "position": "BB",
+          "hole": [
+            "Td",
+            "2s"
+          ],
+          "board": [
+            "2d",
+            "4s",
+            "5d",
+            "Tc",
+            "5c"
+          ],
+          "pot_cop": 40000,
+          "spr": 4.5,
+          "standard": "raise_to_20000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_20000",
+            "pot": "raise_to_40000",
+            "all_in": "raise_to_180000"
+          },
+          "results": {
+            "check": [
+              3.8,
+              0,
+              0
+            ],
+            "minimum": [
+              4.7,
+              1,
+              1
+            ],
+            "half_pot": [
+              5.6,
+              1,
+              1
+            ],
+            "pot": [
+              4.4,
+              0.166667,
+              0.166667
+            ],
+            "all_in": [
+              3.8,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 5.6,
+          "unique_arms": 5
+        },
+        {
+          "block": 68,
+          "depth_bb": 20,
+          "cell": "20|IP|top_pair_overpair|HU",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Td",
+            "Ac"
+          ],
+          "board": [
+            "3c",
+            "9c",
+            "Tc"
+          ],
+          "pot_cop": 70000,
+          "spr": 2.4642857142857144,
+          "standard": "raise_to_35000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_35000",
+            "pot": "raise_to_70000",
+            "all_in": "raise_to_172500"
+          },
+          "results": {
+            "check": [
+              12.875,
+              0,
+              0
+            ],
+            "minimum": [
+              13.775,
+              1,
+              1
+            ],
+            "half_pot": [
+              14.975,
+              1,
+              1
+            ],
+            "pot": [
+              16.5125,
+              0.833333,
+              0.833333
+            ],
+            "all_in": [
+              6.65,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 14.975,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|IP|top_pair_overpair|multiway": {
+      "spots": 32,
+      "by_street": {
+        "flop": 21,
+        "turn": 7,
+        "river": 4
+      },
+      "selected": null,
+      "spr_range": [
+        0.3560606060606061,
+        2.6296296296296298
+      ],
+      "standard_ev_bb": 10.2918791875,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -2.8861165625,
+          "ci95_bb": [
+            -5.114193233585368,
+            -0.658039891414631
+          ],
+          "simultaneous_lower_bb": -6.481732129154603,
+          "changed_spots": 32,
+          "from_decision_ev_bb": 7.405762625,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.8779469062499998,
+          "ci95_bb": [
+            -3.915473077118258,
+            0.15957926461825855
+          ],
+          "simultaneous_lower_bb": -5.166056742197092,
+          "changed_spots": 32,
+          "from_decision_ev_bb": 8.41393228125,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0.94791665625
+        },
+        "half_pot": {
+          "mean_bb": 0.072265625,
+          "ci95_bb": [
+            -0.06937499999999999,
+            0.21390625
+          ],
+          "simultaneous_lower_bb": -0.15631054687499998,
+          "changed_spots": 3,
+          "from_decision_ev_bb": 10.3641448125,
+          "contested_rate": 0.9635416875,
+          "worse_continuation_rate": 0.8697916875
+        },
+        "pot": {
+          "mean_bb": 0.1669396250000001,
+          "ci95_bb": [
+            -1.458921650983431,
+            1.7928009009834314
+          ],
+          "simultaneous_lower_bb": -2.456835485171221,
+          "changed_spots": 27,
+          "from_decision_ev_bb": 10.4588188125,
+          "contested_rate": 0.88541665625,
+          "worse_continuation_rate": 0.78125
+        },
+        "all_in": {
+          "mean_bb": 0.23445265624999995,
+          "ci95_bb": [
+            -1.5173004179339662,
+            1.9862057304339662
+          ],
+          "simultaneous_lower_bb": -2.592483554792799,
+          "changed_spots": 27,
+          "from_decision_ev_bb": 10.52633184375,
+          "contested_rate": 0.7760416875,
+          "worse_continuation_rate": 0.67187503125
+        }
+      },
+      "examples": [
+        {
+          "block": 74,
+          "depth_bb": 20,
+          "cell": "20|IP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "CO",
+          "hole": [
+            "Ac",
+            "Ad"
+          ],
+          "board": [
+            "2d",
+            "8d",
+            "6c"
+          ],
+          "pot_cop": 87500,
+          "spr": 1.9714285714285715,
+          "standard": "raise_to_43750",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_43750",
+            "pot": "raise_to_87500",
+            "all_in": "raise_to_172500"
+          },
+          "results": {
+            "check": [
+              14.180217,
+              0,
+              0
+            ],
+            "minimum": [
+              13.48125,
+              1,
+              1
+            ],
+            "half_pot": [
+              14.18125,
+              1,
+              1
+            ],
+            "pot": [
+              16.1125,
+              0.666667,
+              0.666667
+            ],
+            "all_in": [
+              8.3125,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 14.18125,
+          "unique_arms": 5
+        },
+        {
+          "block": 86,
+          "depth_bb": 20,
+          "cell": "20|IP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Jd",
+            "Js"
+          ],
+          "board": [
+            "4c",
+            "8c",
+            "2s"
+          ],
+          "pot_cop": 206250,
+          "spr": 0.6606060606060606,
+          "standard": "raise_to_103125",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_103125",
+            "pot": "raise_to_136250",
+            "all_in": "raise_to_136250"
+          },
+          "results": {
+            "check": [
+              13.461467,
+              0,
+              0
+            ],
+            "minimum": [
+              16.977083,
+              1,
+              1
+            ],
+            "half_pot": [
+              17.74635,
+              1,
+              1
+            ],
+            "pot": [
+              16.6958,
+              1,
+              1
+            ],
+            "all_in": [
+              16.6958,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 17.74635,
+          "unique_arms": 4
+        }
+      ]
+    },
+    "20|IP|two_pair_plus|HU": {
+      "spots": 91,
+      "by_street": {
+        "river": 43,
+        "turn": 30,
+        "flop": 18
+      },
+      "selected": null,
+      "spr_range": [
+        0.00625,
+        9.5
+      ],
+      "standard_ev_bb": 15.216494868131868,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -2.5521175714285715,
+          "ci95_bb": [
+            -3.4830570757153474,
+            -1.6211780671417955
+          ],
+          "simultaneous_lower_bb": -4.054444944928099,
+          "changed_spots": 91,
+          "from_decision_ev_bb": 12.664377296703297,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.0139765604395605,
+          "ci95_bb": [
+            -1.7892127911227012,
+            -0.2387403297564198
+          ],
+          "simultaneous_lower_bb": -2.265033804138935,
+          "changed_spots": 83,
+          "from_decision_ev_bb": 14.202518307692308,
+          "contested_rate": 0.9816849780219781,
+          "worse_continuation_rate": 0.8937728901098901
+        },
+        "half_pot": {
+          "mean_bb": -0.2616076923076922,
+          "ci95_bb": [
+            -0.5682354093957432,
+            0.045020024780358825
+          ],
+          "simultaneous_lower_bb": -0.7564359928941745,
+          "changed_spots": 25,
+          "from_decision_ev_bb": 14.954887175824176,
+          "contested_rate": 0.8369963516483516,
+          "worse_continuation_rate": 0.7490842637362637
+        },
+        "pot": {
+          "mean_bb": 0.24338314285714288,
+          "ci95_bb": [
+            -0.18361331906546616,
+            0.6703796047797519
+          ],
+          "simultaneous_lower_bb": -0.44569329033735317,
+          "changed_spots": 68,
+          "from_decision_ev_bb": 15.45987801098901,
+          "contested_rate": 0.7545787472527472,
+          "worse_continuation_rate": 0.6666666593406594
+        },
+        "all_in": {
+          "mean_bb": 0.7130489010989012,
+          "ci95_bb": [
+            -0.3625416925725444,
+            1.7886394947703468
+          ],
+          "simultaneous_lower_bb": -1.022712857973947,
+          "changed_spots": 62,
+          "from_decision_ev_bb": 15.929543769230769,
+          "contested_rate": 0.6794871868131868,
+          "worse_continuation_rate": 0.5915750989010989
+        }
+      },
+      "examples": [
+        {
+          "block": 125,
+          "depth_bb": 20,
+          "cell": "20|IP|two_pair_plus|HU",
+          "street": "river",
+          "position": "BTN",
+          "hole": [
+            "6c",
+            "9c"
+          ],
+          "board": [
+            "Tc",
+            "6s",
+            "2s",
+            "Jc",
+            "2c"
+          ],
+          "pot_cop": 280000,
+          "spr": 0.24107142857142858,
+          "standard": "raise_to_67500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_67500",
+            "pot": "raise_to_67500",
+            "all_in": "raise_to_67500"
+          },
+          "results": {
+            "check": [
+              26.6,
+              0,
+              0
+            ],
+            "minimum": [
+              27.5,
+              1,
+              1
+            ],
+            "half_pot": [
+              32.675,
+              1,
+              1
+            ],
+            "pot": [
+              32.675,
+              1,
+              1
+            ],
+            "all_in": [
+              32.675,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 32.675,
+          "unique_arms": 3
+        },
+        {
+          "block": 286,
+          "depth_bb": 20,
+          "cell": "20|IP|two_pair_plus|HU",
+          "street": "river",
+          "position": "CO",
+          "hole": [
+            "Ad",
+            "7s"
+          ],
+          "board": [
+            "7d",
+            "6d",
+            "Qd",
+            "Tc",
+            "8d"
+          ],
+          "pot_cop": 200000,
+          "spr": 0.5125,
+          "standard": "raise_to_102500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_100000",
+            "pot": "raise_to_102500",
+            "all_in": "raise_to_102500"
+          },
+          "results": {
+            "check": [
+              19.0,
+              0,
+              0
+            ],
+            "minimum": [
+              19.9,
+              1,
+              1
+            ],
+            "half_pot": [
+              19.0,
+              0,
+              0
+            ],
+            "pot": [
+              19.0,
+              0,
+              0
+            ],
+            "all_in": [
+              19.0,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 19.0,
+          "unique_arms": 4
+        }
+      ]
+    },
+    "20|IP|two_pair_plus|multiway": {
+      "spots": 17,
+      "by_street": {
+        "flop": 6,
+        "river": 7,
+        "turn": 4
+      },
+      "selected": null,
+      "spr_range": [
+        0.21621621621621623,
+        2.6296296296296298
+      ],
+      "standard_ev_bb": 25.435476352941176,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -5.850029294117647,
+          "ci95_bb": [
+            -9.848225999372538,
+            -1.8518325888627558
+          ],
+          "simultaneous_lower_bb": -12.302221222036636,
+          "changed_spots": 17,
+          "from_decision_ev_bb": 19.58544705882353,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -2.8100184705882345,
+          "ci95_bb": [
+            -5.5844285248308605,
+            -0.03560841634560896
+          ],
+          "simultaneous_lower_bb": -7.287293471388961,
+          "changed_spots": 17,
+          "from_decision_ev_bb": 22.62545788235294,
+          "contested_rate": 1,
+          "worse_continuation_rate": 0.9509804117647059
+        },
+        "half_pot": {
+          "mean_bb": -0.4390911764705882,
+          "ci95_bb": [
+            -1.1178885549566988,
+            0.23970620201552234
+          ],
+          "simultaneous_lower_bb": -1.5345177622622044,
+          "changed_spots": 3,
+          "from_decision_ev_bb": 24.99638517647059,
+          "contested_rate": 0.9705882352941176,
+          "worse_continuation_rate": 0.9215686470588236
+        },
+        "pot": {
+          "mean_bb": -0.9573568235294112,
+          "ci95_bb": [
+            -2.734699985559111,
+            0.8199863385002888
+          ],
+          "simultaneous_lower_bb": -3.825589691641626,
+          "changed_spots": 12,
+          "from_decision_ev_bb": 24.478119529411764,
+          "contested_rate": 0.882353,
+          "worse_continuation_rate": 0.8333334117647059
+        },
+        "all_in": {
+          "mean_bb": -2.6945508823529405,
+          "ci95_bb": [
+            -5.579613701090725,
+            0.1905119363848442
+          ],
+          "simultaneous_lower_bb": -7.350394604632335,
+          "changed_spots": 12,
+          "from_decision_ev_bb": 22.740925470588234,
+          "contested_rate": 0.7745098235294118,
+          "worse_continuation_rate": 0.7156862941176471
+        }
+      },
+      "examples": [
+        {
+          "block": 1382,
+          "depth_bb": 20,
+          "cell": "20|IP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "Kd",
+            "Ad"
+          ],
+          "board": [
+            "Qd",
+            "7d",
+            "6d"
+          ],
+          "pot_cop": 167500,
+          "spr": 0.8805970149253731,
+          "standard": "raise_to_147500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_83750",
+            "pot": "raise_to_147500",
+            "all_in": "raise_to_147500"
+          },
+          "results": {
+            "check": [
+              24.208333,
+              0,
+              0
+            ],
+            "minimum": [
+              24.841667,
+              1,
+              1
+            ],
+            "half_pot": [
+              29.512533,
+              1,
+              1
+            ],
+            "pot": [
+              31.239583,
+              1,
+              1
+            ],
+            "all_in": [
+              31.239583,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 31.239583,
+          "unique_arms": 4
+        },
+        {
+          "block": 2208,
+          "depth_bb": 20,
+          "cell": "20|IP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "BTN",
+          "hole": [
+            "3d",
+            "3h"
+          ],
+          "board": [
+            "Jh",
+            "Kd",
+            "3c"
+          ],
+          "pot_cop": 92500,
+          "spr": 1.864864864864865,
+          "standard": "raise_to_46250",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_46250",
+            "pot": "raise_to_92500",
+            "all_in": "raise_to_172500"
+          },
+          "results": {
+            "check": [
+              31.51875,
+              0,
+              0
+            ],
+            "minimum": [
+              32.85,
+              1,
+              1
+            ],
+            "half_pot": [
+              27.052083,
+              1,
+              1
+            ],
+            "pot": [
+              27.052083,
+              1,
+              1
+            ],
+            "all_in": [
+              24.3125,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 27.052083,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|OOP|top_pair_overpair|HU": {
+      "spots": 248,
+      "by_street": {
+        "river": 58,
+        "flop": 122,
+        "turn": 68
+      },
+      "selected": null,
+      "spr_range": [
+        0.16287878787878787,
+        9.5
+      ],
+      "standard_ev_bb": 10.099033943548386,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.7679771411290324,
+          "ci95_bb": [
+            -2.224181044086294,
+            -1.3117732381717708
+          ],
+          "simultaneous_lower_bb": -2.5041878273809806,
+          "changed_spots": 248,
+          "from_decision_ev_bb": 8.331056802419354,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.2863743225806452,
+          "ci95_bb": [
+            -1.6802179010891853,
+            -0.8925307440721051
+          ],
+          "simultaneous_lower_bb": -1.9219494444288658,
+          "changed_spots": 227,
+          "from_decision_ev_bb": 8.812659620967741,
+          "contested_rate": 0.9684139758064516,
+          "worse_continuation_rate": 0.7869623629032259
+        },
+        "half_pot": {
+          "mean_bb": -0.03403058467741935,
+          "ci95_bb": [
+            -0.1835178363972152,
+            0.1154566670423765
+          ],
+          "simultaneous_lower_bb": -0.2752694505905389,
+          "changed_spots": 42,
+          "from_decision_ev_bb": 10.065003358870968,
+          "contested_rate": 0.905241943548387,
+          "worse_continuation_rate": 0.7237903306451613
+        },
+        "pot": {
+          "mean_bb": 0.14238910483870965,
+          "ci95_bb": [
+            -0.18252973176209403,
+            0.4673079414395133
+          ],
+          "simultaneous_lower_bb": -0.3819569564716689,
+          "changed_spots": 207,
+          "from_decision_ev_bb": 10.241423048387096,
+          "contested_rate": 0.8071236532258065,
+          "worse_continuation_rate": 0.6256720403225806
+        },
+        "all_in": {
+          "mean_bb": -0.5185988024193547,
+          "ci95_bb": [
+            -1.0631188902165727,
+            0.02592128537786309
+          ],
+          "simultaneous_lower_bb": -1.3973319849206813,
+          "changed_spots": 204,
+          "from_decision_ev_bb": 9.580435141129032,
+          "contested_rate": 0.70698925,
+          "worse_continuation_rate": 0.5255376370967741
+        }
+      },
+      "examples": [
+        {
+          "block": 91,
+          "depth_bb": 20,
+          "cell": "20|OOP|top_pair_overpair|HU",
+          "street": "river",
+          "position": "CO",
+          "hole": [
+            "Kh",
+            "Ac"
+          ],
+          "board": [
+            "8s",
+            "9d",
+            "4h",
+            "Ad",
+            "3s"
+          ],
+          "pot_cop": 120000,
+          "spr": 1.2291666666666667,
+          "standard": "raise_to_60000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_60000",
+            "pot": "raise_to_120000",
+            "all_in": "raise_to_147500"
+          },
+          "results": {
+            "check": [
+              -2.458333,
+              0,
+              0
+            ],
+            "minimum": [
+              -3.291667,
+              1,
+              0
+            ],
+            "half_pot": [
+              -7.458333,
+              1,
+              0
+            ],
+            "pot": [
+              -12.458333,
+              1,
+              0
+            ],
+            "all_in": [
+              -14.75,
+              1,
+              0
+            ]
+          },
+          "standard_ev_bb": -7.458333,
+          "unique_arms": 5
+        },
+        {
+          "block": 240,
+          "depth_bb": 20,
+          "cell": "20|OOP|top_pair_overpair|HU",
+          "street": "flop",
+          "position": "UTG",
+          "hole": [
+            "4s",
+            "As"
+          ],
+          "board": [
+            "Td",
+            "Ad",
+            "7s"
+          ],
+          "pot_cop": 60000,
+          "spr": 2.9583333333333335,
+          "standard": "raise_to_30000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_30000",
+            "pot": "raise_to_60000",
+            "all_in": "raise_to_177500"
+          },
+          "results": {
+            "check": [
+              15.1125,
+              0,
+              0
+            ],
+            "minimum": [
+              19.7625,
+              1,
+              1
+            ],
+            "half_pot": [
+              21.675,
+              1,
+              1
+            ],
+            "pot": [
+              21.675,
+              1,
+              1
+            ],
+            "all_in": [
+              21.675,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 21.675,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|OOP|top_pair_overpair|multiway": {
+      "spots": 142,
+      "by_street": {
+        "flop": 87,
+        "turn": 33,
+        "river": 22
+      },
+      "selected": null,
+      "spr_range": [
+        0.2878787878787879,
+        6.333333333333333
+      ],
+      "standard_ev_bb": 10.3621225,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -2.267762295774648,
+          "ci95_bb": [
+            -3.0216652711153014,
+            -1.5138593204339947
+          ],
+          "simultaneous_lower_bb": -3.4843924544493863,
+          "changed_spots": 142,
+          "from_decision_ev_bb": 8.094360204225351,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.6614065422535211,
+          "ci95_bb": [
+            -2.371083635655591,
+            -0.9517294488514512
+          ],
+          "simultaneous_lower_bb": -2.8066660557385963,
+          "changed_spots": 141,
+          "from_decision_ev_bb": 8.700715957746478,
+          "contested_rate": 0.9835680704225352,
+          "worse_continuation_rate": 0.9178403732394366
+        },
+        "half_pot": {
+          "mean_bb": -0.055451176056338106,
+          "ci95_bb": [
+            -0.23793220934639725,
+            0.127029857233721
+          ],
+          "simultaneous_lower_bb": -0.3499345986565713,
+          "changed_spots": 11,
+          "from_decision_ev_bb": 10.306671323943663,
+          "contested_rate": 0.9413145563380282,
+          "worse_continuation_rate": 0.8286385000000001
+        },
+        "pot": {
+          "mean_bb": -0.012116183098591696,
+          "ci95_bb": [
+            -0.5354351440170927,
+            0.5112027778199092
+          ],
+          "simultaneous_lower_bb": -0.8566355062543154,
+          "changed_spots": 127,
+          "from_decision_ev_bb": 10.350006316901409,
+          "contested_rate": 0.8673708873239436,
+          "worse_continuation_rate": 0.7312206549295774
+        },
+        "all_in": {
+          "mean_bb": -0.7847980915492959,
+          "ci95_bb": [
+            -1.6415333924721733,
+            0.0719372093735815
+          ],
+          "simultaneous_lower_bb": -2.16737653890596,
+          "changed_spots": 123,
+          "from_decision_ev_bb": 9.577324408450703,
+          "contested_rate": 0.7523474154929577,
+          "worse_continuation_rate": 0.6150234718309859
+        }
+      },
+      "examples": [
+        {
+          "block": 59,
+          "depth_bb": 20,
+          "cell": "20|OOP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "UTG",
+          "hole": [
+            "Ac",
+            "Ah"
+          ],
+          "board": [
+            "7c",
+            "2h",
+            "5s"
+          ],
+          "pot_cop": 100000,
+          "spr": 1.775,
+          "standard": "raise_to_50000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_50000",
+            "pot": "raise_to_100000",
+            "all_in": "raise_to_177500"
+          },
+          "results": {
+            "check": [
+              18.5875,
+              0,
+              0
+            ],
+            "minimum": [
+              35.225,
+              1,
+              1
+            ],
+            "half_pot": [
+              25.475,
+              1,
+              1
+            ],
+            "pot": [
+              25.475,
+              1,
+              1
+            ],
+            "all_in": [
+              25.475,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 25.475,
+          "unique_arms": 5
+        },
+        {
+          "block": 280,
+          "depth_bb": 20,
+          "cell": "20|OOP|top_pair_overpair|multiway",
+          "street": "flop",
+          "position": "HJ",
+          "hole": [
+            "Qs",
+            "Qh"
+          ],
+          "board": [
+            "4d",
+            "3s",
+            "4c"
+          ],
+          "pot_cop": 97500,
+          "spr": 1.7692307692307692,
+          "standard": "raise_to_48750",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_48750",
+            "pot": "raise_to_97500",
+            "all_in": "raise_to_172500"
+          },
+          "results": {
+            "check": [
+              21.059383,
+              0,
+              0
+            ],
+            "minimum": [
+              20.390633,
+              1,
+              1
+            ],
+            "half_pot": [
+              23.703133,
+              1,
+              1
+            ],
+            "pot": [
+              24.7875,
+              1,
+              1
+            ],
+            "all_in": [
+              11.85,
+              0.166667,
+              0.166667
+            ]
+          },
+          "standard_ev_bb": 23.703133,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|OOP|two_pair_plus|HU": {
+      "spots": 204,
+      "by_street": {
+        "river": 106,
+        "turn": 73,
+        "flop": 25
+      },
+      "selected": "pot",
+      "spr_range": [
+        0.06944444444444445,
+        9.5
+      ],
+      "standard_ev_bb": 13.49536356372549,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.7728962401960784,
+          "ci95_bb": [
+            -2.2303423346272164,
+            -1.3154501457649401
+          ],
+          "simultaneous_lower_bb": -2.511111544627553,
+          "changed_spots": 204,
+          "from_decision_ev_bb": 11.722467323529411,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.391319431372549,
+          "ci95_bb": [
+            -1.8035401015712107,
+            -0.9790987611738873
+          ],
+          "simultaneous_lower_bb": -2.0565510537390628,
+          "changed_spots": 197,
+          "from_decision_ev_bb": 12.104044132352941,
+          "contested_rate": 0.9362745147058823,
+          "worse_continuation_rate": 0.8578431421568627
+        },
+        "half_pot": {
+          "mean_bb": 0.01025326470588234,
+          "ci95_bb": [
+            -0.13221545604826682,
+            0.1527219854600315
+          ],
+          "simultaneous_lower_bb": -0.21965926781726752,
+          "changed_spots": 39,
+          "from_decision_ev_bb": 13.505616828431373,
+          "contested_rate": 0.8349673235294117,
+          "worse_continuation_rate": 0.7565359509803922
+        },
+        "pot": {
+          "mean_bb": 0.6229064509803921,
+          "ci95_bb": [
+            0.32127018922986317,
+            0.924542712730921
+          ],
+          "simultaneous_lower_bb": 0.13613323877788036,
+          "changed_spots": 160,
+          "from_decision_ev_bb": 14.118270014705882,
+          "contested_rate": 0.7630718970588235,
+          "worse_continuation_rate": 0.684640524509804
+        },
+        "all_in": {
+          "mean_bb": 0.9182700196078433,
+          "ci95_bb": [
+            0.2029768831582599,
+            1.6335631560574266
+          ],
+          "simultaneous_lower_bb": -0.23605252661156095,
+          "changed_spots": 150,
+          "from_decision_ev_bb": 14.413633583333334,
+          "contested_rate": 0.6830065294117647,
+          "worse_continuation_rate": 0.6045751568627451
+        }
+      },
+      "examples": [
+        {
+          "block": 9,
+          "depth_bb": 20,
+          "cell": "20|OOP|two_pair_plus|HU",
+          "street": "river",
+          "position": "SB",
+          "hole": [
+            "Kc",
+            "Ac"
+          ],
+          "board": [
+            "5s",
+            "4c",
+            "Jc",
+            "Ts",
+            "Qd"
+          ],
+          "pot_cop": 180000,
+          "spr": 0.6388888888888888,
+          "standard": "raise_to_115000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_90000",
+            "pot": "raise_to_115000",
+            "all_in": "raise_to_115000"
+          },
+          "results": {
+            "check": [
+              17.1,
+              0,
+              0
+            ],
+            "minimum": [
+              18.0,
+              1,
+              1
+            ],
+            "half_pot": [
+              23.85,
+              0.833333,
+              0.833333
+            ],
+            "pot": [
+              20.55,
+              0.333333,
+              0.333333
+            ],
+            "all_in": [
+              20.55,
+              0.333333,
+              0.333333
+            ]
+          },
+          "standard_ev_bb": 20.55,
+          "unique_arms": 4
+        },
+        {
+          "block": 66,
+          "depth_bb": 20,
+          "cell": "20|OOP|two_pair_plus|HU",
+          "street": "river",
+          "position": "SB",
+          "hole": [
+            "6d",
+            "9d"
+          ],
+          "board": [
+            "9c",
+            "As",
+            "Th",
+            "9s",
+            "Kh"
+          ],
+          "pot_cop": 60000,
+          "spr": 2.9166666666666665,
+          "standard": "raise_to_30000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_30000",
+            "pot": "raise_to_60000",
+            "all_in": "raise_to_175000"
+          },
+          "results": {
+            "check": [
+              8.4,
+              0,
+              0
+            ],
+            "minimum": [
+              11.55,
+              1,
+              1
+            ],
+            "half_pot": [
+              12.75,
+              1,
+              1
+            ],
+            "pot": [
+              14.55,
+              1,
+              1
+            ],
+            "all_in": [
+              21.45,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 12.75,
+          "unique_arms": 5
+        }
+      ]
+    },
+    "20|OOP|two_pair_plus|multiway": {
+      "spots": 107,
+      "by_street": {
+        "flop": 38,
+        "turn": 32,
+        "river": 37
+      },
+      "selected": null,
+      "spr_range": [
+        0.328,
+        6.333333333333333
+      ],
+      "standard_ev_bb": 16.895421355140186,
+      "action_comparison": {
+        "check": {
+          "mean_bb": -1.7866387943925235,
+          "ci95_bb": [
+            -2.68028153534413,
+            -0.892996053440917
+          ],
+          "simultaneous_lower_bb": -3.2287775646118764,
+          "changed_spots": 107,
+          "from_decision_ev_bb": 15.108782560747663,
+          "contested_rate": null,
+          "worse_continuation_rate": null
+        },
+        "minimum": {
+          "mean_bb": -1.3477477850467288,
+          "ci95_bb": [
+            -2.1275701648949124,
+            -0.5679254051985454
+          ],
+          "simultaneous_lower_bb": -2.606206043954792,
+          "changed_spots": 107,
+          "from_decision_ev_bb": 15.547673570093458,
+          "contested_rate": 0.9875389345794392,
+          "worse_continuation_rate": 0.914330214953271
+        },
+        "half_pot": {
+          "mean_bb": 0.01898348598130838,
+          "ci95_bb": [
+            -0.1324962491513391,
+            0.17046322111395587
+          ],
+          "simultaneous_lower_bb": -0.22547080086795895,
+          "changed_spots": 14,
+          "from_decision_ev_bb": 16.914404841121495,
+          "contested_rate": 0.923676,
+          "worse_continuation_rate": 0.8395638504672898
+        },
+        "pot": {
+          "mean_bb": -0.023446588785046695,
+          "ci95_bb": [
+            -0.6793944166103613,
+            0.6325012390402679
+          ],
+          "simultaneous_lower_bb": -1.0819991293011029,
+          "changed_spots": 93,
+          "from_decision_ev_bb": 16.87197476635514,
+          "contested_rate": 0.8380062429906542,
+          "worse_continuation_rate": 0.7476635607476636
+        },
+        "all_in": {
+          "mean_bb": -0.5553587289719626,
+          "ci95_bb": [
+            -1.927811913854882,
+            0.8170944559109568
+          ],
+          "simultaneous_lower_bb": -2.7701900676376123,
+          "changed_spots": 90,
+          "from_decision_ev_bb": 16.340062626168223,
+          "contested_rate": 0.7414330186915887,
+          "worse_continuation_rate": 0.6401869158878505
+        }
+      },
+      "examples": [
+        {
+          "block": 42,
+          "depth_bb": 20,
+          "cell": "20|OOP|two_pair_plus|multiway",
+          "street": "flop",
+          "position": "BB",
+          "hole": [
+            "6s",
+            "4s"
+          ],
+          "board": [
+            "3d",
+            "7d",
+            "5d"
+          ],
+          "pot_cop": 35000,
+          "spr": 5.428571428571429,
+          "standard": "raise_to_17500",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_17500",
+            "pot": "raise_to_35000",
+            "all_in": "raise_to_190000"
+          },
+          "results": {
+            "check": [
+              4.9,
+              0,
+              0
+            ],
+            "minimum": [
+              8.575,
+              1,
+              1
+            ],
+            "half_pot": [
+              9.025,
+              0.333333,
+              0.333333
+            ],
+            "pot": [
+              6.175,
+              0.166667,
+              0.166667
+            ],
+            "all_in": [
+              3.325,
+              0,
+              0
+            ]
+          },
+          "standard_ev_bb": 9.025,
+          "unique_arms": 5
+        },
+        {
+          "block": 171,
+          "depth_bb": 20,
+          "cell": "20|OOP|two_pair_plus|multiway",
+          "street": "turn",
+          "position": "BB",
+          "hole": [
+            "9h",
+            "9c"
+          ],
+          "board": [
+            "8s",
+            "As",
+            "8d",
+            "9d"
+          ],
+          "pot_cop": 90000,
+          "spr": 1.9722222222222223,
+          "standard": "raise_to_45000",
+          "options": {
+            "check": "check",
+            "minimum": "raise_to_10000",
+            "half_pot": "raise_to_45000",
+            "pot": "raise_to_90000",
+            "all_in": "raise_to_177500"
+          },
+          "results": {
+            "check": [
+              17.2875,
+              0,
+              0
+            ],
+            "minimum": [
+              19.816667,
+              1,
+              1
+            ],
+            "half_pot": [
+              28.066667,
+              1,
+              1
+            ],
+            "pot": [
+              24.525,
+              1,
+              1
+            ],
+            "all_in": [
+              24.525,
+              1,
+              1
+            ]
+          },
+          "standard_ev_bb": 28.066667,
+          "unique_arms": 5
+        }
+      ]
+    }
+  },
+  "selected_cells": 1,
+  "api_calls": 0,
+  "cost_usd": 0,
+  "protocol": [
+    "Independently seeded six-player 10/20 BB deals at 5,000/10,000 synthetic COP, no ante, 5% rake capped at 3 BB, no flop no drop. One fresh heterogeneous four-recreational plus one regular roster, uniformly random hero seat and independent shuffled deck per block. Preflop and later hero decisions use the original local policy; each rival uses its own visible cards and the public board.",
+    "Uniformly select at most one reached postflop street per deal from qualifying checked-to hero value hands with betting already in local support. IP is last to act of all live rivals. A shared pair plus one individually made top pair is classified separately from genuine two pair or better. Shared board hands and active all-in rivals are excluded. Streets are pooled within each position/strength/depth/field cell.",
+    "The trainer fixes each independently generated deal's latent holes and prior burns conditional on the trajectory that reached the decision, then reshuffles undealt cards. Identical future board and policy noise across every distinct legal first action. Mean net chips over future play includes rake and excludes sunk contributions. No opponent sees nonpublic information. The alternative check is reported as a control; only bet size may change in deployment.",
+    "Differences vs standard use one averaged, paired observation per independent deal. The 95% t-asymptotic normal intervals describe each action. Deployment requires >=16 independent spots, >=10 spots with a changed size, and lower one-sided Bonferroni-normal bound (64 potential comparisons) >0.08 BB/decision after the explicit practical margin. Estimate remains specific to the pool and size menu. Conservatively abstain outside the observed cell SPR bounds or the trained depths.",
+    "A contested bet means one or more opponents called or raised on the same street. Currently worse continuation compares five-to-seven-card made ranks when the original bet was placed. Rates are unconditional per bet and are not hand equities or a promise of subsequent profit."
+  ]
+}

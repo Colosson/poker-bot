@@ -1,0 +1,1914 @@
+{
+  "model": "jev-1.14.0",
+  "model_share": 0.25,
+  "fingerprint": "430a8adbb05994ba70b3834fae593d6ab3443cfc2e9f7ca7f44de8dd338c9753",
+  "usd_cap": 0.006,
+  "call_cap": 24,
+  "mixed_spots": 12,
+  "local_controls": 6,
+  "unavailable": [],
+  "live": true,
+  "cases": [
+    {
+      "deal_seed": 32009,
+      "depth_bb": 10,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "BTN",
+      "context": "unopened",
+      "hero_cards": [
+        "9h",
+        "Jc"
+      ],
+      "board": [],
+      "hand_class": "J9o",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_1000"
+      ],
+      "local_action": "raise_to_200",
+      "local_raise_target": "raise_to_200",
+      "local_family_weights": {
+        "fold": 0.74,
+        "raise": 0.26
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "raise_to_200",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_200",
+          "local_family_weights": {
+            "fold": 0.74,
+            "raise": 0.26
+          },
+          "applied_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.63,
+            "raise": 0.37
+          },
+          "confidence": 0.26,
+          "option_order": [
+            "fold",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 972,
+          "input_tokens": 600,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5200000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.3686,
+          "eligible_equity": 0.3686,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "BTN",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 441.571
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "raise_to_200",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_200",
+          "local_family_weights": {
+            "fold": 0.74,
+            "raise": 0.26
+          },
+          "applied_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.43,
+            "fold": 0.57
+          },
+          "confidence": 0.14,
+          "option_order": [
+            "raise",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 972,
+          "input_tokens": 600,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5200000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.3686,
+          "eligible_equity": 0.3686,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "BTN",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 384.63
+        }
+      ]
+    },
+    {
+      "deal_seed": 33001,
+      "depth_bb": 10,
+      "scenario": "limped",
+      "temperature": 0.35,
+      "position": "HJ",
+      "context": "isolation",
+      "hero_cards": [
+        "4s",
+        "As"
+      ],
+      "board": [],
+      "hand_class": "A4s",
+      "pot_bb": 2.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_275",
+        "raise_to_450",
+        "raise_to_1000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_1000",
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_1000",
+          "local_family_weights": {
+            "fold": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.64,
+            "raise": 0.36
+          },
+          "confidence": 0.28,
+          "option_order": [
+            "fold",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 973,
+          "input_tokens": 599,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5158000000000002e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.2091,
+          "eligible_equity": 0.2091,
+          "pot_odds": 0.3012,
+          "context": "isolation",
+          "position": "HJ",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 529.013
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_1000",
+          "local_family_weights": {
+            "fold": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.34,
+            "fold": 0.66
+          },
+          "confidence": 0.32,
+          "option_order": [
+            "raise",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 973,
+          "input_tokens": 599,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5158000000000002e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.2091,
+          "eligible_equity": 0.2091,
+          "pot_odds": 0.3012,
+          "context": "isolation",
+          "position": "HJ",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 338.399
+        }
+      ]
+    },
+    {
+      "deal_seed": 34020,
+      "depth_bb": 10,
+      "scenario": "facing_open",
+      "temperature": 0.35,
+      "position": "SB",
+      "context": "facing_open",
+      "hero_cards": [
+        "Kd",
+        "Qs"
+      ],
+      "board": [],
+      "hand_class": "KQo",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_550",
+        "raise_to_850",
+        "raise_to_1000"
+      ],
+      "local_action": "call",
+      "local_raise_target": "raise_to_1000",
+      "local_family_weights": {
+        "call": 0.4963571428571424,
+        "fold": 0.5036428571428576
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_1000",
+          "local_family_weights": {
+            "call": 0.4963571428571424,
+            "fold": 0.5036428571428576
+          },
+          "applied_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.65,
+            "fold": 0.35
+          },
+          "confidence": 0.3,
+          "option_order": [
+            "call",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 959,
+          "input_tokens": 594,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.4948e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.44445,
+          "eligible_equity": 0.44445,
+          "pot_odds": 0.35088,
+          "context": "facing_open",
+          "position": "SB",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 391.61
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_1000",
+          "local_family_weights": {
+            "call": 0.4963571428571424,
+            "fold": 0.5036428571428576
+          },
+          "applied_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.4,
+            "call": 0.6
+          },
+          "confidence": 0.2,
+          "option_order": [
+            "fold",
+            "call"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 959,
+          "input_tokens": 594,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.4948e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.44445,
+          "eligible_equity": 0.44445,
+          "pot_odds": 0.35088,
+          "context": "facing_open",
+          "position": "SB",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 309.012
+        }
+      ]
+    },
+    {
+      "deal_seed": 35151,
+      "depth_bb": 10,
+      "scenario": "postflop",
+      "temperature": 0.35,
+      "position": "BB",
+      "context": "postflop",
+      "hero_cards": [
+        "4d",
+        "Jd"
+      ],
+      "board": [
+        "6c",
+        "7c",
+        "Js"
+      ],
+      "hand_class": "J4s",
+      "pot_bb": 2.5,
+      "legal": [
+        "check",
+        "raise_to_100",
+        "raise_to_125",
+        "raise_to_250",
+        "raise_to_900"
+      ],
+      "local_action": "raise_to_100",
+      "local_raise_target": "raise_to_100",
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_100",
+          "local_action": "raise_to_100",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.67,
+            "raise": 0.33
+          },
+          "confidence": 0.34,
+          "option_order": [
+            "check",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 999,
+          "input_tokens": 613,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5746000000000004e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.68056,
+          "eligible_equity": 0.68056,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 246.808
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_100",
+          "local_action": "raise_to_100",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.42,
+            "check": 0.58
+          },
+          "confidence": 0.16,
+          "option_order": [
+            "raise",
+            "check"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 999,
+          "input_tokens": 613,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5746000000000004e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.68056,
+          "eligible_equity": 0.68056,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 10.0,
+          "source": "hybrid",
+          "latency_ms": 432.234
+        }
+      ]
+    },
+    {
+      "deal_seed": 32001,
+      "depth_bb": 10,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "UTG",
+      "context": "unopened",
+      "hero_cards": [
+        "2c",
+        "Kd"
+      ],
+      "board": [],
+      "hand_class": "K2o",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_1000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_200",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_200",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.13999,
+          "eligible_equity": 0.13999,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "UTG",
+          "effective_bb": 10.0,
+          "source": "local_single_family",
+          "latency_ms": 0.027
+        }
+      ]
+    },
+    {
+      "deal_seed": 34001,
+      "depth_bb": 10,
+      "scenario": "temperature_zero",
+      "temperature": 0,
+      "position": "HJ",
+      "context": "facing_open",
+      "hero_cards": [
+        "2d",
+        "7h"
+      ],
+      "board": [],
+      "hand_class": "72o",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_575",
+        "raise_to_900",
+        "raise_to_1000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_1000",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_1000",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0,
+          "equity": 0.0874,
+          "eligible_equity": 0.0874,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "HJ",
+          "effective_bb": 10.0,
+          "source": "local_deterministic",
+          "latency_ms": 0.017
+        }
+      ]
+    },
+    {
+      "deal_seed": 42054,
+      "depth_bb": 20,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "BTN",
+      "context": "unopened",
+      "hero_cards": [
+        "Ah",
+        "5c"
+      ],
+      "board": [],
+      "hand_class": "A5o",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_2000"
+      ],
+      "local_action": "raise_to_225",
+      "local_raise_target": "raise_to_225",
+      "local_family_weights": {
+        "fold": 0.52,
+        "raise": 0.48000000000000004
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_225",
+          "local_action": "raise_to_225",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 0.52,
+            "raise": 0.48000000000000004
+          },
+          "applied_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.79,
+            "raise": 0.21
+          },
+          "confidence": 0.58,
+          "option_order": [
+            "fold",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 976,
+          "input_tokens": 603,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5326e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.38352,
+          "eligible_equity": 0.38352,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "BTN",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 363.079
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_225",
+          "local_action": "raise_to_225",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 0.52,
+            "raise": 0.48000000000000004
+          },
+          "applied_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.21,
+            "fold": 0.79
+          },
+          "confidence": 0.58,
+          "option_order": [
+            "raise",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 976,
+          "input_tokens": 603,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5326e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.38352,
+          "eligible_equity": 0.38352,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "BTN",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 517.651
+        }
+      ]
+    },
+    {
+      "deal_seed": 43001,
+      "depth_bb": 20,
+      "scenario": "limped",
+      "temperature": 0.35,
+      "position": "HJ",
+      "context": "isolation",
+      "hero_cards": [
+        "Jc",
+        "Ks"
+      ],
+      "board": [],
+      "hand_class": "KJo",
+      "pot_bb": 2.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_275",
+        "raise_to_450",
+        "raise_to_2000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_275",
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_275",
+          "local_family_weights": {
+            "fold": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "fold": 0.21,
+            "raise": 0.79
+          },
+          "confidence": 0.58,
+          "option_order": [
+            "fold",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 973,
+          "input_tokens": 598,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5116000000000005e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.2361,
+          "eligible_equity": 0.2361,
+          "pot_odds": 0.3012,
+          "context": "isolation",
+          "position": "HJ",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 747.216
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_275",
+          "local_family_weights": {
+            "fold": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "raise": 0.75,
+            "fold": 0.25
+          },
+          "confidence": 0.5,
+          "option_order": [
+            "raise",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 973,
+          "input_tokens": 598,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5116000000000005e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.2361,
+          "eligible_equity": 0.2361,
+          "pot_odds": 0.3012,
+          "context": "isolation",
+          "position": "HJ",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 614.049
+        }
+      ]
+    },
+    {
+      "deal_seed": 44035,
+      "depth_bb": 20,
+      "scenario": "facing_open",
+      "temperature": 0.35,
+      "position": "BTN",
+      "context": "facing_open",
+      "hero_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": [],
+      "hand_class": "KQs",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_575",
+        "raise_to_900",
+        "raise_to_2000"
+      ],
+      "local_action": "call",
+      "local_raise_target": "raise_to_900",
+      "local_family_weights": {
+        "call": 0.8757619047619053,
+        "fold": 0.12423809523809469
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "call": 0.8757619047619053,
+            "fold": 0.12423809523809469
+          },
+          "applied_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.26,
+            "call": 0.74
+          },
+          "confidence": 0.48,
+          "option_order": [
+            "fold",
+            "call"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 971,
+          "input_tokens": 606,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5452000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.39527,
+          "eligible_equity": 0.39527,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "BTN",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 489.68
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "call": 0.8757619047619053,
+            "fold": 0.12423809523809469
+          },
+          "applied_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.74,
+            "fold": 0.26
+          },
+          "confidence": 0.48,
+          "option_order": [
+            "call",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 971,
+          "input_tokens": 606,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5452000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.39527,
+          "eligible_equity": 0.39527,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "BTN",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 455.105
+        }
+      ]
+    },
+    {
+      "deal_seed": 45027,
+      "depth_bb": 20,
+      "scenario": "postflop",
+      "temperature": 0.35,
+      "position": "BB",
+      "context": "postflop",
+      "hero_cards": [
+        "6h",
+        "7h"
+      ],
+      "board": [
+        "Ah",
+        "6d",
+        "Qc"
+      ],
+      "hand_class": "76s",
+      "pot_bb": 2.5,
+      "legal": [
+        "check",
+        "raise_to_100",
+        "raise_to_125",
+        "raise_to_250",
+        "raise_to_1900"
+      ],
+      "local_action": "raise_to_100",
+      "local_raise_target": "raise_to_100",
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "check",
+          "local_action": "raise_to_100",
+          "chosen_family": "check",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.31,
+            "check": 0.69
+          },
+          "confidence": 0.38,
+          "option_order": [
+            "raise",
+            "check"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 1000,
+          "input_tokens": 613,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5746000000000004e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.69444,
+          "eligible_equity": 0.69444,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 569.519
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "check",
+          "local_action": "raise_to_100",
+          "chosen_family": "check",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.76,
+            "raise": 0.24
+          },
+          "confidence": 0.52,
+          "option_order": [
+            "check",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 1000,
+          "input_tokens": 613,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5746000000000004e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.69444,
+          "eligible_equity": 0.69444,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 20.0,
+          "source": "hybrid",
+          "latency_ms": 392.555
+        }
+      ]
+    },
+    {
+      "deal_seed": 42001,
+      "depth_bb": 20,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "UTG",
+      "context": "unopened",
+      "hero_cards": [
+        "9c",
+        "4h"
+      ],
+      "board": [],
+      "hand_class": "94o",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_2000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_225",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.10504,
+          "eligible_equity": 0.10504,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "UTG",
+          "effective_bb": 20.0,
+          "source": "local_single_family",
+          "latency_ms": 0.01
+        }
+      ]
+    },
+    {
+      "deal_seed": 44001,
+      "depth_bb": 20,
+      "scenario": "temperature_zero",
+      "temperature": 0,
+      "position": "HJ",
+      "context": "facing_open",
+      "hero_cards": [
+        "9d",
+        "Ac"
+      ],
+      "board": [],
+      "hand_class": "A9o",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_575",
+        "raise_to_900",
+        "raise_to_2000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_900",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0,
+          "equity": 0.19942,
+          "eligible_equity": 0.19942,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "HJ",
+          "effective_bb": 20.0,
+          "source": "local_deterministic",
+          "latency_ms": 0.004
+        }
+      ]
+    },
+    {
+      "deal_seed": 52006,
+      "depth_bb": 30,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "UTG",
+      "context": "unopened",
+      "hero_cards": [
+        "6d",
+        "Ad"
+      ],
+      "board": [],
+      "hand_class": "A6s",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_3000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_225",
+      "local_family_weights": {
+        "fold": 0.55,
+        "raise": 0.44999999999999996
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 0.55,
+            "raise": 0.44999999999999996
+          },
+          "applied_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "fold": 0.61,
+            "raise": 0.39
+          },
+          "confidence": 0.22,
+          "option_order": [
+            "fold",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 976,
+          "input_tokens": 604,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5368000000000002e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.21345,
+          "eligible_equity": 0.21345,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "UTG",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 522.108
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 0.55,
+            "raise": 0.44999999999999996
+          },
+          "applied_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "fold",
+          "jev_probabilities": {
+            "raise": 0.33,
+            "fold": 0.67
+          },
+          "confidence": 0.34,
+          "option_order": [
+            "raise",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 976,
+          "input_tokens": 604,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5368000000000002e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.21345,
+          "eligible_equity": 0.21345,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "UTG",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 417.122
+        }
+      ]
+    },
+    {
+      "deal_seed": 53004,
+      "depth_bb": 30,
+      "scenario": "limped",
+      "temperature": 0.35,
+      "position": "SB",
+      "context": "isolation",
+      "hero_cards": [
+        "7h",
+        "7s"
+      ],
+      "board": [],
+      "hand_class": "77",
+      "pot_bb": 2.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_250",
+        "raise_to_400",
+        "raise_to_3000"
+      ],
+      "local_action": "call",
+      "local_raise_target": "raise_to_400",
+      "local_family_weights": {
+        "call": 0.5,
+        "raise": 0.5
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_400",
+          "local_family_weights": {
+            "call": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "raise": 0.52,
+            "call": 0.48
+          },
+          "confidence": 0.04,
+          "option_order": [
+            "raise",
+            "call"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 983,
+          "input_tokens": 601,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5242e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.46768,
+          "eligible_equity": 0.46768,
+          "pot_odds": 0.17544,
+          "context": "isolation",
+          "position": "SB",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 367.983
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_400",
+          "local_family_weights": {
+            "call": 0.5,
+            "raise": 0.5
+          },
+          "applied_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "raise",
+          "jev_probabilities": {
+            "call": 0.48,
+            "raise": 0.52
+          },
+          "confidence": 0.04,
+          "option_order": [
+            "call",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 983,
+          "input_tokens": 601,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5242e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.46768,
+          "eligible_equity": 0.46768,
+          "pot_odds": 0.17544,
+          "context": "isolation",
+          "position": "SB",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 397.794
+        }
+      ]
+    },
+    {
+      "deal_seed": 54037,
+      "depth_bb": 30,
+      "scenario": "facing_open",
+      "temperature": 0.35,
+      "position": "HJ",
+      "context": "facing_open",
+      "hero_cards": [
+        "Ah",
+        "Qh"
+      ],
+      "board": [],
+      "hand_class": "AQs",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_575",
+        "raise_to_900",
+        "raise_to_3000"
+      ],
+      "local_action": "call",
+      "local_raise_target": "raise_to_900",
+      "local_family_weights": {
+        "call": 0.968023809523809,
+        "fold": 0.031976190476191046
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "call": 0.968023809523809,
+            "fold": 0.031976190476191046
+          },
+          "applied_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "call": 0.68,
+            "fold": 0.32
+          },
+          "confidence": 0.36,
+          "option_order": [
+            "call",
+            "fold"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 970,
+          "input_tokens": 606,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5452000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.29209,
+          "eligible_equity": 0.29209,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "HJ",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 255.341
+        },
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "call",
+          "local_action": "call",
+          "chosen_family": "call",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "call": 0.968023809523809,
+            "fold": 0.031976190476191046
+          },
+          "applied_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "call",
+          "jev_probabilities": {
+            "fold": 0.22,
+            "call": 0.78
+          },
+          "confidence": 0.56,
+          "option_order": [
+            "fold",
+            "call"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 970,
+          "input_tokens": 606,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5452000000000003e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.29209,
+          "eligible_equity": 0.29209,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "HJ",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 320.406
+        }
+      ]
+    },
+    {
+      "deal_seed": 55167,
+      "depth_bb": 30,
+      "scenario": "postflop",
+      "temperature": 0.35,
+      "position": "BB",
+      "context": "postflop",
+      "hero_cards": [
+        "7s",
+        "8h"
+      ],
+      "board": [
+        "6h",
+        "8s",
+        "Ah"
+      ],
+      "hand_class": "87o",
+      "pot_bb": 2.5,
+      "legal": [
+        "check",
+        "raise_to_100",
+        "raise_to_125",
+        "raise_to_250",
+        "raise_to_2900"
+      ],
+      "local_action": "raise_to_100",
+      "local_raise_target": "raise_to_100",
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "needs_jev": true,
+      "results": [
+        {
+          "reversed": true,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_100",
+          "local_action": "raise_to_100",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "check": 0.74,
+            "raise": 0.26
+          },
+          "confidence": 0.48,
+          "option_order": [
+            "check",
+            "raise"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 1000,
+          "input_tokens": 614,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5788e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.69444,
+          "eligible_equity": 0.69444,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 460.462
+        },
+        {
+          "reversed": false,
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "raise_to_100",
+          "local_action": "raise_to_100",
+          "chosen_family": "raise",
+          "local_raise_target": "raise_to_100",
+          "local_family_weights": {
+            "check": 0.18000000000000008,
+            "raise": 0.82
+          },
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "model_share": 0.25,
+          "raw_jev_family": "check",
+          "jev_probabilities": {
+            "raise": 0.38,
+            "check": 0.62
+          },
+          "confidence": 0.24,
+          "option_order": [
+            "raise",
+            "check"
+          ],
+          "provider_used": true,
+          "request_attempted": true,
+          "request_bytes": 1000,
+          "input_tokens": 614,
+          "output_tokens": 31,
+          "usage_known": true,
+          "cost_usd": 2.5788e-05,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.69444,
+          "eligible_equity": 0.69444,
+          "pot_odds": 0.0,
+          "context": "postflop",
+          "position": "BB",
+          "effective_bb": 30.0,
+          "source": "hybrid",
+          "latency_ms": 548.302
+        }
+      ]
+    },
+    {
+      "deal_seed": 52001,
+      "depth_bb": 30,
+      "scenario": "unopened",
+      "temperature": 0.35,
+      "position": "UTG",
+      "context": "unopened",
+      "hero_cards": [
+        "Th",
+        "Kc"
+      ],
+      "board": [],
+      "hand_class": "KTo",
+      "pot_bb": 1.5,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_200",
+        "raise_to_225",
+        "raise_to_350",
+        "raise_to_3000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_225",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_225",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0.35,
+          "equity": 0.22743,
+          "eligible_equity": 0.22743,
+          "pot_odds": 0.42017,
+          "context": "unopened",
+          "position": "UTG",
+          "effective_bb": 30.0,
+          "source": "local_single_family",
+          "latency_ms": 0.006
+        }
+      ]
+    },
+    {
+      "deal_seed": 54001,
+      "depth_bb": 30,
+      "scenario": "temperature_zero",
+      "temperature": 0,
+      "position": "HJ",
+      "context": "facing_open",
+      "hero_cards": [
+        "2h",
+        "Ac"
+      ],
+      "board": [],
+      "hand_class": "A2o",
+      "pot_bb": 4.0,
+      "legal": [
+        "fold",
+        "call",
+        "raise_to_400",
+        "raise_to_575",
+        "raise_to_900",
+        "raise_to_3000"
+      ],
+      "local_action": "fold",
+      "local_raise_target": "raise_to_900",
+      "local_family_weights": {
+        "fold": 1.0
+      },
+      "needs_jev": false,
+      "results": [
+        {
+          "policy": "studied_jev",
+          "model": "jev-1.14.0",
+          "chosen": "fold",
+          "local_action": "fold",
+          "chosen_family": "fold",
+          "local_raise_target": "raise_to_900",
+          "local_family_weights": {
+            "fold": 1.0
+          },
+          "applied_family_weights": {
+            "fold": 1.0
+          },
+          "model_share": 0.0,
+          "raw_jev_family": null,
+          "jev_probabilities": null,
+          "confidence": null,
+          "option_order": [],
+          "provider_used": false,
+          "request_attempted": false,
+          "request_bytes": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_known": true,
+          "cost_usd": 0.0,
+          "fallback": null,
+          "temperature": 0,
+          "equity": 0.15971,
+          "eligible_equity": 0.15971,
+          "pot_odds": 0.40453,
+          "context": "facing_open",
+          "position": "HJ",
+          "effective_bb": 30.0,
+          "source": "local_deterministic",
+          "latency_ms": 0.004
+        }
+      ]
+    }
+  ],
+  "method": "First mixed state in each of 12 predetermined depth/context strata, searched locally before any remote decision. Exact option-order reversal in each pair, keeping the local sampling seed fixed. One natural pure state and one temperature-zero control per depth when available.",
+  "status": "complete",
+  "attempts": 24,
+  "valid_remote": 24,
+  "input_tokens": 14502,
+  "output_tokens": 744,
+  "known_cost_usd": 0.000609084,
+  "committed_upper_usd": 0.000609084,
+  "unknown_usage": 0,
+  "complete_pairs": 12,
+  "order_changed_raw": 0,
+  "order_changed_executed": 0,
+  "raw_families": {
+    "fold": 8,
+    "call": 6,
+    "check": 6,
+    "raise": 4
+  },
+  "executed_families": {
+    "fold": 8,
+    "call": 8,
+    "raise": 6,
+    "check": 2
+  },
+  "remote_vs_executed_differences": 10,
+  "local_vs_executed_differences": 4
+}

@@ -1,0 +1,479 @@
+{
+  "fingerprint": "430a8adbb05994ba70b3834fae593d6ab3443cfc2e9f7ca7f44de8dd338c9753",
+  "model_share": 0.25,
+  "matched_spots": 12,
+  "matched_responses": 24,
+  "changed_spots_primary": 1,
+  "changed_spots_reversed": 1,
+  "provider_calls_during_audit": 0,
+  "rows": [
+    {
+      "depth_bb": 10,
+      "scenario": "unopened",
+      "deal_seed": 32009,
+      "position": "BTN",
+      "hand_class": "J9o",
+      "uniform_draw": 0.3732457593958899,
+      "family_order": [
+        "fold",
+        "raise"
+      ],
+      "local_family_weights": {
+        "fold": 0.74,
+        "raise": 0.26
+      },
+      "local_family_on_shared_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.8049999999999999,
+            "raise": 0.195
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "limped",
+      "deal_seed": 33001,
+      "position": "HJ",
+      "hand_class": "A4s",
+      "uniform_draw": 0.17382955840294256,
+      "family_order": [
+        "fold",
+        "raise"
+      ],
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "local_family_on_shared_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.625,
+            "raise": 0.375
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "facing_open",
+      "deal_seed": 34020,
+      "position": "SB",
+      "hand_class": "KQo",
+      "uniform_draw": 0.45606935604512744,
+      "family_order": [
+        "call",
+        "fold"
+      ],
+      "local_family_weights": {
+        "call": 0.4963571428571424,
+        "fold": 0.5036428571428576
+      },
+      "local_family_on_shared_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "hybrid_family": "call",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.6222678571428568,
+            "fold": 0.3777321428571432
+          },
+          "hybrid_family": "call",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 10,
+      "scenario": "postflop",
+      "deal_seed": 35151,
+      "position": "BB",
+      "hand_class": "J4s",
+      "uniform_draw": 0.7143618038236271,
+      "family_order": [
+        "check",
+        "raise"
+      ],
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_family_on_shared_draw": "raise",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "unopened",
+      "deal_seed": 42054,
+      "position": "BTN",
+      "hand_class": "A5o",
+      "uniform_draw": 0.8991062520170744,
+      "family_order": [
+        "fold",
+        "raise"
+      ],
+      "local_family_weights": {
+        "fold": 0.52,
+        "raise": 0.48000000000000004
+      },
+      "local_family_on_shared_draw": "raise",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.64,
+            "raise": 0.36000000000000004
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "limped",
+      "deal_seed": 43001,
+      "position": "HJ",
+      "hand_class": "KJo",
+      "uniform_draw": 0.1569486822036903,
+      "family_order": [
+        "fold",
+        "raise"
+      ],
+      "local_family_weights": {
+        "fold": 0.5,
+        "raise": 0.5
+      },
+      "local_family_on_shared_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "raise",
+          "applied_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "raise",
+          "applied_family_weights": {
+            "fold": 0.375,
+            "raise": 0.625
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "facing_open",
+      "deal_seed": 44035,
+      "position": "BTN",
+      "hand_class": "KQs",
+      "uniform_draw": 0.2979762289730046,
+      "family_order": [
+        "call",
+        "fold"
+      ],
+      "local_family_weights": {
+        "call": 0.8757619047619053,
+        "fold": 0.12423809523809469
+      },
+      "local_family_on_shared_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "hybrid_family": "call",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.906821428571429,
+            "fold": 0.09317857142857101
+          },
+          "hybrid_family": "call",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 20,
+      "scenario": "postflop",
+      "deal_seed": 45027,
+      "position": "BB",
+      "hand_class": "76s",
+      "uniform_draw": 0.3403573611922174,
+      "family_order": [
+        "check",
+        "raise"
+      ],
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_family_on_shared_draw": "raise",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "check",
+          "changed": true
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "check",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "unopened",
+      "deal_seed": 52006,
+      "position": "UTG",
+      "hand_class": "A6s",
+      "uniform_draw": 0.08858274355206197,
+      "family_order": [
+        "fold",
+        "raise"
+      ],
+      "local_family_weights": {
+        "fold": 0.55,
+        "raise": 0.44999999999999996
+      },
+      "local_family_on_shared_draw": "fold",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "fold",
+          "applied_family_weights": {
+            "fold": 0.6625000000000001,
+            "raise": 0.33749999999999997
+          },
+          "hybrid_family": "fold",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "limped",
+      "deal_seed": 53004,
+      "position": "SB",
+      "hand_class": "77",
+      "uniform_draw": 0.03836615369933949,
+      "family_order": [
+        "call",
+        "raise"
+      ],
+      "local_family_weights": {
+        "call": 0.5,
+        "raise": 0.5
+      },
+      "local_family_on_shared_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "raise",
+          "applied_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "hybrid_family": "call",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "raise",
+          "applied_family_weights": {
+            "call": 0.375,
+            "raise": 0.625
+          },
+          "hybrid_family": "call",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "facing_open",
+      "deal_seed": 54037,
+      "position": "HJ",
+      "hand_class": "AQs",
+      "uniform_draw": 0.16326050410651283,
+      "family_order": [
+        "call",
+        "fold"
+      ],
+      "local_family_weights": {
+        "call": 0.968023809523809,
+        "fold": 0.031976190476191046
+      },
+      "local_family_on_shared_draw": "call",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "hybrid_family": "call",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "call",
+          "applied_family_weights": {
+            "call": 0.9760178571428567,
+            "fold": 0.023982142857143285
+          },
+          "hybrid_family": "call",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "depth_bb": 30,
+      "scenario": "postflop",
+      "deal_seed": 55167,
+      "position": "BB",
+      "hand_class": "87o",
+      "uniform_draw": 0.9522004449128474,
+      "family_order": [
+        "check",
+        "raise"
+      ],
+      "local_family_weights": {
+        "check": 0.18000000000000008,
+        "raise": 0.82
+      },
+      "local_family_on_shared_draw": "raise",
+      "variants": [
+        {
+          "reversed": false,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        },
+        {
+          "reversed": true,
+          "raw_jev_family": "check",
+          "applied_family_weights": {
+            "check": 0.38500000000000006,
+            "raise": 0.615
+          },
+          "hybrid_family": "raise",
+          "changed": false
+        }
+      ]
+    }
+  ]
+}

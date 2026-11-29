@@ -1,0 +1,126 @@
+{
+  "seed": 42,
+  "seats": 6,
+  "deals": 4,
+  "paired_spots": 4,
+  "equity_trials": 72,
+  "model": "jev-1.14.0",
+  "live_jev": true,
+  "min_confidence": 0,
+  "request_bytes_by_format": {
+    "compact": 3393,
+    "expanded": 4165
+  },
+  "policies": {
+    "rules": {
+      "decisions": 4,
+      "provider_or_rules_decisions": 4,
+      "fallbacks": {},
+      "unmetered_decisions": 0,
+      "known_input_tokens": 0,
+      "known_output_tokens": 0,
+      "known_cost_usd": 0.0,
+      "latency_p95_ms": 2.849,
+      "mean_paired_chip_delta_vs_rules": 0,
+      "mean_paired_bb_delta_per_spot": 0.0,
+      "bootstrap_95pct_bb_delta_per_spot": [
+        0.0,
+        0.0
+      ],
+      "action_agreement_with_rules": 1.0
+    },
+    "compact": {
+      "decisions": 4,
+      "provider_or_rules_decisions": 4,
+      "fallbacks": {},
+      "unmetered_decisions": 0,
+      "known_input_tokens": 2658,
+      "known_output_tokens": 287,
+      "known_cost_usd": 0.00011164,
+      "latency_p95_ms": 5396.369,
+      "mean_paired_chip_delta_vs_rules": 0,
+      "mean_paired_bb_delta_per_spot": 0.0,
+      "bootstrap_95pct_bb_delta_per_spot": [
+        0.0,
+        0.0
+      ],
+      "action_agreement_with_rules": 1.0
+    },
+    "expanded": {
+      "decisions": 4,
+      "provider_or_rules_decisions": 4,
+      "fallbacks": {},
+      "unmetered_decisions": 0,
+      "known_input_tokens": 3050,
+      "known_output_tokens": 287,
+      "known_cost_usd": 0.0001281,
+      "latency_p95_ms": 4659.703,
+      "mean_paired_chip_delta_vs_rules": 0,
+      "mean_paired_bb_delta_per_spot": 0.0,
+      "bootstrap_95pct_bb_delta_per_spot": [
+        0.0,
+        0.0
+      ],
+      "action_agreement_with_rules": 1.0
+    }
+  },
+  "quality_metric": "One decision changed per deal, same continuation policy, net chip delta.",
+  "samples": [
+    {
+      "seed": 42,
+      "hero": 0,
+      "seq": 3,
+      "street": "preflop",
+      "chosen": {
+        "rules": "fold",
+        "compact": "fold",
+        "expanded": "fold"
+      },
+      "net_chips_by_action": {
+        "fold": 0
+      }
+    },
+    {
+      "seed": 43,
+      "hero": 1,
+      "seq": 12,
+      "street": "flop",
+      "chosen": {
+        "rules": "fold",
+        "expanded": "fold",
+        "compact": "fold"
+      },
+      "net_chips_by_action": {
+        "fold": -2
+      }
+    },
+    {
+      "seed": 44,
+      "hero": 2,
+      "seq": 9,
+      "street": "flop",
+      "chosen": {
+        "rules": "fold",
+        "compact": "fold",
+        "expanded": "fold"
+      },
+      "net_chips_by_action": {
+        "fold": -4
+      }
+    },
+    {
+      "seed": 45,
+      "hero": 3,
+      "seq": 0,
+      "street": "preflop",
+      "chosen": {
+        "rules": "fold",
+        "expanded": "fold",
+        "compact": "fold"
+      },
+      "net_chips_by_action": {
+        "fold": 0
+      }
+    }
+  ]
+}

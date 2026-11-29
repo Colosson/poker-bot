@@ -1,0 +1,4 @@
+**
+!deploy/
+!deploy/backup.sh
+!deploy/backup.Dockerfile

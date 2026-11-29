@@ -1,0 +1,29 @@
+{
+  "runner_sha256": "ef5bda3618b3d0a0a8c3c358e9a0e5bf8d2f02c96e67bae6ab3527be6e4d787e",
+  "recovery_sha256": "2468af77aad956fbcf407aed858c841d160f96c7b9eecf52e5ff38b20ded38bc",
+  "unknown_attempt_reserved_usd": 0.002752512,
+  "retries": [
+    {
+      "n": 10,
+      "deal": 31,
+      "hero": 4,
+      "seq": 1,
+      "attempt": 1,
+      "status": "network_error",
+      "after": "resumed",
+      "new_attempts": 1,
+      "committed_upper_usd": 0.005118582
+    },
+    {
+      "n": 10,
+      "deal": 199,
+      "hero": 5,
+      "seq": 7,
+      "attempt": 1,
+      "status": "network_error",
+      "after": "resumed",
+      "new_attempts": 1,
+      "committed_upper_usd": 0.021255402
+    }
+  ]
+}

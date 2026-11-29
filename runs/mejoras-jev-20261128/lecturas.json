@@ -1,0 +1,1630 @@
+{
+  "protocol": "Disjoint fit and test seed streams. Five persistent synthetic opponents per table, one regular-like and four novice templates. Stacks reset and button position rotates. Thresholds fixed before test. Skill/profit is not an input or output.",
+  "heldout_hands": 9600,
+  "tables": 96,
+  "training_hands": 8640,
+  "checkpoints": {
+    "pooled": {
+      "15": {
+        "seats": 480,
+        "classified": 0,
+        "coverage": 0.0,
+        "group_precision_among_classified": null,
+        "regular_precision": null,
+        "regular_recall": 0.0,
+        "novices_classified_regular": 0,
+        "regular_missed_or_uncertain": 96,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 96
+          },
+          "recreational_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 384
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 96
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 96
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 96
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 96
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 96
+          }
+        }
+      },
+      "30": {
+        "seats": 480,
+        "classified": 334,
+        "coverage": 0.6958,
+        "group_precision_among_classified": 0.976,
+        "regular_precision": 0.8889,
+        "regular_recall": 0.6667,
+        "novices_classified_regular": 8,
+        "regular_missed_or_uncertain": 32,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 64,
+            "recreational_like": 0,
+            "unknown": 32
+          },
+          "recreational_like": {
+            "regular_like": 8,
+            "recreational_like": 262,
+            "unknown": 114
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 91,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 85,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 11
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 52,
+            "selective_aggressive": 1,
+            "tight_passive": 3,
+            "unknown": 40
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 1,
+            "loose_passive": 0,
+            "selective_aggressive": 43,
+            "tight_passive": 1,
+            "unknown": 51
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 3,
+            "tight_passive": 30,
+            "unknown": 63
+          }
+        }
+      },
+      "50": {
+        "seats": 480,
+        "classified": 406,
+        "coverage": 0.8458,
+        "group_precision_among_classified": 0.9901,
+        "regular_precision": 0.9565,
+        "regular_recall": 0.9167,
+        "novices_classified_regular": 4,
+        "regular_missed_or_uncertain": 8,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 88,
+            "recreational_like": 0,
+            "unknown": 8
+          },
+          "recreational_like": {
+            "regular_like": 4,
+            "recreational_like": 314,
+            "unknown": 66
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 95,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 92,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 66,
+            "selective_aggressive": 0,
+            "tight_passive": 5,
+            "unknown": 25
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 78,
+            "tight_passive": 0,
+            "unknown": 18
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 2,
+            "tight_passive": 66,
+            "unknown": 28
+          }
+        }
+      },
+      "80": {
+        "seats": 480,
+        "classified": 455,
+        "coverage": 0.9479,
+        "group_precision_among_classified": 0.9978,
+        "regular_precision": 0.9896,
+        "regular_recall": 0.9896,
+        "novices_classified_regular": 1,
+        "regular_missed_or_uncertain": 1,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 95,
+            "recreational_like": 0,
+            "unknown": 1
+          },
+          "recreational_like": {
+            "regular_like": 1,
+            "recreational_like": 359,
+            "unknown": 24
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 96,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 96,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 79,
+            "selective_aggressive": 0,
+            "tight_passive": 9,
+            "unknown": 8
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 92,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 84,
+            "unknown": 11
+          }
+        }
+      },
+      "100": {
+        "seats": 480,
+        "classified": 469,
+        "coverage": 0.9771,
+        "group_precision_among_classified": 0.9979,
+        "regular_precision": 0.9897,
+        "regular_recall": 1.0,
+        "novices_classified_regular": 1,
+        "regular_missed_or_uncertain": 0,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 96,
+            "recreational_like": 0,
+            "unknown": 0
+          },
+          "recreational_like": {
+            "regular_like": 1,
+            "recreational_like": 372,
+            "unknown": 11
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 96,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 95,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 1
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 81,
+            "selective_aggressive": 0,
+            "tight_passive": 7,
+            "unknown": 8
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 96,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 89,
+            "unknown": 7
+          }
+        }
+      }
+    },
+    "10": {
+      "15": {
+        "seats": 240,
+        "classified": 0,
+        "coverage": 0.0,
+        "group_precision_among_classified": null,
+        "regular_precision": null,
+        "regular_recall": 0.0,
+        "novices_classified_regular": 0,
+        "regular_missed_or_uncertain": 48,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 48
+          },
+          "recreational_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 192
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          }
+        }
+      },
+      "30": {
+        "seats": 240,
+        "classified": 156,
+        "coverage": 0.65,
+        "group_precision_among_classified": 0.9808,
+        "regular_precision": 0.9062,
+        "regular_recall": 0.6042,
+        "novices_classified_regular": 3,
+        "regular_missed_or_uncertain": 19,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 29,
+            "recreational_like": 0,
+            "unknown": 19
+          },
+          "recreational_like": {
+            "regular_like": 3,
+            "recreational_like": 124,
+            "unknown": 65
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 44,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 38,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 10
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 23,
+            "selective_aggressive": 0,
+            "tight_passive": 2,
+            "unknown": 23
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 18,
+            "tight_passive": 1,
+            "unknown": 29
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 1,
+            "tight_passive": 14,
+            "unknown": 33
+          }
+        }
+      },
+      "50": {
+        "seats": 240,
+        "classified": 200,
+        "coverage": 0.8333,
+        "group_precision_among_classified": 0.995,
+        "regular_precision": 0.9773,
+        "regular_recall": 0.8958,
+        "novices_classified_regular": 1,
+        "regular_missed_or_uncertain": 5,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 43,
+            "recreational_like": 0,
+            "unknown": 5
+          },
+          "recreational_like": {
+            "regular_like": 1,
+            "recreational_like": 156,
+            "unknown": 35
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 47,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 44,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 29,
+            "selective_aggressive": 0,
+            "tight_passive": 2,
+            "unknown": 17
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 35,
+            "tight_passive": 0,
+            "unknown": 13
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 1,
+            "tight_passive": 33,
+            "unknown": 14
+          }
+        }
+      },
+      "80": {
+        "seats": 240,
+        "classified": 225,
+        "coverage": 0.9375,
+        "group_precision_among_classified": 1.0,
+        "regular_precision": 1.0,
+        "regular_recall": 0.9792,
+        "novices_classified_regular": 0,
+        "regular_missed_or_uncertain": 1,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 47,
+            "recreational_like": 0,
+            "unknown": 1
+          },
+          "recreational_like": {
+            "regular_like": 0,
+            "recreational_like": 178,
+            "unknown": 14
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 48,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 36,
+            "selective_aggressive": 0,
+            "tight_passive": 5,
+            "unknown": 7
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 46,
+            "tight_passive": 0,
+            "unknown": 2
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 41,
+            "unknown": 6
+          }
+        }
+      },
+      "100": {
+        "seats": 240,
+        "classified": 232,
+        "coverage": 0.9667,
+        "group_precision_among_classified": 0.9957,
+        "regular_precision": 0.9796,
+        "regular_recall": 1.0,
+        "novices_classified_regular": 1,
+        "regular_missed_or_uncertain": 0,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 48,
+            "recreational_like": 0,
+            "unknown": 0
+          },
+          "recreational_like": {
+            "regular_like": 1,
+            "recreational_like": 183,
+            "unknown": 8
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 47,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 1
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 37,
+            "selective_aggressive": 0,
+            "tight_passive": 5,
+            "unknown": 6
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 48,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 42,
+            "unknown": 6
+          }
+        }
+      }
+    },
+    "20": {
+      "15": {
+        "seats": 240,
+        "classified": 0,
+        "coverage": 0.0,
+        "group_precision_among_classified": null,
+        "regular_precision": null,
+        "regular_recall": 0.0,
+        "novices_classified_regular": 0,
+        "regular_missed_or_uncertain": 48,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 48
+          },
+          "recreational_like": {
+            "regular_like": 0,
+            "recreational_like": 0,
+            "unknown": 192
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 48
+          }
+        }
+      },
+      "30": {
+        "seats": 240,
+        "classified": 178,
+        "coverage": 0.7417,
+        "group_precision_among_classified": 0.9719,
+        "regular_precision": 0.875,
+        "regular_recall": 0.7292,
+        "novices_classified_regular": 5,
+        "regular_missed_or_uncertain": 13,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 35,
+            "recreational_like": 0,
+            "unknown": 13
+          },
+          "recreational_like": {
+            "regular_like": 5,
+            "recreational_like": 138,
+            "unknown": 49
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 47,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 47,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 1
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 29,
+            "selective_aggressive": 1,
+            "tight_passive": 1,
+            "unknown": 17
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 1,
+            "loose_passive": 0,
+            "selective_aggressive": 25,
+            "tight_passive": 0,
+            "unknown": 22
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 2,
+            "tight_passive": 16,
+            "unknown": 30
+          }
+        }
+      },
+      "50": {
+        "seats": 240,
+        "classified": 206,
+        "coverage": 0.8583,
+        "group_precision_among_classified": 0.9854,
+        "regular_precision": 0.9375,
+        "regular_recall": 0.9375,
+        "novices_classified_regular": 3,
+        "regular_missed_or_uncertain": 3,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 45,
+            "recreational_like": 0,
+            "unknown": 3
+          },
+          "recreational_like": {
+            "regular_like": 3,
+            "recreational_like": 158,
+            "unknown": 31
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 48,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 37,
+            "selective_aggressive": 0,
+            "tight_passive": 3,
+            "unknown": 8
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 43,
+            "tight_passive": 0,
+            "unknown": 5
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 1,
+            "tight_passive": 33,
+            "unknown": 14
+          }
+        }
+      },
+      "80": {
+        "seats": 240,
+        "classified": 230,
+        "coverage": 0.9583,
+        "group_precision_among_classified": 0.9957,
+        "regular_precision": 0.9796,
+        "regular_recall": 1.0,
+        "novices_classified_regular": 1,
+        "regular_missed_or_uncertain": 0,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 48,
+            "recreational_like": 0,
+            "unknown": 0
+          },
+          "recreational_like": {
+            "regular_like": 1,
+            "recreational_like": 181,
+            "unknown": 10
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 48,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 43,
+            "selective_aggressive": 0,
+            "tight_passive": 4,
+            "unknown": 1
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 46,
+            "tight_passive": 0,
+            "unknown": 2
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 43,
+            "unknown": 5
+          }
+        }
+      },
+      "100": {
+        "seats": 240,
+        "classified": 237,
+        "coverage": 0.9875,
+        "group_precision_among_classified": 1.0,
+        "regular_precision": 1.0,
+        "regular_recall": 1.0,
+        "novices_classified_regular": 0,
+        "regular_missed_or_uncertain": 0,
+        "group_matrix": {
+          "regular_like": {
+            "regular_like": 48,
+            "recreational_like": 0,
+            "unknown": 0
+          },
+          "recreational_like": {
+            "regular_like": 0,
+            "recreational_like": 189,
+            "unknown": 3
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 48,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 44,
+            "selective_aggressive": 0,
+            "tight_passive": 2,
+            "unknown": 2
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 48,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 47,
+            "unknown": 1
+          }
+        }
+      }
+    }
+  },
+  "robustness": {
+    "stream": "dominant-style-stress-v1",
+    "tables_per_depth": 24,
+    "paired_tables": 48,
+    "hands_per_table_per_arm": 80,
+    "heldout_hands_per_arm": 3840,
+    "evaluated_seats_per_arm": 240,
+    "switching_hands_per_evaluated_seat": 16,
+    "switching_episodes": 3840,
+    "model_refit": false,
+    "inference_calls": 0,
+    "objective": "Recover each persistent synthetic seat's dominant 64/80-hand behavioral profile and broader group. These labels do not measure skill, human identity or winning potential.",
+    "design": "New seed stream. Each table has four recreational templates, one selective regular and an unlabelled sixth player. Each pair shares the roster, decks, button rotations and opponent decision seeds. The sixth seat stays stable. Each scored seat independently draws exactly 16 distinct hand numbers from 80, then independently chooses one of the other four styles uniformly for each selected hand. The entire hand uses that temporary style. Training and decision thresholds are held fixed.",
+    "interval": "Differences are switching minus stable, in percentage points. 1,000 paired percentile bootstrap replicates resample whole tables with five scored seats together, stratified by depth. Intervals are pointwise and conditional on this perturbation.",
+    "pooled": {
+      "tables": 48,
+      "stable": {
+        "seats": 240,
+        "group_classified": 224,
+        "regulars": 48,
+        "true_regular_predictions": 45,
+        "false_regular_predictions": 0,
+        "regular_missed_or_uncertain": 3,
+        "style_classified": 229,
+        "exact_styles_correct": 229,
+        "coverage": 0.933333,
+        "group_precision_among_classified": 1.0,
+        "regular_precision": 1.0,
+        "regular_recall": 0.9375,
+        "false_regular_rate_among_recreational": 0.0,
+        "style_coverage": 0.954167,
+        "style_precision_among_classified": 1.0,
+        "exact_style_recovery_all_seats": 0.954167,
+        "group_matrix": {
+          "recreational_like": {
+            "recreational_like": 179,
+            "regular_like": 0,
+            "unknown": 13
+          },
+          "regular_like": {
+            "recreational_like": 0,
+            "regular_like": 45,
+            "unknown": 3
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 48,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 0
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 47,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 1
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 45,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 3
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 44,
+            "tight_passive": 0,
+            "unknown": 4
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 0,
+            "selective_aggressive": 0,
+            "tight_passive": 45,
+            "unknown": 3
+          }
+        }
+      },
+      "temporary_20pct": {
+        "seats": 240,
+        "group_classified": 215,
+        "regulars": 48,
+        "true_regular_predictions": 30,
+        "false_regular_predictions": 2,
+        "regular_missed_or_uncertain": 18,
+        "style_classified": 200,
+        "exact_styles_correct": 185,
+        "coverage": 0.895833,
+        "group_precision_among_classified": 0.972093,
+        "regular_precision": 0.9375,
+        "regular_recall": 0.625,
+        "false_regular_rate_among_recreational": 0.010417,
+        "style_coverage": 0.833333,
+        "style_precision_among_classified": 0.925,
+        "exact_style_recovery_all_seats": 0.770833,
+        "group_matrix": {
+          "recreational_like": {
+            "recreational_like": 179,
+            "regular_like": 2,
+            "unknown": 11
+          },
+          "regular_like": {
+            "recreational_like": 4,
+            "regular_like": 30,
+            "unknown": 14
+          }
+        },
+        "style_matrix": {
+          "calling_station": {
+            "calling_station": 46,
+            "erratic_aggressive": 0,
+            "loose_passive": 1,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 1
+          },
+          "erratic_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 44,
+            "loose_passive": 1,
+            "selective_aggressive": 1,
+            "tight_passive": 0,
+            "unknown": 2
+          },
+          "loose_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 43,
+            "selective_aggressive": 0,
+            "tight_passive": 0,
+            "unknown": 5
+          },
+          "selective_aggressive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 4,
+            "selective_aggressive": 26,
+            "tight_passive": 3,
+            "unknown": 15
+          },
+          "tight_passive": {
+            "calling_station": 0,
+            "erratic_aggressive": 0,
+            "loose_passive": 4,
+            "selective_aggressive": 1,
+            "tight_passive": 26,
+            "unknown": 17
+          }
+        }
+      },
+      "temporary_minus_stable": {
+        "coverage": {
+          "difference_pp": -3.75,
+          "paired_ci95_pp": [
+            -7.5,
+            0.417
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "group_precision_among_classified": {
+          "difference_pp": -2.791,
+          "paired_ci95_pp": [
+            -5.116,
+            -0.926
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "regular_precision": {
+          "difference_pp": -6.25,
+          "paired_ci95_pp": [
+            -15.151,
+            0.0
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "regular_recall": {
+          "difference_pp": -31.25,
+          "paired_ci95_pp": [
+            -45.833,
+            -16.667
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "false_regular_rate_among_recreational": {
+          "difference_pp": 1.042,
+          "paired_ci95_pp": [
+            0.0,
+            2.604
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "style_coverage": {
+          "difference_pp": -12.083,
+          "paired_ci95_pp": [
+            -17.083,
+            -7.083
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "style_precision_among_classified": {
+          "difference_pp": -7.5,
+          "paired_ci95_pp": [
+            -10.945,
+            -4.546
+          ],
+          "defined_bootstrap_replicates": 1000
+        },
+        "exact_style_recovery_all_seats": {
+          "difference_pp": -18.333,
+          "paired_ci95_pp": [
+            -23.333,
+            -12.917
+          ],
+          "defined_bootstrap_replicates": 1000
+        }
+      }
+    },
+    "by_depth": {
+      "10": {
+        "tables": 24,
+        "stable": {
+          "seats": 120,
+          "group_classified": 111,
+          "regulars": 24,
+          "true_regular_predictions": 23,
+          "false_regular_predictions": 0,
+          "regular_missed_or_uncertain": 1,
+          "style_classified": 113,
+          "exact_styles_correct": 113,
+          "coverage": 0.925,
+          "group_precision_among_classified": 1.0,
+          "regular_precision": 1.0,
+          "regular_recall": 0.958333,
+          "false_regular_rate_among_recreational": 0.0,
+          "style_coverage": 0.941667,
+          "style_precision_among_classified": 1.0,
+          "exact_style_recovery_all_seats": 0.941667,
+          "group_matrix": {
+            "recreational_like": {
+              "recreational_like": 88,
+              "regular_like": 0,
+              "unknown": 8
+            },
+            "regular_like": {
+              "recreational_like": 0,
+              "regular_like": 23,
+              "unknown": 1
+            }
+          },
+          "style_matrix": {
+            "calling_station": {
+              "calling_station": 24,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "erratic_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 23,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 1
+            },
+            "loose_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 21,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 3
+            },
+            "selective_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 22,
+              "tight_passive": 0,
+              "unknown": 2
+            },
+            "tight_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 23,
+              "unknown": 1
+            }
+          }
+        },
+        "temporary_20pct": {
+          "seats": 120,
+          "group_classified": 102,
+          "regulars": 24,
+          "true_regular_predictions": 11,
+          "false_regular_predictions": 1,
+          "regular_missed_or_uncertain": 13,
+          "style_classified": 96,
+          "exact_styles_correct": 85,
+          "coverage": 0.85,
+          "group_precision_among_classified": 0.95098,
+          "regular_precision": 0.916667,
+          "regular_recall": 0.458333,
+          "false_regular_rate_among_recreational": 0.010417,
+          "style_coverage": 0.8,
+          "style_precision_among_classified": 0.885417,
+          "exact_style_recovery_all_seats": 0.708333,
+          "group_matrix": {
+            "recreational_like": {
+              "recreational_like": 86,
+              "regular_like": 1,
+              "unknown": 9
+            },
+            "regular_like": {
+              "recreational_like": 4,
+              "regular_like": 11,
+              "unknown": 9
+            }
+          },
+          "style_matrix": {
+            "calling_station": {
+              "calling_station": 23,
+              "erratic_aggressive": 0,
+              "loose_passive": 1,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "erratic_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 20,
+              "loose_passive": 1,
+              "selective_aggressive": 1,
+              "tight_passive": 0,
+              "unknown": 2
+            },
+            "loose_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 20,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 4
+            },
+            "selective_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 3,
+              "selective_aggressive": 11,
+              "tight_passive": 2,
+              "unknown": 8
+            },
+            "tight_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 3,
+              "selective_aggressive": 0,
+              "tight_passive": 11,
+              "unknown": 10
+            }
+          }
+        },
+        "temporary_minus_stable": {
+          "coverage": {
+            "difference_pp": -7.5,
+            "paired_ci95_pp": [
+              -12.5,
+              -2.5
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "group_precision_among_classified": {
+            "difference_pp": -4.902,
+            "paired_ci95_pp": [
+              -9.434,
+              -1.905
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "regular_precision": {
+            "difference_pp": -8.333,
+            "paired_ci95_pp": [
+              -27.273,
+              0.0
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "regular_recall": {
+            "difference_pp": -50.0,
+            "paired_ci95_pp": [
+              -70.833,
+              -29.167
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "false_regular_rate_among_recreational": {
+            "difference_pp": 1.042,
+            "paired_ci95_pp": [
+              0.0,
+              3.125
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "style_coverage": {
+            "difference_pp": -14.167,
+            "paired_ci95_pp": [
+              -20.833,
+              -7.5
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "style_precision_among_classified": {
+            "difference_pp": -11.458,
+            "paired_ci95_pp": [
+              -16.667,
+              -6.931
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "exact_style_recovery_all_seats": {
+            "difference_pp": -23.333,
+            "paired_ci95_pp": [
+              -31.667,
+              -15.0
+            ],
+            "defined_bootstrap_replicates": 1000
+          }
+        }
+      },
+      "20": {
+        "tables": 24,
+        "stable": {
+          "seats": 120,
+          "group_classified": 113,
+          "regulars": 24,
+          "true_regular_predictions": 22,
+          "false_regular_predictions": 0,
+          "regular_missed_or_uncertain": 2,
+          "style_classified": 116,
+          "exact_styles_correct": 116,
+          "coverage": 0.941667,
+          "group_precision_among_classified": 1.0,
+          "regular_precision": 1.0,
+          "regular_recall": 0.916667,
+          "false_regular_rate_among_recreational": 0.0,
+          "style_coverage": 0.966667,
+          "style_precision_among_classified": 1.0,
+          "exact_style_recovery_all_seats": 0.966667,
+          "group_matrix": {
+            "recreational_like": {
+              "recreational_like": 91,
+              "regular_like": 0,
+              "unknown": 5
+            },
+            "regular_like": {
+              "recreational_like": 0,
+              "regular_like": 22,
+              "unknown": 2
+            }
+          },
+          "style_matrix": {
+            "calling_station": {
+              "calling_station": 24,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "erratic_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 24,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "loose_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 24,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "selective_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 22,
+              "tight_passive": 0,
+              "unknown": 2
+            },
+            "tight_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 22,
+              "unknown": 2
+            }
+          }
+        },
+        "temporary_20pct": {
+          "seats": 120,
+          "group_classified": 113,
+          "regulars": 24,
+          "true_regular_predictions": 19,
+          "false_regular_predictions": 1,
+          "regular_missed_or_uncertain": 5,
+          "style_classified": 104,
+          "exact_styles_correct": 100,
+          "coverage": 0.941667,
+          "group_precision_among_classified": 0.99115,
+          "regular_precision": 0.95,
+          "regular_recall": 0.791667,
+          "false_regular_rate_among_recreational": 0.010417,
+          "style_coverage": 0.866667,
+          "style_precision_among_classified": 0.961538,
+          "exact_style_recovery_all_seats": 0.833333,
+          "group_matrix": {
+            "recreational_like": {
+              "recreational_like": 93,
+              "regular_like": 1,
+              "unknown": 2
+            },
+            "regular_like": {
+              "recreational_like": 0,
+              "regular_like": 19,
+              "unknown": 5
+            }
+          },
+          "style_matrix": {
+            "calling_station": {
+              "calling_station": 23,
+              "erratic_aggressive": 0,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 1
+            },
+            "erratic_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 24,
+              "loose_passive": 0,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 0
+            },
+            "loose_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 23,
+              "selective_aggressive": 0,
+              "tight_passive": 0,
+              "unknown": 1
+            },
+            "selective_aggressive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 1,
+              "selective_aggressive": 15,
+              "tight_passive": 1,
+              "unknown": 7
+            },
+            "tight_passive": {
+              "calling_station": 0,
+              "erratic_aggressive": 0,
+              "loose_passive": 1,
+              "selective_aggressive": 1,
+              "tight_passive": 15,
+              "unknown": 7
+            }
+          }
+        },
+        "temporary_minus_stable": {
+          "coverage": {
+            "difference_pp": 0.0,
+            "paired_ci95_pp": [
+              -5.0,
+              5.833
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "group_precision_among_classified": {
+            "difference_pp": -0.885,
+            "paired_ci95_pp": [
+              -2.679,
+              0.0
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "regular_precision": {
+            "difference_pp": -5.0,
+            "paired_ci95_pp": [
+              -14.286,
+              0.0
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "regular_recall": {
+            "difference_pp": -12.5,
+            "paired_ci95_pp": [
+              -33.333,
+              8.333
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "false_regular_rate_among_recreational": {
+            "difference_pp": 1.042,
+            "paired_ci95_pp": [
+              0.0,
+              3.125
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "style_coverage": {
+            "difference_pp": -10.0,
+            "paired_ci95_pp": [
+              -18.333,
+              -2.5
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "style_precision_among_classified": {
+            "difference_pp": -3.846,
+            "paired_ci95_pp": [
+              -7.767,
+              -0.943
+            ],
+            "defined_bootstrap_replicates": 1000
+          },
+          "exact_style_recovery_all_seats": {
+            "difference_pp": -13.333,
+            "paired_ci95_pp": [
+              -20.0,
+              -6.667
+            ],
+            "defined_bootstrap_replicates": 1000
+          }
+        }
+      }
+    }
+  }
+}
