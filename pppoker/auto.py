@@ -1,0 +1,200 @@
+"""Consented auto-play for a known club table, plus the advisory loop.
+
+The loop is: capture → read → decide → (re-verify) → click. It refuses to run
+unless the profile declares a club id and explicit consent of everyone at that
+table. A stop file or a lost parent process aborts at the next safe point.
+
+The reader and the decision function are injectable so the loop can be unit
+tested and so calibration can land in ``reader.read_pppoker`` independently.
+"""
+
+import argparse
+import json
+import os
+import time
+from pathlib import Path
+
+from .reader import read_pppoker, pppoker_targets
+from .scout import PPPokerScout, ScoutError
+
+__all__ = ["ConsentError", "SessionStopped", "StopControl", "validate_profile",
+           "same_turn", "action_label", "decide_action", "pick_window",
+           "play_turn", "run"]
+
+
+class ConsentError(ValueError):
+    """The profile does not authorize auto-play for this table."""
+
+
+class SessionStopped(Exception):
+    """A stop condition aborted the loop."""
+
+
+class StopControl:
+    """Poll a stop file and an optional parent PID between actions."""
+
+    def __init__(self, stop_file=None, parent_pid=None):
+        self.stop_file = Path(stop_file) if stop_file else None
+        self.parent_pid = parent_pid
+        self.enabled = self.stop_file is not None or parent_pid is not None
+
+    def check(self):
+        if (self.stop_file is not None and self.stop_file.exists()) or (
+                self.parent_pid is not None and os.getppid() != self.parent_pid):
+            raise SessionStopped()
+
+    def wait(self, seconds):
+        if not self.enabled:
+            time.sleep(seconds)
+            return
+        deadline = time.monotonic() + seconds
+        while True:
+            self.check()
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return
+            time.sleep(min(0.08, remaining))
+
+
+def validate_profile(profile):
+    """Return the normalized profile or raise ConsentError."""
+    if not isinstance(profile, dict):
+        raise ConsentError("El perfil debe ser un objeto JSON.")
+    if profile.get("consented") is not True:
+        raise ConsentError("El perfil no declara consentimiento explícito de la mesa.")
+    club = str(profile.get("club_id", "")).strip()
+    if not club:
+        raise ConsentError("El perfil no identifica el club.")
+    targets = profile.get("targets")
+    if not isinstance(targets, dict) or not targets:
+        raise ConsentError("El perfil no define las coordenadas de los botones.")
+    normalized = dict(profile)
+    normalized["club_id"] = club
+    normalized["consented"] = True
+    normalized["targets"] = {
+        action: (int(point[0]), int(point[1]))
+        for action, point in targets.items() if isinstance(point, (list, tuple)) and len(point) == 2
+    }
+    if not normalized["targets"]:
+        raise ConsentError("El perfil no define coordenadas válidas para los botones.")
+    return normalized
+
+
+def same_turn(a, b):
+    """True when two reads describe the same decision to act on."""
+    for key in ("hand", "seq", "actor", "hero", "street", "done", "to_call"):
+        if a.get(key) != b.get(key):
+            return False
+    if a.get("board") != b.get("board"):
+        return False
+    legal = lambda view: sorted(x.get("id") for x in view.get("legal", []))
+    return legal(a) == legal(b)
+
+
+def action_label(chosen):
+    if isinstance(chosen, str) and chosen.startswith("raise_to_"):
+        return f"Subir a {chosen.removeprefix('raise_to_')}"
+    return {"fold": "Retirarse", "check": "Pasar", "call": "Igualar"}.get(chosen, chosen)
+
+
+def decide_action(view, *, seed=0, temperature=0.35, trials=72):
+    from tuned_policy import decide_tuned
+    plan = decide_tuned(view, seed=seed, temperature=temperature, trials=trials)
+    return plan["chosen"], plan
+
+
+def pick_window(scout):
+    windows = scout.windows()
+    if not windows:
+        raise ScoutError("No hay una ventana de PPPoker visible.")
+    return max(windows, key=lambda w: w.get("width", 0) * w.get("height", 0))["window_id"]
+
+
+def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=0,
+              temperature=0.35, trials=72, reader=read_pppoker, decide=decide_action,
+              targets_fn=pppoker_targets):
+    """Capture, read, decide, and — if requested — re-verify and click once."""
+    from PIL import Image
+    import tempfile
+
+    def capture_image():
+        with tempfile.TemporaryDirectory(prefix="pppoker-turn-") as tmp:
+            path = Path(tmp) / "mesa.png"
+            scout.capture(path, window_id=window_id)
+            return Image.open(path).copy()
+
+    view = reader(capture_image(), table=profile)
+    if view.get("done") or view.get("actor") != view.get("hero"):
+        return {"acted": False, "reason": "not_hero_turn"}
+    chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
+    result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan}
+    if not click:
+        result["reason"] = "advisory"
+        return result
+    if control is not None:
+        control.check()
+    fresh = reader(capture_image(), table=profile)
+    if not same_turn(view, fresh):
+        result["reason"] = "table_changed"
+        return result
+    point = targets_fn(fresh, table=profile)[chosen]
+    target_window = window_id if window_id is not None else fresh.get("window_id")
+    if target_window is None:
+        raise ScoutError("No se pudo determinar la ventana para el clic.")
+    scout.click(target_window, *point)
+    result.update(acted=True, point=point, window_id=target_window)
+    return result
+
+
+def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
+        temperature=0.35, trials=72, interval=1.0, reader=read_pppoker,
+        decide=decide_action, targets_fn=pppoker_targets, on_advice=None):
+    profile = validate_profile(profile)
+    if click and window_id is None:
+        window_id = pick_window(scout)
+    report = on_advice or (lambda turn: print(json.dumps(turn, ensure_ascii=False), flush=True))
+    while True:
+        if control is not None:
+            control.check()
+        try:
+            turn = play_turn(scout, profile, click=click, window_id=window_id, control=control,
+                             seed=seed, temperature=temperature, trials=trials,
+                             reader=reader, decide=decide, targets_fn=targets_fn)
+        except SessionStopped:
+            break
+        report(turn)
+        if control is not None:
+            control.wait(interval)
+        else:
+            time.sleep(interval)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", type=Path, required=True, help="Perfil JSON del club/mesa")
+    parser.add_argument("--mode", choices=("advise", "auto"), default="advise",
+                        help="advise solo recomienda; auto hace clic (requiere consentimiento)")
+    parser.add_argument("--window-id", type=int, help="Ventana concreta de PPPoker")
+    parser.add_argument("--stop-file", type=Path, help="Detener el bucle al aparecer este archivo")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--temperature", type=float, default=0.35)
+    parser.add_argument("--interval", type=float, default=1.0, help="Segundos entre capturas")
+    args = parser.parse_args()
+    try:
+        profile = json.loads(args.profile.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        parser.exit(1, f"No se pudo leer el perfil: {exc}\n")
+    control = StopControl(args.stop_file) if args.stop_file else None
+    try:
+        with PPPokerScout() as scout:
+            run(scout, profile, click=(args.mode == "auto"), window_id=args.window_id,
+                control=control, seed=args.seed, temperature=args.temperature,
+                interval=args.interval)
+    except (ConsentError, ScoutError) as exc:
+        print(f"Error: {exc}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

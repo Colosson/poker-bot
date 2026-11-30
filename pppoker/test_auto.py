@@ -1,0 +1,155 @@
+"""Unit tests for the consented auto-play loop (no real window needed)."""
+
+import unittest
+from pathlib import Path
+
+from pppoker.auto import (
+    ConsentError, SessionStopped, StopControl, validate_profile, same_turn,
+    action_label, play_turn,
+)
+
+from PIL import Image
+
+
+def make_view(**overrides):
+    view = {
+        "hand": 1, "seq": 3, "actor": 0, "hero": 0, "street": "flop",
+        "done": False, "to_call": 100, "board": ["As", "Kd", "7c"],
+        "legal": [{"id": "fold"}, {"id": "call", "amount": 100}, {"id": "raise_to_250"}],
+        "window_id": 7,
+    }
+    view.update(overrides)
+    return view
+
+
+class FakeScout:
+    def __init__(self):
+        self.clicks = []
+
+    def capture(self, path, window_id=None):
+        Image.new("RGB", (4, 4), "white").save(path)
+        return {"window_id": 7, "width": 1000, "height": 640}
+
+    def click(self, window_id, x, y):
+        self.clicks.append((window_id, x, y))
+        return {"click": [x, y]}
+
+    def windows(self):
+        return [{"window_id": 7, "width": 1000, "height": 640}]
+
+
+class FakeReader:
+    def __init__(self, views):
+        self.views = list(views)
+        self.calls = 0
+
+    def __call__(self, image, *, table=None):
+        view = self.views[min(self.calls, len(self.views) - 1)]
+        self.calls += 1
+        return view
+
+
+class ProfileTests(unittest.TestCase):
+    def test_requires_dict(self):
+        with self.assertRaises(ConsentError):
+            validate_profile(None)
+
+    def test_requires_consent(self):
+        with self.assertRaises(ConsentError):
+            validate_profile({"club_id": "x", "targets": {"call": [1, 2]}})
+
+    def test_requires_club_id(self):
+        with self.assertRaises(ConsentError):
+            validate_profile({"consented": True, "targets": {"call": [1, 2]}})
+
+    def test_requires_targets(self):
+        with self.assertRaises(ConsentError):
+            validate_profile({"consented": True, "club_id": "x"})
+
+    def test_normalizes_targets(self):
+        profile = validate_profile({"consented": True, "club_id": "mi-club",
+                                    "targets": {"call": [10, 20], "malo": [1, 2, 3]}})
+        self.assertEqual(profile["targets"], {"call": (10, 20)})
+
+
+class SameTurnTests(unittest.TestCase):
+    def test_equal_views_match(self):
+        self.assertTrue(same_turn(make_view(), make_view()))
+
+    def test_different_seq_differs(self):
+        self.assertFalse(same_turn(make_view(), make_view(seq=4)))
+
+    def test_different_legal_differs(self):
+        other = make_view()
+        other["legal"] = [{"id": "fold"}, {"id": "check"}]
+        self.assertFalse(same_turn(make_view(), other))
+
+
+class LabelTests(unittest.TestCase):
+    def test_raise_label(self):
+        self.assertEqual(action_label("raise_to_250"), "Subir a 250")
+
+    def test_passive_label(self):
+        self.assertEqual(action_label("call"), "Igualar")
+
+
+class PlayTurnTests(unittest.TestCase):
+    def test_advisory_does_not_click(self):
+        scout = FakeScout()
+        reader = FakeReader([make_view()])
+        targets = {"call": (10, 20), "fold": (30, 20), "raise_to_250": (50, 20)}
+        decide = lambda view, **kw: ("call", {})
+        result = play_turn(scout, {"targets": targets}, click=False, reader=reader,
+                           decide=decide, targets_fn=lambda v, table=None: targets)
+        self.assertFalse(result["acted"])
+        self.assertEqual(result["reason"], "advisory")
+        self.assertEqual(scout.clicks, [])
+
+    def test_auto_clicks_after_reverify(self):
+        scout = FakeScout()
+        reader = FakeReader([make_view(), make_view()])
+        targets = {"call": (10, 20), "fold": (30, 20), "raise_to_250": (50, 20)}
+        decide = lambda view, **kw: ("call", {})
+        result = play_turn(scout, {"targets": targets}, click=True, reader=reader,
+                           decide=decide, targets_fn=lambda v, table=None: targets)
+        self.assertTrue(result["acted"])
+        self.assertEqual(scout.clicks, [(7, 10, 20)])
+
+    def test_auto_refuses_when_table_changed(self):
+        scout = FakeScout()
+        reader = FakeReader([make_view(), make_view(seq=4)])
+        targets = {"call": (10, 20)}
+        decide = lambda view, **kw: ("call", {})
+        result = play_turn(scout, {"targets": targets}, click=True, reader=reader,
+                           decide=decide, targets_fn=lambda v, table=None: targets)
+        self.assertFalse(result["acted"])
+        self.assertEqual(result["reason"], "table_changed")
+        self.assertEqual(scout.clicks, [])
+
+    def test_skips_when_not_hero_turn(self):
+        scout = FakeScout()
+        reader = FakeReader([make_view(actor=2)])
+        result = play_turn(scout, {"targets": {"call": [1, 2]}}, click=True, reader=reader)
+        self.assertFalse(result["acted"])
+        self.assertEqual(result["reason"], "not_hero_turn")
+
+
+class StopControlTests(unittest.TestCase):
+    def test_stop_file_aborts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            stop = Path(tmp) / "stop"
+            control = StopControl(stop_file=stop)
+            stop.touch()
+            with self.assertRaises(SessionStopped):
+                control.check()
+
+    def test_no_stop_when_absent(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            control = StopControl(stop_file=Path(tmp) / "stop")
+            control.check()  # must not raise
+
+
+if __name__ == "__main__":
+    unittest.main()

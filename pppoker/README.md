@@ -44,6 +44,29 @@ python3 -m pppoker.scout --capture /tmp/mesa.png
 python3 -m pppoker.advisor --calibrate calibracion --count 6 --interval 3
 ```
 
+## Modo asesor y modo automático (club con consentimiento)
+
+`pppoker/auto.py` implementa el bucle `capturar → leer → decidir → (reverificar) → clic`.
+Requiere un **perfil JSON** que declare el club y el consentimiento explícito de la mesa;
+sin `"consented": true` se niega a arrancar. Ejemplo sin activar: [`perfil-ejemplo.json`](perfil-ejemplo.json).
+
+```sh
+# Solo recomienda (la persona hace clic)
+python3 -m pppoker.auto --profile perfil.json --mode advise
+
+# Hace clic automático (requiere consentimiento + Accesibilidad)
+python3 -m pppoker.auto --profile perfil.json --mode auto --stop-file /tmp/stop.txt
+```
+
+- `"club_id"` identifica la mesa; `"consented": true` declara el consentimiento.
+- `"targets"` mapea cada acción a sus coordenadas `[x, y]` en la ventana (se calibran con
+  las capturas). Las acciones con subida se mapean desde `pppoker/reader.py:pppoker_targets`.
+- `--stop-file` (o matar el proceso padre) detiene el bucle en el siguiente punto seguro.
+- Antes de cada clic se vuelve a capturar y leer la mesa; si cambió, no se hace clic.
+
+El clic automático **solo** está pensado para un club propio con consentimiento de todos los
+presentes. Nunca contra desconocidos.
+
 ## Calibración del lector
 
 `pppoker/reader.py:read_pppoker` es la única pieza que convierte una captura en el
