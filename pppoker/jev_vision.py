@@ -1,0 +1,105 @@
+"""End-to-end Jev vision decision for PPPoker.
+
+Sends the table screenshot to TypeSafe's Jev 1.14 (which accepts images) and
+asks it to choose the hero's action among the legal options detected by OCR.
+Requires TYPESAFE_API_KEY (or the project credential store) and the
+``TypeSafe-Danger-Zone-Images: true`` header.
+
+Image support is experimental in Jev; the request format is documented at
+https://docs.typesafe.ai/images
+"""
+
+import base64
+import io
+import json
+import os
+import time
+import uuid
+from http.client import HTTPException
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from PIL import Image
+
+MODEL = "jev-1.14.0"
+ENDPOINT = "https://api.typesafe.ai/v1/systemone"
+USD_PER_MILLION_INPUT = 0.042
+
+MAX_SIDE = 1568
+MIN_SIDE = 280
+
+
+def encode_image(image, max_side=MAX_SIDE):
+    """Prepare a screenshot as (format, base64) within Jev's image limits."""
+    im = image.convert("RGB")
+    if max(im.size) > max_side:
+        im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=88)
+    return "jpg", base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def decide_with_vision(image, legal, *, key=None, timeout=25):
+    """Ask Jev to choose among ``legal`` actions by looking at ``image``.
+
+    ``legal`` is a dict ``{action_id: description}``. Returns a receipt dict
+    with ``chosen`` (when legal) and audit fields; ``fallback`` is set on any
+    failure instead of raising.
+    """
+    key = key or os.getenv("TYPESAFE_API_KEY")
+    if not key:
+        raise ValueError("Falta TYPESAFE_API_KEY")
+    fmt, data = encode_image(image)
+    ref = str(uuid.uuid4())
+    body = {
+        "model": MODEL,
+        "state": {"table": ref},
+        "assets": {ref: {"type": "image", "format": fmt, "data_base64": data}},
+        "questions": {
+            "action": {
+                "type": "choice",
+                "instructions": (
+                    "Choose the best action for the hero in this no-limit hold'em "
+                    "table, for chip EV. The screenshot shows the hero's hole cards, "
+                    "the community cards, the pot, the blinds, the stacks and the "
+                    "available action buttons. Choose the legal action with the "
+                    "strongest case."
+                ),
+                "criteria": dict(legal),
+            },
+        },
+    }
+    started = time.monotonic()
+    request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {key}",
+        "TypeSafe-Danger-Zone-Images": "true",
+    })
+    receipt = {"model": MODEL, "request_attempted": True, "fallback": None,
+               "chosen": None, "confidence": None, "input_tokens": 0,
+               "output_tokens": 0, "cost_usd": 0.0}
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.load(response)
+        usage = payload["usage"]
+        receipt["input_tokens"] = usage["input_tokens"]
+        receipt["output_tokens"] = usage["output_tokens"]
+        receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
+        answer = payload["answers"]["action"]
+        chosen = answer["choice"]
+        if chosen not in legal:
+            receipt["fallback"] = "illegal_choice"
+        else:
+            receipt["chosen"] = chosen
+            receipt["confidence"] = answer.get("confidence")
+    except HTTPError as exc:
+        receipt["fallback"] = f"http_{exc.code}"
+        if exc.code == 400:
+            receipt["fallback"] += " (límites de imagen, cabecera o referencia)"
+    except (URLError, OSError, HTTPException) as exc:
+        reason = getattr(exc, "reason", exc)
+        receipt["fallback"] = "timeout" if isinstance(reason, TimeoutError) else "network_error"
+    except (KeyError, TypeError, ValueError):
+        receipt["fallback"] = "invalid_response"
+    receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
+    return receipt
