@@ -35,7 +35,7 @@ def _number(text):
 def parse_table(items):
     """Parse OCR items into a partial view. Missing keys mean "not yet read"."""
     result = {"buttons": [], "hero_cards": []}
-    cards = []  # (x, card) for bottom-region hole cards
+    card_items = []  # (x, [cards in text order]) for bottom-region hole cards
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
@@ -56,13 +56,15 @@ def parse_table(items):
                 low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS)):
             result["buttons"].append({"text": text, "amount": _number(text)})
         if y >= HERO_CARDS_Y_MIN and y < BUTTON_Y_MIN:
-            for card in CARD_RE.findall(text):
-                cards.append((x, card))
+            found = CARD_RE.findall(text)
+            if found:
+                card_items.append((x, found))
     seen = set()
     hero = []
-    for _, card in sorted(cards):
-        if card not in seen:
-            seen.add(card)
-            hero.append(card)
+    for _, found in sorted(card_items):
+        for card in found:
+            if card not in seen:
+                seen.add(card)
+                hero.append(card)
     result["hero_cards"] = hero[:2]
     return result
