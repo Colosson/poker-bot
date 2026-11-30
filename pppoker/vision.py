@@ -31,8 +31,10 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             return path
 
         path = capture("mesa.png")
-        items = scout.ocr(str(path))["items"]
-        legal = legal_actions(items)
+        ocr = scout.ocr(str(path))
+        items = ocr["items"]
+        height = ocr.get("height")
+        legal = legal_actions(items, height=height)
         result = {"acted": False, "chosen": None, "legal": legal}
         if not legal:
             result["reason"] = "not_hero_turn"
@@ -51,11 +53,13 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if control is not None:
             control.check()
         fresh_path = capture("reverifica.png")
-        fresh_items = scout.ocr(str(fresh_path))["items"]
-        if legal_actions(fresh_items) != legal:
+        fresh_ocr = scout.ocr(str(fresh_path))
+        fresh_items = fresh_ocr["items"]
+        fresh_height = fresh_ocr.get("height")
+        if legal_actions(fresh_items, height=fresh_height) != legal:
             result["reason"] = "table_changed"
             return result
-        point = button_points(fresh_items).get(chosen)
+        point = button_points(fresh_items, height=fresh_height).get(chosen)
         if point is None:
             result["reason"] = "no_click_point"
             return result
@@ -84,13 +88,15 @@ def execute_raise(scout, window_id, *, raise_point, size=None, control=None,
         with tempfile.TemporaryDirectory(prefix="pppoker-raise-") as tmp:
             path = Path(tmp) / "panel.png"
             scout.capture(path, window_id=window_id)
-            return scout.ocr(str(path))["items"]
+            ocr = scout.ocr(str(path))
+            return ocr["items"], ocr.get("height")
 
     # The size panel takes a moment to appear; poll briefly for the presets.
     presets = {}
     for _ in range(6):
         time.sleep(wait)
-        presets = size_presets(snapshot())
+        items, height = snapshot()
+        presets = size_presets(items, height=height)
         if presets:
             break
     if not presets:
@@ -110,7 +116,8 @@ def execute_raise(scout, window_id, *, raise_point, size=None, control=None,
     confirm = None
     for _ in range(4):
         time.sleep(wait)
-        pts = button_points(snapshot())
+        items, height = snapshot()
+        pts = button_points(items, height=height)
         confirm = pts.get("raise") or pts.get("bet")
         if confirm:
             break

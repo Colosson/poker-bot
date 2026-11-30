@@ -102,17 +102,23 @@ def _action_id(low):
     return None
 
 
-def legal_actions(items):
+def _button_y_min(height):
+    """Bottom-strip threshold: the action buttons sit in the lowest ~12%."""
+    return BUTTON_Y_MIN if height is None else int(height * 0.88)
+
+
+def legal_actions(items, height=None):
     """Map OCR button items (bottom strip) to ``{action_id: description}``.
 
     The ids are the clickable families the vision model may choose among, so a
     single button such as PPPoker's ``F/C`` stays one family rather than two.
     """
+    y_min = _button_y_min(height)
     legal = {}
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
-        if item.get("y", 0) < BUTTON_Y_MIN:
+        if item.get("y", 0) < y_min:
             continue
         action = _action_id(low)
         if not action or action in legal:
@@ -124,13 +130,14 @@ def legal_actions(items):
     return legal
 
 
-def button_points(items):
+def button_points(items, height=None):
     """Return ``{action_id: (cx, cy)}`` click points for the bottom buttons."""
+    y_min = _button_y_min(height)
     points = {}
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
-        if item.get("y", 0) < BUTTON_Y_MIN:
+        if item.get("y", 0) < y_min:
             continue
         action = _action_id(low)
         if action:
@@ -144,7 +151,7 @@ SIZE_PRESET_RE = re.compile(r"^(\d+(?:\.\d+)?)x$", re.IGNORECASE)
 POT_FRACTION_RE = re.compile(r"^(\d+)/(\d+)$")
 
 
-def size_presets(items):
+def size_presets(items, height=None):
     """Return ``{label: (cx, cy)}`` for the bet/raise size preset buttons.
 
     PPPoker shows two kinds of preset:
@@ -153,11 +160,12 @@ def size_presets(items):
       * pot-fraction presets (``1/3``, ``1/2``, ``2/3``, ``Pot``) when opening
         the betting.
     """
+    y_min = _button_y_min(height)
     presets = {}
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
-        if item.get("y", 0) < BUTTON_Y_MIN:
+        if item.get("y", 0) < y_min:
             continue
         if SIZE_PRESET_RE.match(text) or POT_FRACTION_RE.match(text) or low == "pot":
             cx = item.get("x", 0) + item.get("w", 0) / 2

@@ -72,6 +72,13 @@ class LegalActionsTests(unittest.TestCase):
         legal = legal_actions(items("F/C", y=899))
         self.assertEqual(set(legal), {"fold_to_check"})
 
+    def test_bottom_strip_excludes_avatar_fold_at_fullscreen(self):
+        # At height 1080 a "Fold" text near the avatar (y=869) is not a button;
+        # real buttons live in the bottom ~12% (y >= 950).
+        result = legal_actions([{"text": "Fold", "x": 928, "y": 869, "w": 40, "h": 20, "conf": 1}],
+                               height=1080)
+        self.assertEqual(result, {})
+
     def test_raise_presets(self):
         presets = raise_presets([
             {"text": "2x", "x": 532, "y": 901, "w": 24, "h": 18, "conf": 1},
