@@ -2,7 +2,7 @@
 
 import unittest
 
-from pppoker.parse import parse_table, legal_actions
+from pppoker.parse import parse_table, legal_actions, raise_presets
 
 
 def items(*texts, y=0):
@@ -71,6 +71,15 @@ class LegalActionsTests(unittest.TestCase):
     def test_f_c_is_single_family(self):
         legal = legal_actions(items("F/C", y=899))
         self.assertEqual(set(legal), {"fold_to_check"})
+
+    def test_raise_presets(self):
+        presets = raise_presets([
+            {"text": "2x", "x": 532, "y": 901, "w": 24, "h": 18, "conf": 1},
+            {"text": "2.5x", "x": 620, "y": 899, "w": 42, "h": 20, "conf": 1},
+            {"text": "3x", "x": 723, "y": 901, "w": 24, "h": 18, "conf": 1},
+            {"text": "4x", "x": 818, "y": 901, "w": 26, "h": 15, "conf": 1},
+        ])
+        self.assertEqual(set(presets), {"2", "2.5", "3", "4"})
 
 
 if __name__ == "__main__":

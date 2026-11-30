@@ -15,7 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
-from .parse import button_points, legal_actions
+from .parse import button_points, legal_actions, raise_presets
 from .scout import ScoutError
 
 
@@ -59,9 +59,48 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if point is None:
             result["reason"] = "no_click_point"
             return result
-        scout.click(window_id, int(point[0]), int(point[1]))
-        result.update(acted=True, point=point, window_id=window_id)
+        if chosen in ("bet", "raise"):
+            exec_result = execute_raise(scout, window_id, raise_point=point, control=control)
+            result["acted"] = True
+            result["raise"] = exec_result
+        else:
+            scout.click(window_id, int(point[0]), int(point[1]))
+            result.update(acted=True, point=point, window_id=window_id)
         return result
+
+
+def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None,
+                  wait=0.35):
+    """Click Raise, pick a preset multiplier, and confirm.
+
+    ``raise_point`` is the (x, y) of the Raise/Bet button that opens the panel.
+    Best-effort: if no presets are detected after opening, it stops after the
+    first click and reports ``clicked_raise_only``.
+    """
+    scout.click(window_id, int(raise_point[0]), int(raise_point[1]))
+    time.sleep(wait)
+
+    def snapshot():
+        with tempfile.TemporaryDirectory(prefix="pppoker-raise-") as tmp:
+            path = Path(tmp) / "panel.png"
+            scout.capture(path, window_id=window_id)
+            return scout.ocr(str(path))["items"]
+
+    items = snapshot()
+    presets = raise_presets(items)
+    if not presets:
+        return {"acted": True, "raise": "clicked_raise_only", "presets": {}}
+    chosen = multiplier if multiplier in presets else sorted(presets, key=float)[0]
+    point = presets[chosen]
+    scout.click(window_id, int(point[0]), int(point[1]))
+    time.sleep(wait)
+    if control is not None:
+        control.check()
+    confirm = button_points(snapshot()).get("raise")
+    if confirm:
+        scout.click(window_id, int(confirm[0]), int(confirm[1]))
+    return {"acted": True, "raise": "preset", "multiplier": chosen,
+            "presets": list(presets)}
 
 
 def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,

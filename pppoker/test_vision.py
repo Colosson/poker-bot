@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pppoker.vision import vision_turn, run_vision
+from pppoker.vision import vision_turn, run_vision, execute_raise
 from pppoker.auto import SessionStopped
 
 CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
@@ -90,6 +90,46 @@ class RunVisionTests(unittest.TestCase):
             self.assertIn("session", kinds)
             self.assertIn("decision", kinds)
             self.assertIn("session_end", kinds)
+
+
+class RaiseScout:
+    def __init__(self):
+        self.clicks = []
+        self.ocr_calls = 0
+
+    def capture(self, path, window_id=None):
+        Image.new("RGB", (10, 10), "black").save(path)
+
+    def ocr(self, path):
+        self.ocr_calls += 1
+        if self.ocr_calls == 1:
+            return {"items": [
+                {"text": "2x", "x": 532, "y": 901, "w": 24, "h": 18, "conf": 1},
+                {"text": "3x", "x": 723, "y": 901, "w": 24, "h": 18, "conf": 1},
+                {"text": "Raise", "x": 921, "y": 898, "w": 53, "h": 20, "conf": 1},
+            ]}
+        return {"items": [
+            {"text": "Raise", "x": 921, "y": 898, "w": 53, "h": 20, "conf": 1},
+        ]}
+
+    def click(self, window_id, x, y):
+        self.clicks.append((window_id, int(x), int(y)))
+        return {"click": [x, y]}
+
+
+class ExecuteRaiseTests(unittest.TestCase):
+    def test_clicks_raise_preset_confirm(self):
+        scout = RaiseScout()
+        result = execute_raise(scout, 7, raise_point=(905, 908), multiplier="3", wait=0)
+        self.assertEqual(result["raise"], "preset")
+        self.assertEqual(result["multiplier"], "3")
+        self.assertEqual(scout.clicks,
+                         [(7, 905, 908), (7, 735, 910), (7, 947, 908)])
+
+    def test_falls_back_to_first_preset(self):
+        scout = RaiseScout()
+        result = execute_raise(scout, 7, raise_point=(905, 908), multiplier="5", wait=0)
+        self.assertEqual(result["multiplier"], "2")  # smallest available
 
 
 if __name__ == "__main__":

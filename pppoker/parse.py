@@ -138,3 +138,25 @@ def button_points(items):
             cy = item.get("y", 0) + item.get("h", 0) / 2
             points[action] = (cx, cy)
     return points
+
+
+RAISE_PRESET_RE = re.compile(r"^(\d+(?:\.\d+)?)x$", re.IGNORECASE)
+
+
+def raise_presets(items):
+    """Return ``{multiplier: (cx, cy)}`` for the preset raise-size buttons.
+
+    When the hero taps Raise/Bet, PPPoker shows multiplier presets such as
+    ``2x``, ``2.5x``, ``3x`` and ``4x`` alongside the confirm button.
+    """
+    presets = {}
+    for item in items:
+        text = (item.get("text") or "").strip()
+        if item.get("y", 0) < BUTTON_Y_MIN:
+            continue
+        match = RAISE_PRESET_RE.match(text)
+        if match:
+            cx = item.get("x", 0) + item.get("w", 0) / 2
+            cy = item.get("y", 0) + item.get("h", 0) / 2
+            presets[match.group(1)] = (cx, cy)
+    return presets
