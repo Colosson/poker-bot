@@ -15,7 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
-from .parse import button_points, legal_actions, size_presets
+from .parse import button_points, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
 
@@ -36,8 +36,14 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         height = ocr.get("height")
         legal = legal_actions(items, height=height)
         result = {"acted": False, "chosen": None, "legal": legal}
+        parsed = parse_table(items)
+        result["context"] = {k: parsed[k] for k in ("pot", "to_call", "blinds", "hero_cards") if k in parsed}
         if not legal:
             result["reason"] = "not_hero_turn"
+            return result
+        # Pre-select state: only generic F/C + Check buttons (no specific action).
+        if not (set(legal) & {"fold", "call", "bet", "raise", "allin"}):
+            result["reason"] = "pre_select"
             return result
         with Image.open(path) as im:
             image = im.convert("RGB")

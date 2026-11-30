@@ -195,6 +195,21 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             })
 
 
+def try_sync(journal):
+    """Sync pending events to Dokploy; needs URL and token configured."""
+    url_file = ROOT / "deploy" / ".local" / "ingest-url"
+    token_file = url_file.with_name("ingest-token")
+    try:
+        url = os.getenv("POKER_INGEST_URL") or (url_file.read_text().strip() if url_file.is_file() else "")
+        token = os.getenv("POKER_INGEST_TOKEN") or (token_file.read_text().strip() if token_file.is_file() else "")
+        if url and token:
+            from storage.sync import sync
+            return f"Eventos confirmados en PostgreSQL: {sync(journal, url, token)}"
+    except Exception as exc:  # noqa: BLE001 - best-effort sync
+        return f"Envío pendiente en SQLite: {exc}"
+    return "Eventos guardados en SQLite; configura la URL y el token de ingesta para Dokploy."
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, required=True, help="Perfil JSON del club/mesa")
@@ -226,7 +241,6 @@ def main():
                 run_vision(scout, profile, click=(args.mode == "auto"),
                            window_id=args.window_id, control=control,
                            interval=args.interval, journal=journal, session_id=session_id)
-                return 0
             kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
                           control=control, seed=args.seed, temperature=args.temperature,
                           interval=args.interval, journal=journal, session_id=session_id)
@@ -241,6 +255,7 @@ def main():
     except (ConsentError, ScoutError) as exc:
         print(f"Error: {exc}")
         return 1
+    print(try_sync(journal))
     print(f"Sesión {session_id} registrada en {args.runs}")
     return 0
 

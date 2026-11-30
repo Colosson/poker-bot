@@ -10,6 +10,7 @@ from pppoker.auto import SessionStopped
 
 CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
 FOLD = {"text": "Fold", "x": 550, "y": 899, "w": 42, "h": 20, "conf": 1}
+F_C = {"text": "F/C", "x": 756, "y": 899, "w": 39, "h": 22, "conf": 1}
 TIMER = {"text": "00:15", "x": 700, "y": 758, "w": 30, "h": 13, "conf": 1}
 
 
@@ -43,6 +44,13 @@ class VisionTurnTests(unittest.TestCase):
         scout = FakeScout([])
         result = vision_turn(scout, click=True, decide=fake_decide)
         self.assertEqual(result["reason"], "not_hero_turn")
+        self.assertEqual(scout.clicks, [])
+
+    def test_pre_select_skips_when_only_generic_buttons(self):
+        # F/C + Check with no specific action = PPPoker pre-select state.
+        scout = FakeScout([F_C, CHECK])
+        result = vision_turn(scout, click=True, decide=fake_decide)
+        self.assertEqual(result["reason"], "pre_select")
         self.assertEqual(scout.clicks, [])
 
     def test_advisory_does_not_click(self):
