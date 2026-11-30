@@ -70,7 +70,9 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             result["reason"] = "no_click_point"
             return result
         if chosen in ("bet", "raise"):
-            exec_result = execute_raise(scout, window_id, raise_point=point, control=control)
+            default_size = "2/3" if chosen == "bet" else "3x"
+            exec_result = execute_raise(scout, window_id, raise_point=point,
+                                        control=control, size=default_size)
             result["acted"] = True
             result["raise"] = exec_result
         else:
@@ -112,7 +114,7 @@ def execute_raise(scout, window_id, *, raise_point, size=None, control=None,
         diag_items = [i["text"] for i in scout.ocr(str(diag))["items"]]
         return {"acted": True, "raise": "clicked_raise_only", "presets": {},
                 "diag": str(diag), "diag_items": diag_items}
-    order = ["pot", "2/3", "1/2", "3x", "2.5x", "2x", "4x", "1/3"]
+    order = ["2/3", "1/2", "3x", "2.5x", "pot", "2x", "4x", "1/3"]
     chosen = size if size in presets else next(
         (s for s in order if s in presets), sorted(presets)[0])
     point = presets[chosen]

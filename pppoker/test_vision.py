@@ -195,7 +195,7 @@ class BetPanelTests(unittest.TestCase):
     def test_bet_panel_uses_pot_fraction_and_bet_confirm(self):
         scout = BetPanelScout()
         result = execute_raise(scout, 7, raise_point=(1100, 1024), size=None, wait=0)
-        self.assertEqual(result["size"], "pot")  # default order prefers "pot"
+        self.assertEqual(result["size"], "1/2")  # default order prefers 2/3, then 1/2
         self.assertEqual(len(scout.clicks), 3)
         self.assertEqual(scout.clicks[0], (7, 1100, 1024))  # opened the Bet panel
 
