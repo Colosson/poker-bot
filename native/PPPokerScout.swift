@@ -17,6 +17,7 @@ import Foundation
 import ImageIO
 import ScreenCaptureKit
 import UniformTypeIdentifiers
+import Vision
 
 private typealias Reply = [String: Any]
 
@@ -236,6 +237,34 @@ private func normalize(_ image: CGImage, width: Int, height: Int) throws -> CGIm
                 "screen": [Int(point.x.rounded()), Int(point.y.rounded())]]
     }
 
+    func ocr(_ path: String) throws -> Reply {
+        let url = URL(fileURLWithPath: path)
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+            throw Failure("No se pudo leer la captura para OCR.")
+        }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        request.recognitionLanguages = ["en-US"]
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        try handler.perform([request])
+        let w = image.width, h = image.height
+        var items: [[String: Any]] = []
+        for obs in request.results ?? [] {
+            guard let candidate = obs.topCandidates(1).first else { continue }
+            let box = obs.boundingBox
+            let px = Int((box.origin.x * CGFloat(w)).rounded())
+            let py = Int(((1 - box.origin.y - box.size.height) * CGFloat(h)).rounded())
+            let pw = Int((box.size.width * CGFloat(w)).rounded())
+            let ph = Int((box.size.height * CGFloat(h)).rounded())
+            items.append(["text": candidate.string, "x": px, "y": py,
+                          "w": pw, "h": ph,
+                          "conf": (Double(candidate.confidence) * 1000).rounded() / 1000])
+        }
+        return ["width": w, "height": h, "items": items]
+    }
+
     func handle(_ line: String) async -> Bool {
         do {
             let c = try JSONDecoder().decode(Command.self, from: Data(line.utf8))
@@ -250,6 +279,11 @@ private func normalize(_ image: CGImage, width: Int, height: Int) throws -> CGIm
             case "permissions":
                 result = ["screen_recording": CGPreflightScreenCaptureAccess(),
                           "accessibility": AXIsProcessTrusted()]
+            case "ocr":
+                guard let path = c.path, (path as NSString).isAbsolutePath else {
+                    throw Failure("Se necesita la ruta absoluta de la captura para OCR.")
+                }
+                result = try ocr(path)
             case "capture":
                 guard let path = c.path, (path as NSString).isAbsolutePath else {
                     throw Failure("Se necesita la ruta absoluta de salida del PNG.")
