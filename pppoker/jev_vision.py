@@ -67,10 +67,14 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
                 "type": "choice",
                 "instructions": (
                     "Choose the best action for the hero in this no-limit hold'em "
-                    "table, for chip EV. The screenshot shows the hero's hole cards, "
-                    "the community cards, the pot, the blinds, the stacks and the "
-                    "available action buttons. Choose the legal action with the "
-                    "strongest case."
+                    "table to maximize chip EV. The screenshot shows the hero's hole "
+                    "cards, the community cards, the pot, the blinds, the stacks and "
+                    "the available action buttons. Play an aggressive, value-first "
+                    "strategy: bet or raise with strong made hands and strong draws "
+                    "to build the pot and get called by worse hands. Do not check or "
+                    "call passively when you can bet or raise for value. Reserve "
+                    "checking and folding for weak or speculative hands. Choose the "
+                    "legal action with the strongest case."
                 ),
                 "criteria": dict(legal),
             },
