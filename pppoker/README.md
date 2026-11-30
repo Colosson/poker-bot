@@ -54,6 +54,9 @@ sin `"consented": true` se niega a arrancar. Ejemplo sin activar: [`perfil-ejemp
 # Solo recomienda (la persona hace clic)
 python3 -m pppoker.auto --profile perfil.json --mode advise
 
+# Igual, pero mostrando la recomendación en un overlay flotante sobre PPPoker
+python3 -m pppoker.auto --profile perfil.json --mode advise --overlay
+
 # Hace clic automático (requiere consentimiento + Accesibilidad)
 python3 -m pppoker.auto --profile perfil.json --mode auto --stop-file /tmp/stop.txt
 ```

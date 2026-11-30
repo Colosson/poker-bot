@@ -179,6 +179,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--temperature", type=float, default=0.35)
     parser.add_argument("--interval", type=float, default=1.0, help="Segundos entre capturas")
+    parser.add_argument("--overlay", action="store_true", help="Mostrar la recomendación en un overlay flotante")
     args = parser.parse_args()
     try:
         profile = json.loads(args.profile.read_text())
@@ -187,9 +188,15 @@ def main():
     control = StopControl(args.stop_file) if args.stop_file else None
     try:
         with PPPokerScout() as scout:
-            run(scout, profile, click=(args.mode == "auto"), window_id=args.window_id,
-                control=control, seed=args.seed, temperature=args.temperature,
-                interval=args.interval)
+            kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
+                          control=control, seed=args.seed, temperature=args.temperature,
+                          interval=args.interval)
+            if args.overlay:
+                from .overlay import Overlay, make_advice_callback
+                with Overlay() as overlay:
+                    run(scout, profile, on_advice=make_advice_callback(overlay), **kwargs)
+            else:
+                run(scout, profile, **kwargs)
     except (ConsentError, ScoutError) as exc:
         print(f"Error: {exc}")
         return 1
