@@ -206,6 +206,7 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.35)
     parser.add_argument("--interval", type=float, default=1.0, help="Segundos entre capturas")
     parser.add_argument("--overlay", action="store_true", help="Mostrar la recomendación en un overlay flotante")
+    parser.add_argument("--vision", action="store_true", help="Decidir con Jev por visión en lugar de la política local")
     parser.add_argument("--runs", type=Path, default=ROOT / "runs" / "pppoker.sqlite3",
                         help="Archivo SQLite donde registrar la sesión")
     parser.add_argument("--session-id", type=str, help="UUID único de la sesión")
@@ -220,6 +221,12 @@ def main():
     control = StopControl(args.stop_file) if args.stop_file else None
     try:
         with PPPokerScout() as scout:
+            if args.vision:
+                from .vision import run_vision
+                run_vision(scout, profile, click=(args.mode == "auto"),
+                           window_id=args.window_id, control=control,
+                           interval=args.interval, journal=journal, session_id=session_id)
+                return 0
             kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
                           control=control, seed=args.seed, temperature=args.temperature,
                           interval=args.interval, journal=journal, session_id=session_id)

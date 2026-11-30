@@ -1,0 +1,106 @@
+"""Vision-driven turn and loop for PPPoker.
+
+The loop is: capture → OCR (legal buttons) → Jev vision decides → re-verify →
+click. Advisory mode (click=False) only recommends. Auto mode requires the
+same consented club profile as ``auto.run``.
+"""
+
+import json
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image
+
+from .auto import SessionStopped, StopControl, pick_window, validate_profile
+from .jev_vision import decide_with_vision
+from .parse import button_points, legal_actions
+from .scout import ScoutError
+
+
+def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
+                timeout=25, decide=decide_with_vision):
+    """Capture, OCR, decide with Jev vision, and (optionally) click once."""
+    with tempfile.TemporaryDirectory(prefix="pppoker-vision-") as tmp:
+        tmp = Path(tmp)
+
+        def capture(name):
+            path = tmp / name
+            scout.capture(path, window_id=window_id)
+            return path
+
+        path = capture("mesa.png")
+        items = scout.ocr(str(path))["items"]
+        legal = legal_actions(items)
+        result = {"acted": False, "chosen": None, "legal": legal}
+        if not legal:
+            result["reason"] = "not_hero_turn"
+            return result
+        with Image.open(path) as im:
+            image = im.convert("RGB")
+        receipt = decide(image, legal, key=key, timeout=timeout)
+        result.update(receipt)
+        chosen = receipt.get("chosen")
+        if chosen is None:
+            result["reason"] = "vision_fallback"
+            return result
+        if not click:
+            result["reason"] = "advisory"
+            return result
+        if control is not None:
+            control.check()
+        fresh_path = capture("reverifica.png")
+        fresh_items = scout.ocr(str(fresh_path))["items"]
+        if legal_actions(fresh_items) != legal:
+            result["reason"] = "table_changed"
+            return result
+        point = button_points(fresh_items).get(chosen)
+        if point is None:
+            result["reason"] = "no_click_point"
+            return result
+        scout.click(window_id, int(point[0]), int(point[1]))
+        result.update(acted=True, point=point, window_id=window_id)
+        return result
+
+
+def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
+               key=None, timeout=25, interval=1.0, on_advice=None, journal=None,
+               session_id=None, decide=decide_with_vision):
+    if click:
+        validate_profile(profile)
+        if window_id is None:
+            window_id = pick_window(scout)
+    report = on_advice or (lambda turn: print(json.dumps(turn, ensure_ascii=False), flush=True))
+    if journal is not None and session_id:
+        journal.append(session_id, 0, 0, "session", {
+            "mode": "auto" if click else "advise", "surface": "pppoker-vision",
+            "started_utc": datetime.now(timezone.utc).isoformat(),
+        })
+    last = (0, 0)
+    try:
+        while True:
+            if control is not None:
+                control.check()
+            try:
+                turn = vision_turn(scout, window_id=window_id, click=click,
+                                   control=control, key=key, timeout=timeout,
+                                   decide=decide)
+            except SessionStopped:
+                break
+            except (ScoutError, OSError, ValueError) as exc:
+                turn = {"acted": False, "reason": "scout_error", "error": str(exc)}
+            if journal is not None and session_id and turn.get("chosen") is not None:
+                journal.append(session_id, last[0], last[1], "decision", turn)
+            report(turn)
+            if control is not None:
+                control.wait(interval)
+            else:
+                time.sleep(interval)
+    except SessionStopped:
+        pass
+    finally:
+        if journal is not None and session_id:
+            journal.append(session_id, last[0], last[1], "session_end", {
+                "status": "stopped", "ended_utc": datetime.now(timezone.utc).isoformat(),
+            })

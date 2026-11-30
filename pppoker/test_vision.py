@@ -1,0 +1,96 @@
+"""Tests for the vision turn and loop (fakes; no API call)."""
+
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from pppoker.vision import vision_turn, run_vision
+from pppoker.auto import SessionStopped
+
+CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
+FOLD = {"text": "Fold", "x": 550, "y": 899, "w": 42, "h": 20, "conf": 1}
+
+
+class FakeScout:
+    def __init__(self, items, after=None):
+        self.items = items
+        self.after = after if after is not None else items
+        self.ocr_calls = 0
+        self.clicks = []
+
+    def capture(self, path, window_id=None):
+        Image.new("RGB", (50, 50), "black").save(path)
+
+    def ocr(self, path):
+        items = self.items if self.ocr_calls == 0 else self.after
+        self.ocr_calls += 1
+        return {"items": items}
+
+    def click(self, window_id, x, y):
+        self.clicks.append((window_id, int(x), int(y)))
+        return {"click": [x, y]}
+
+
+def fake_decide(image, legal, **kw):
+    return {"chosen": "check", "confidence": 0.9, "input_tokens": 10,
+            "output_tokens": 2, "cost_usd": 0.0, "latency_ms": 5}
+
+
+class VisionTurnTests(unittest.TestCase):
+    def test_not_hero_turn_when_no_buttons(self):
+        scout = FakeScout([])
+        result = vision_turn(scout, click=True, decide=fake_decide)
+        self.assertEqual(result["reason"], "not_hero_turn")
+        self.assertEqual(scout.clicks, [])
+
+    def test_advisory_does_not_click(self):
+        scout = FakeScout([FOLD, CHECK])
+        result = vision_turn(scout, click=False, decide=fake_decide)
+        self.assertEqual(result["chosen"], "check")
+        self.assertEqual(result["reason"], "advisory")
+        self.assertEqual(scout.clicks, [])
+
+    def test_auto_clicks_chosen_button(self):
+        scout = FakeScout([FOLD, CHECK])
+        result = vision_turn(scout, click=True, window_id=7, decide=fake_decide)
+        self.assertTrue(result["acted"])
+        self.assertEqual(scout.clicks, [(7, 730, 908)])
+
+    def test_refuses_when_table_changed(self):
+        scout = FakeScout([FOLD, CHECK], after=[FOLD])
+        result = vision_turn(scout, click=True, decide=fake_decide)
+        self.assertEqual(result["reason"], "table_changed")
+        self.assertEqual(scout.clicks, [])
+
+
+class RunVisionTests(unittest.TestCase):
+    def test_journals_session_decision_end(self):
+        import tempfile
+        from storage.journal import Journal
+
+        class OnceControl:
+            def __init__(self):
+                self.checks = 0
+
+            def check(self):
+                self.checks += 1
+                if self.checks >= 2:
+                    raise SessionStopped()
+
+            def wait(self, seconds):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Journal(Path(tmp) / "j.sqlite3")
+            run_vision(FakeScout([FOLD, CHECK]), click=False, control=OnceControl(),
+                       decide=fake_decide, journal=journal, session_id="s1",
+                       interval=0, on_advice=lambda turn: None)
+            kinds = {e["kind"] for e in journal.events("s1")}
+            self.assertIn("session", kinds)
+            self.assertIn("decision", kinds)
+            self.assertIn("session_end", kinds)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -70,6 +70,38 @@ def parse_table(items):
     return result
 
 
+DESCRIPTIONS = {
+    "fold": "Fold: release the hand and invest no more.",
+    "fold_to_check": "Fold if facing a bet, otherwise check.",
+    "check": "Check: pass without betting.",
+    "call": "Call: match the current bet.",
+    "bet": "Bet: make a bet.",
+    "raise": "Raise: increase the bet.",
+    "allin": "All-in: bet the entire stack.",
+}
+
+
+def _action_id(low):
+    """Map a normalized button label to its clickable action family."""
+    if low == "fold":
+        return "fold"
+    if low == "f/c":
+        return "fold_to_check"
+    if low == "check":
+        return "check"
+    if low.startswith("call") and not low.startswith("call any"):
+        return "call"
+    if low == "bet":
+        return "bet"
+    if low.startswith("raise"):
+        return "raise"
+    if low in ("all-in", "all in", "allin"):
+        return "allin"
+    if low.startswith("call any"):
+        return "raise"
+    return None
+
+
 def legal_actions(items):
     """Map OCR button items (bottom strip) to ``{action_id: description}``.
 
@@ -82,20 +114,27 @@ def legal_actions(items):
         low = text.lower()
         if item.get("y", 0) < BUTTON_Y_MIN:
             continue
-        if low == "fold":
-            legal["fold"] = "Fold: release the hand and invest no more."
-        elif low == "f/c":
-            legal["fold_to_check"] = "Fold if facing a bet, otherwise check."
-        elif low == "check":
-            legal["check"] = "Check: pass without betting."
-        elif low.startswith("call") and not low.startswith("call any"):
-            legal["call"] = f"Call: match the current bet ({text})."
-        elif low == "bet":
-            legal["bet"] = "Bet: make a bet."
-        elif low.startswith("raise"):
-            legal["raise"] = "Raise: increase the bet."
-        elif low in ("all-in", "all in", "allin"):
-            legal["allin"] = "All-in: bet the entire stack."
-        elif low.startswith("call any"):
-            legal["raise"] = "Raise or call any amount."
+        action = _action_id(low)
+        if not action or action in legal:
+            continue
+        if action == "call":
+            legal[action] = f"Call: match the current bet ({text})."
+        else:
+            legal[action] = DESCRIPTIONS[action]
     return legal
+
+
+def button_points(items):
+    """Return ``{action_id: (cx, cy)}`` click points for the bottom buttons."""
+    points = {}
+    for item in items:
+        text = (item.get("text") or "").strip()
+        low = text.lower()
+        if item.get("y", 0) < BUTTON_Y_MIN:
+            continue
+        action = _action_id(low)
+        if action:
+            cx = item.get("x", 0) + item.get("w", 0) / 2
+            cy = item.get("y", 0) + item.get("h", 0) / 2
+            points[action] = (cx, cy)
+    return points
