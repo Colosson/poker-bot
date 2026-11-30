@@ -31,15 +31,26 @@ class ParseTableTests(unittest.TestCase):
 
     def test_hero_cards_with_ocr_noise(self):
         # Vision occasionally appends a stray letter to the second card.
-        result = parse_table(items("5d 6hi"))
+        result = parse_table(items("5d 6hi", y=822))
         self.assertEqual(result["hero_cards"], ["5d", "6h"])
 
     def test_hero_cards_ten(self):
-        result = parse_table(items("Ah 10d"))
+        result = parse_table(items("Ah 10d", y=822))
         self.assertEqual(result["hero_cards"], ["Ah", "10d"])
 
+    def test_hero_cards_sorted_left_to_right(self):
+        left = {"text": "10s", "x": 587, "y": 822, "w": 0, "h": 0, "conf": 1}
+        right = {"text": "5d", "x": 620, "y": 822, "w": 0, "h": 0, "conf": 1}
+        result = parse_table([left, right])
+        self.assertEqual(result["hero_cards"], ["10s", "5d"])
+
+    def test_bonus_timer_card_is_ignored(self):
+        # The top-right "5d 6h" is a bonus timer, not a hole card.
+        result = parse_table(items("5d 6h", y=110))
+        self.assertEqual(result["hero_cards"], [])
+
     def test_no_false_card_matches(self):
-        result = parse_table(items("199,416", "4,000", "00:01", "pp130", "Lucky. Draw"))
+        result = parse_table(items("199,416", "4,000", "00:01", "pp130", "Lucky. Draw", y=822))
         self.assertEqual(result["hero_cards"], [])
 
 

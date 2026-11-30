@@ -18,6 +18,10 @@ CARD_RE = re.compile(rf"{RANKS}{SUITS}", re.IGNORECASE)
 # "Fold", "All-in"…) appear next to seats as action labels and must be ignored.
 BUTTON_Y_MIN = 850
 
+# The hero's hole cards are the two face-up cards at the bottom. Anything in the
+# header strip (y < 780) — e.g. the bonus-timer "5d 6h" — is not a hole card.
+HERO_CARDS_Y_MIN = 780
+
 # Button labels that do not carry an explicit amount (and are not "Call N").
 PASSIVE_BUTTONS = {"f/c", "fold", "check", "all-in", "all in"}
 FREE_BUTTONS = {"call any", "raise", "raise to", "bet", "allin", "all in"}
@@ -31,10 +35,12 @@ def _number(text):
 def parse_table(items):
     """Parse OCR items into a partial view. Missing keys mean "not yet read"."""
     result = {"buttons": [], "hero_cards": []}
+    cards = []  # (x, card) for bottom-region hole cards
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
         y = item.get("y", 0)
+        x = item.get("x", 0)
         if low.startswith("blinds:"):
             m = re.search(r"([\d,]+)\s*/\s*([\d,]+)\s*ante\s*:\s*([\d,]+)", low)
             if m:
@@ -49,7 +55,14 @@ def parse_table(items):
         elif y >= BUTTON_Y_MIN and (
                 low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS)):
             result["buttons"].append({"text": text, "amount": _number(text)})
-        for card in CARD_RE.findall(text):
-            result["hero_cards"].append(card)
-    result["hero_cards"] = list(dict.fromkeys(result["hero_cards"]))[:2]
+        if y >= HERO_CARDS_Y_MIN and y < BUTTON_Y_MIN:
+            for card in CARD_RE.findall(text):
+                cards.append((x, card))
+    seen = set()
+    hero = []
+    for _, card in sorted(cards):
+        if card not in seen:
+            seen.add(card)
+            hero.append(card)
+    result["hero_cards"] = hero[:2]
     return result
