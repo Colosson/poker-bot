@@ -15,7 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
-from .parse import button_points, legal_actions, size_presets
+from .parse import button_points, is_hero_turn, legal_actions, size_presets
 from .scout import ScoutError
 
 
@@ -34,7 +34,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         items = scout.ocr(str(path))["items"]
         legal = legal_actions(items)
         result = {"acted": False, "chosen": None, "legal": legal}
-        if not legal:
+        if not legal or not is_hero_turn(items):
             result["reason"] = "not_hero_turn"
             return result
         with Image.open(path) as im:
@@ -52,7 +52,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             control.check()
         fresh_path = capture("reverifica.png")
         fresh_items = scout.ocr(str(fresh_path))["items"]
-        if legal_actions(fresh_items) != legal:
+        if legal_actions(fresh_items) != legal or not is_hero_turn(fresh_items):
             result["reason"] = "table_changed"
             return result
         point = button_points(fresh_items).get(chosen)

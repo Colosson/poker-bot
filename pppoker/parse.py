@@ -169,3 +169,21 @@ def size_presets(items):
 def raise_presets(items):
     """Back-compat alias: return only the multiplier presets (labels without x)."""
     return {k.rstrip("x"): v for k, v in size_presets(items).items() if k.endswith("x")}
+
+
+TURN_TIMER_RE = re.compile(r"^\d{1,2}:\d{2}$")
+
+
+def is_hero_turn(items):
+    """True when a turn timer is visible, not just the pre-select buttons.
+
+    PPPoker shows Fold/Check/Call as pre-select buttons before the hero's turn.
+    The turn itself is signalled by a countdown timer (``00:15``) or a ``Delay``
+    (time bank) indicator, so act only when one of those is present.
+    """
+    for item in items:
+        text = (item.get("text") or "").strip()
+        low = text.lower()
+        if TURN_TIMER_RE.match(text) or low.startswith("delay"):
+            return True
+    return False

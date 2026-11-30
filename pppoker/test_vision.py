@@ -10,6 +10,7 @@ from pppoker.auto import SessionStopped
 
 CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
 FOLD = {"text": "Fold", "x": 550, "y": 899, "w": 42, "h": 20, "conf": 1}
+TIMER = {"text": "00:15", "x": 700, "y": 758, "w": 30, "h": 13, "conf": 1}
 
 
 class FakeScout:
@@ -44,21 +45,29 @@ class VisionTurnTests(unittest.TestCase):
         self.assertEqual(result["reason"], "not_hero_turn")
         self.assertEqual(scout.clicks, [])
 
-    def test_advisory_does_not_click(self):
+    def test_not_hero_turn_when_pre_select_without_timer(self):
+        # PPPoker shows Fold/Check as pre-select buttons before the turn;
+        # without a countdown timer the bot must not act.
         scout = FakeScout([FOLD, CHECK])
+        result = vision_turn(scout, click=True, decide=fake_decide)
+        self.assertEqual(result["reason"], "not_hero_turn")
+        self.assertEqual(scout.clicks, [])
+
+    def test_advisory_does_not_click(self):
+        scout = FakeScout([FOLD, CHECK, TIMER])
         result = vision_turn(scout, click=False, decide=fake_decide)
         self.assertEqual(result["chosen"], "check")
         self.assertEqual(result["reason"], "advisory")
         self.assertEqual(scout.clicks, [])
 
     def test_auto_clicks_chosen_button(self):
-        scout = FakeScout([FOLD, CHECK])
+        scout = FakeScout([FOLD, CHECK, TIMER])
         result = vision_turn(scout, click=True, window_id=7, decide=fake_decide)
         self.assertTrue(result["acted"])
         self.assertEqual(scout.clicks, [(7, 730, 908)])
 
     def test_refuses_when_table_changed(self):
-        scout = FakeScout([FOLD, CHECK], after=[FOLD])
+        scout = FakeScout([FOLD, CHECK, TIMER], after=[FOLD])
         result = vision_turn(scout, click=True, decide=fake_decide)
         self.assertEqual(result["reason"], "table_changed")
         self.assertEqual(scout.clicks, [])
@@ -83,7 +92,7 @@ class RunVisionTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             journal = Journal(Path(tmp) / "j.sqlite3")
-            run_vision(FakeScout([FOLD, CHECK]), click=False, control=OnceControl(),
+            run_vision(FakeScout([FOLD, CHECK, TIMER]), click=False, control=OnceControl(),
                        decide=fake_decide, journal=journal, session_id="s1",
                        interval=0, on_advice=lambda turn: None)
             kinds = {e["kind"] for e in journal.events("s1")}
@@ -109,7 +118,7 @@ class RunVisionTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             journal = Journal(Path(tmp) / "j.sqlite3")
-            run_vision(FakeScout([FOLD, CHECK]), click=False, control=TwoControl(),
+            run_vision(FakeScout([FOLD, CHECK, TIMER]), click=False, control=TwoControl(),
                        decide=fake_decide, journal=journal, session_id="s1",
                        interval=0, on_advice=lambda turn: None)
             decisions = [e for e in journal.events("s1") if e["kind"] == "decision"]
