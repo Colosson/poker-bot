@@ -14,6 +14,10 @@ RANKS = r"(?:10|[2-9TJQKA])"
 SUITS = r"[cdhs]"
 CARD_RE = re.compile(rf"{RANKS}{SUITS}", re.IGNORECASE)
 
+# Hero action buttons sit at the bottom of the table; the same words ("Check",
+# "Fold", "All-in"…) appear next to seats as action labels and must be ignored.
+BUTTON_Y_MIN = 850
+
 # Button labels that do not carry an explicit amount (and are not "Call N").
 PASSIVE_BUTTONS = {"f/c", "fold", "check", "all-in", "all in"}
 FREE_BUTTONS = {"call any", "raise", "raise to", "bet", "allin", "all in"}
@@ -30,6 +34,7 @@ def parse_table(items):
     for item in items:
         text = (item.get("text") or "").strip()
         low = text.lower()
+        y = item.get("y", 0)
         if low.startswith("blinds:"):
             m = re.search(r"([\d,]+)\s*/\s*([\d,]+)\s*ante\s*:\s*([\d,]+)", low)
             if m:
@@ -38,10 +43,11 @@ def parse_table(items):
                                     "ante": _number(m.group(3))}
         elif low.startswith("pot:"):
             result["pot"] = _number(text)
-        elif low.startswith("call") and not low.startswith("call any"):
+        elif y >= BUTTON_Y_MIN and low.startswith("call") and not low.startswith("call any"):
             result["to_call"] = _number(text)
             result["buttons"].append({"text": text, "amount": _number(text)})
-        elif low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS):
+        elif y >= BUTTON_Y_MIN and (
+                low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS)):
             result["buttons"].append({"text": text, "amount": _number(text)})
         for card in CARD_RE.findall(text):
             result["hero_cards"].append(card)
