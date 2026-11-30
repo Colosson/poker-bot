@@ -15,7 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
-from .parse import button_points, is_hero_turn, legal_actions, size_presets
+from .parse import button_points, legal_actions, size_presets
 from .scout import ScoutError
 
 
@@ -34,7 +34,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         items = scout.ocr(str(path))["items"]
         legal = legal_actions(items)
         result = {"acted": False, "chosen": None, "legal": legal}
-        if not legal or not is_hero_turn(items):
+        if not legal:
             result["reason"] = "not_hero_turn"
             return result
         with Image.open(path) as im:
@@ -52,7 +52,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             control.check()
         fresh_path = capture("reverifica.png")
         fresh_items = scout.ocr(str(fresh_path))["items"]
-        if legal_actions(fresh_items) != legal or not is_hero_turn(fresh_items):
+        if legal_actions(fresh_items) != legal:
             result["reason"] = "table_changed"
             return result
         point = button_points(fresh_items).get(chosen)
@@ -143,10 +143,18 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
             "started_utc": datetime.now(timezone.utc).isoformat(),
         })
     last = 0
+    cooldown_until = 0.0
+    COOLDOWN = 6.0
     try:
         while True:
             if control is not None:
                 control.check()
+            if time.monotonic() < cooldown_until:
+                if control is not None:
+                    control.wait(interval)
+                else:
+                    time.sleep(interval)
+                continue
             try:
                 turn = vision_turn(scout, window_id=window_id, click=click,
                                    control=control, key=key, timeout=timeout,
@@ -155,6 +163,8 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
                 break
             except (ScoutError, OSError, ValueError) as exc:
                 turn = {"acted": False, "reason": "scout_error", "error": str(exc)}
+            if turn.get("acted"):
+                cooldown_until = time.monotonic() + COOLDOWN
             if journal is not None and session_id and turn.get("chosen") is not None:
                 last += 1
                 journal.append(session_id, 0, last, "decision", turn)

@@ -45,14 +45,6 @@ class VisionTurnTests(unittest.TestCase):
         self.assertEqual(result["reason"], "not_hero_turn")
         self.assertEqual(scout.clicks, [])
 
-    def test_not_hero_turn_when_pre_select_without_timer(self):
-        # PPPoker shows Fold/Check as pre-select buttons before the turn;
-        # without a countdown timer the bot must not act.
-        scout = FakeScout([FOLD, CHECK])
-        result = vision_turn(scout, click=True, decide=fake_decide)
-        self.assertEqual(result["reason"], "not_hero_turn")
-        self.assertEqual(scout.clicks, [])
-
     def test_advisory_does_not_click(self):
         scout = FakeScout([FOLD, CHECK, TIMER])
         result = vision_turn(scout, click=False, decide=fake_decide)
