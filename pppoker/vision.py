@@ -126,14 +126,16 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
     if click:
         validate_profile(profile)
         if window_id is None:
-            for _ in range(60):
+            announced = False
+            while True:
                 try:
                     window_id = pick_window(scout)
                     break
                 except ScoutError:
+                    if not announced:
+                        print("Esperando a que la ventana de PPPoker esté al frente…", flush=True)
+                        announced = True
                     time.sleep(1)
-            else:
-                raise ScoutError("No hay una ventana de PPPoker visible.")
     report = on_advice or (lambda turn: print(json.dumps(turn, ensure_ascii=False), flush=True))
     if journal is not None and session_id:
         journal.append(session_id, 0, 0, "session", {
