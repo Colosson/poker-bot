@@ -97,8 +97,7 @@ def _action_id(low):
         return "raise"
     if low in ("all-in", "all in", "allin"):
         return "allin"
-    if low.startswith("call any"):
-        return "raise"
+    # "Call Any" is a pre-select button, not a clickable action.
     return None
 
 

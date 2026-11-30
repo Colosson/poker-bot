@@ -72,6 +72,10 @@ class LegalActionsTests(unittest.TestCase):
         legal = legal_actions(items("F/C", y=899))
         self.assertEqual(set(legal), {"fold_to_check"})
 
+    def test_call_any_is_not_a_button(self):
+        # "Call Any" is a pre-selector, not a clickable action.
+        self.assertEqual(legal_actions(items("Call Any", y=1021)), {})
+
     def test_bottom_strip_excludes_avatar_fold_at_fullscreen(self):
         # At height 1080 a "Fold" text near the avatar (y=869) is not a button;
         # real buttons live in the bottom ~12% (y >= 950).
