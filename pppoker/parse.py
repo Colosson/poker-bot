@@ -68,3 +68,34 @@ def parse_table(items):
                 hero.append(card)
     result["hero_cards"] = hero[:2]
     return result
+
+
+def legal_actions(items):
+    """Map OCR button items (bottom strip) to ``{action_id: description}``.
+
+    The ids are the clickable families the vision model may choose among, so a
+    single button such as PPPoker's ``F/C`` stays one family rather than two.
+    """
+    legal = {}
+    for item in items:
+        text = (item.get("text") or "").strip()
+        low = text.lower()
+        if item.get("y", 0) < BUTTON_Y_MIN:
+            continue
+        if low == "fold":
+            legal["fold"] = "Fold: release the hand and invest no more."
+        elif low == "f/c":
+            legal["fold_to_check"] = "Fold if facing a bet, otherwise check."
+        elif low == "check":
+            legal["check"] = "Check: pass without betting."
+        elif low.startswith("call") and not low.startswith("call any"):
+            legal["call"] = f"Call: match the current bet ({text})."
+        elif low == "bet":
+            legal["bet"] = "Bet: make a bet."
+        elif low.startswith("raise"):
+            legal["raise"] = "Raise: increase the bet."
+        elif low in ("all-in", "all in", "allin"):
+            legal["allin"] = "All-in: bet the entire stack."
+        elif low.startswith("call any"):
+            legal["raise"] = "Raise or call any amount."
+    return legal

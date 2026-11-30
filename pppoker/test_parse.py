@@ -2,7 +2,7 @@
 
 import unittest
 
-from pppoker.parse import parse_table
+from pppoker.parse import parse_table, legal_actions
 
 
 def items(*texts, y=0):
@@ -52,6 +52,25 @@ class ParseTableTests(unittest.TestCase):
     def test_no_false_card_matches(self):
         result = parse_table(items("199,416", "4,000", "00:01", "pp130", "Lucky. Draw", y=822))
         self.assertEqual(result["hero_cards"], [])
+
+
+class LegalActionsTests(unittest.TestCase):
+    def test_flop_buttons(self):
+        legal = legal_actions(items("Fold", "Check", "Bet", y=899))
+        self.assertEqual(set(legal), {"fold", "check", "bet"})
+
+    def test_call_with_amount(self):
+        legal = legal_actions(items("Fold", "Call 19,950", y=899))
+        self.assertIn("call", legal)
+        self.assertIn("19,950", legal["call"])
+
+    def test_ignores_seat_labels(self):
+        legal = legal_actions(items("Check", "Fold", y=528))
+        self.assertEqual(legal, {})
+
+    def test_f_c_is_single_family(self):
+        legal = legal_actions(items("F/C", y=899))
+        self.assertEqual(set(legal), {"fold_to_check"})
 
 
 if __name__ == "__main__":
