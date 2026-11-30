@@ -48,6 +48,13 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
     """
     key = key or os.getenv("TYPESAFE_API_KEY")
     if not key:
+        try:
+            from credentials import enable_jev
+            enable_jev()
+            key = os.getenv("TYPESAFE_API_KEY")
+        except (PermissionError, OSError):
+            pass
+    if not key:
         raise ValueError("Falta TYPESAFE_API_KEY")
     fmt, data = encode_image(image)
     ref = str(uuid.uuid4())
