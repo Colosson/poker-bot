@@ -59,6 +59,9 @@ class PPPokerScout:
     def frontmost(self):
         return self.request("frontmost")
 
+    def permissions(self):
+        return self.request("permissions")
+
     def capture(self, path, window_id=None):
         fields = {"path": str(Path(path).resolve())}
         if window_id is not None:
@@ -106,11 +109,12 @@ def main():
     parser.add_argument("--list", action="store_true", help="Listar ventanas de PPPoker en pantalla")
     parser.add_argument("--all", action="store_true", help="Incluir todas las ventanas, no solo PPPoker")
     parser.add_argument("--frontmost", action="store_true", help="Indicar si PPPoker está al frente")
+    parser.add_argument("--check", action="store_true", help="Comprobar permisos de Grabación de pantalla y Accesibilidad")
     parser.add_argument("--capture", type=Path, help="Guardar una captura PNG de la ventana")
     parser.add_argument("--window-id", type=int, help="Ventana concreta para la captura")
     args = parser.parse_args()
-    if not any((args.apps, args.list, args.all, args.frontmost, args.capture)):
-        parser.error("Indica una operación: --apps, --list, --frontmost o --capture.")
+    if not any((args.apps, args.list, args.all, args.frontmost, args.check, args.capture)):
+        parser.error("Indica una operación: --apps, --list, --frontmost, --check o --capture.")
     with PPPokerScout() as scout:
         if args.apps:
             print(json.dumps(scout.apps(all=args.all), ensure_ascii=False, indent=2))
@@ -118,6 +122,8 @@ def main():
             print(json.dumps(scout.windows(all=args.all), ensure_ascii=False, indent=2))
         if args.frontmost:
             print(json.dumps(scout.frontmost(), ensure_ascii=False, indent=2))
+        if args.check:
+            print(json.dumps(scout.permissions(), ensure_ascii=False, indent=2))
         if args.capture:
             print(json.dumps(scout.capture(args.capture, args.window_id), ensure_ascii=False, indent=2))
     return 0

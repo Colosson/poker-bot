@@ -247,6 +247,9 @@ private func normalize(_ image: CGImage, width: Int, height: Int) throws -> CGIm
                 result = ["windows": windowRecords(c.all ?? false)]
             case "frontmost":
                 result = frontmost()
+            case "permissions":
+                result = ["screen_recording": CGPreflightScreenCaptureAccess(),
+                          "accessibility": AXIsProcessTrusted()]
             case "capture":
                 guard let path = c.path, (path as NSString).isAbsolutePath else {
                     throw Failure("Se necesita la ruta absoluta de salida del PNG.")

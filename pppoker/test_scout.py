@@ -24,6 +24,13 @@ class ScoutTests(unittest.TestCase):
             self.assertIn("frontmost", info)
             self.assertIsInstance(info["frontmost"], bool)
 
+    def test_permissions_has_flags(self):
+        with PPPokerScout() as scout:
+            info = scout.permissions()
+            for key in ("screen_recording", "accessibility"):
+                self.assertIn(key, info)
+                self.assertIsInstance(info[key], bool)
+
     def test_detect_combines_all(self):
         info = detect()
         for key in ("apps", "windows", "frontmost"):
