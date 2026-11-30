@@ -1,0 +1,49 @@
+"""Turn PPPoker OCR items into the table fields the policies need (first pass).
+
+The Vision OCR in the native scout returns items of ``{text, x, y, w, h, conf}``
+in logical pixel coordinates (top-left origin). This module extracts the fields
+that PPPoker renders as text: blinds, ante, pot, the call amount, the action
+buttons and the hero's hole cards (shown as text such as ``5d 6h``). Board cards
+and per-seat stacks are layered on in ``reader.py`` once the flop/turn/river
+captures are available.
+"""
+
+import re
+
+RANKS = r"(?:10|[2-9TJQKA])"
+SUITS = r"[cdhs]"
+CARD_RE = re.compile(rf"{RANKS}{SUITS}", re.IGNORECASE)
+
+# Button labels that do not carry an explicit amount (and are not "Call N").
+PASSIVE_BUTTONS = {"f/c", "fold", "check", "all-in", "all in"}
+FREE_BUTTONS = {"call any", "raise", "raise to", "bet", "allin", "all in"}
+
+
+def _number(text):
+    digits = re.sub(r"[^0-9]", "", text or "")
+    return int(digits) if digits else None
+
+
+def parse_table(items):
+    """Parse OCR items into a partial view. Missing keys mean "not yet read"."""
+    result = {"buttons": [], "hero_cards": []}
+    for item in items:
+        text = (item.get("text") or "").strip()
+        low = text.lower()
+        if low.startswith("blinds:"):
+            m = re.search(r"([\d,]+)\s*/\s*([\d,]+)\s*ante\s*:\s*([\d,]+)", low)
+            if m:
+                result["blinds"] = {"small": _number(m.group(1)),
+                                    "big": _number(m.group(2)),
+                                    "ante": _number(m.group(3))}
+        elif low.startswith("pot:"):
+            result["pot"] = _number(text)
+        elif low.startswith("call") and not low.startswith("call any"):
+            result["to_call"] = _number(text)
+            result["buttons"].append({"text": text, "amount": _number(text)})
+        elif low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS):
+            result["buttons"].append({"text": text, "amount": _number(text)})
+        for card in CARD_RE.findall(text):
+            result["hero_cards"].append(card)
+    result["hero_cards"] = list(dict.fromkeys(result["hero_cards"]))[:2]
+    return result
