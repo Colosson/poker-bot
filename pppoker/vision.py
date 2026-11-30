@@ -15,7 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
-from .parse import button_points, legal_actions, raise_presets
+from .parse import button_points, legal_actions, size_presets
 from .scout import ScoutError
 
 
@@ -69,13 +69,14 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         return result
 
 
-def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None,
+def execute_raise(scout, window_id, *, raise_point, size=None, control=None,
                   wait=0.35):
-    """Click Raise, pick a preset multiplier, and confirm.
+    """Click Raise/Bet, pick a size preset, and confirm.
 
     ``raise_point`` is the (x, y) of the Raise/Bet button that opens the panel.
-    Best-effort: if no presets are detected after opening, it stops after the
-    first click and reports ``clicked_raise_only``.
+    ``size`` is an optional preset label such as ``"2/3"`` or ``"3x"``; when
+    omitted a sensible default is chosen. Reports ``clicked_raise_only`` when
+    no preset is detected after opening.
     """
     scout.click(window_id, int(raise_point[0]), int(raise_point[1]))
 
@@ -89,7 +90,7 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
     presets = {}
     for _ in range(6):
         time.sleep(wait)
-        presets = raise_presets(snapshot())
+        presets = size_presets(snapshot())
         if presets:
             break
     if not presets:
@@ -99,7 +100,9 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
         diag_items = [i["text"] for i in scout.ocr(str(diag))["items"]]
         return {"acted": True, "raise": "clicked_raise_only", "presets": {},
                 "diag": str(diag), "diag_items": diag_items}
-    chosen = multiplier if multiplier in presets else sorted(presets, key=float)[0]
+    order = ["pot", "2/3", "1/2", "3x", "2.5x", "2x", "4x", "1/3"]
+    chosen = size if size in presets else next(
+        (s for s in order if s in presets), sorted(presets)[0])
     point = presets[chosen]
     scout.click(window_id, int(point[0]), int(point[1]))
     if control is not None:
@@ -107,12 +110,13 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
     confirm = None
     for _ in range(4):
         time.sleep(wait)
-        confirm = button_points(snapshot()).get("raise")
+        pts = button_points(snapshot())
+        confirm = pts.get("raise") or pts.get("bet")
         if confirm:
             break
     if confirm:
         scout.click(window_id, int(confirm[0]), int(confirm[1]))
-    return {"acted": True, "raise": "preset", "multiplier": chosen,
+    return {"acted": True, "raise": "preset", "size": chosen,
             "presets": list(presets)}
 
 

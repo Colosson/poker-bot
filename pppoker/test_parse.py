@@ -2,7 +2,7 @@
 
 import unittest
 
-from pppoker.parse import parse_table, legal_actions, raise_presets
+from pppoker.parse import parse_table, legal_actions, raise_presets, size_presets
 
 
 def items(*texts, y=0):
@@ -80,6 +80,15 @@ class LegalActionsTests(unittest.TestCase):
             {"text": "4x", "x": 818, "y": 901, "w": 26, "h": 15, "conf": 1},
         ])
         self.assertEqual(set(presets), {"2", "2.5", "3", "4"})
+
+    def test_size_presets_pot_fractions(self):
+        presets = size_presets([
+            {"text": "1/3", "x": 1401, "y": 2048, "w": 78, "h": 45, "conf": 1},
+            {"text": "1/2", "x": 1613, "y": 2048, "w": 84, "h": 45, "conf": 1},
+            {"text": "2/3", "x": 1836, "y": 2048, "w": 78, "h": 45, "conf": 1},
+            {"text": "Pot", "x": 2054, "y": 2048, "w": 78, "h": 45, "conf": 1},
+        ])
+        self.assertEqual(set(presets), {"1/3", "1/2", "2/3", "pot"})
 
 
 if __name__ == "__main__":

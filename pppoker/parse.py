@@ -140,23 +140,32 @@ def button_points(items):
     return points
 
 
-RAISE_PRESET_RE = re.compile(r"^(\d+(?:\.\d+)?)x$", re.IGNORECASE)
+SIZE_PRESET_RE = re.compile(r"^(\d+(?:\.\d+)?)x$", re.IGNORECASE)
+POT_FRACTION_RE = re.compile(r"^(\d+)/(\d+)$")
 
 
-def raise_presets(items):
-    """Return ``{multiplier: (cx, cy)}`` for the preset raise-size buttons.
+def size_presets(items):
+    """Return ``{label: (cx, cy)}`` for the bet/raise size preset buttons.
 
-    When the hero taps Raise/Bet, PPPoker shows multiplier presets such as
-    ``2x``, ``2.5x``, ``3x`` and ``4x`` alongside the confirm button.
+    PPPoker shows two kinds of preset:
+      * multiplier presets (``2x``, ``2.5x``, ``3x``, ``4x``) when raising
+        into an existing bet, and
+      * pot-fraction presets (``1/3``, ``1/2``, ``2/3``, ``Pot``) when opening
+        the betting.
     """
     presets = {}
     for item in items:
         text = (item.get("text") or "").strip()
+        low = text.lower()
         if item.get("y", 0) < BUTTON_Y_MIN:
             continue
-        match = RAISE_PRESET_RE.match(text)
-        if match:
+        if SIZE_PRESET_RE.match(text) or POT_FRACTION_RE.match(text) or low == "pot":
             cx = item.get("x", 0) + item.get("w", 0) / 2
             cy = item.get("y", 0) + item.get("h", 0) / 2
-            presets[match.group(1)] = (cx, cy)
+            presets[low] = (cx, cy)
     return presets
+
+
+def raise_presets(items):
+    """Back-compat alias: return only the multiplier presets (labels without x)."""
+    return {k.rstrip("x"): v for k, v in size_presets(items).items() if k.endswith("x")}

@@ -144,16 +144,51 @@ class RaiseScout:
 class ExecuteRaiseTests(unittest.TestCase):
     def test_clicks_raise_preset_confirm(self):
         scout = RaiseScout()
-        result = execute_raise(scout, 7, raise_point=(905, 908), multiplier="3", wait=0)
+        result = execute_raise(scout, 7, raise_point=(905, 908), size="3x", wait=0)
         self.assertEqual(result["raise"], "preset")
-        self.assertEqual(result["multiplier"], "3")
+        self.assertEqual(result["size"], "3x")
         self.assertEqual(scout.clicks,
                          [(7, 905, 908), (7, 735, 910), (7, 947, 908)])
 
-    def test_falls_back_to_first_preset(self):
+    def test_uses_default_order_when_size_unknown(self):
         scout = RaiseScout()
-        result = execute_raise(scout, 7, raise_point=(905, 908), multiplier="5", wait=0)
-        self.assertEqual(result["multiplier"], "2")  # smallest available
+        result = execute_raise(scout, 7, raise_point=(905, 908), size="5", wait=0)
+        self.assertEqual(result["size"], "3x")  # first available in default order
+
+
+class BetPanelScout:
+    def __init__(self):
+        self.clicks = []
+        self.ocr_calls = 0
+
+    def capture(self, path, window_id=None):
+        Image.new("RGB", (10, 10), "black").save(path)
+
+    def ocr(self, path):
+        self.ocr_calls += 1
+        if self.ocr_calls == 1:
+            return {"items": [
+                {"text": "1/3", "x": 700, "y": 1024, "w": 39, "h": 22, "conf": 1},
+                {"text": "1/2", "x": 806, "y": 1024, "w": 42, "h": 22, "conf": 1},
+                {"text": "Pot", "x": 1027, "y": 1024, "w": 39, "h": 22, "conf": 1},
+                {"text": "Bet", "x": 1158, "y": 1024, "w": 42, "h": 20, "conf": 1},
+            ]}
+        return {"items": [
+            {"text": "Bet", "x": 1158, "y": 1024, "w": 42, "h": 20, "conf": 1},
+        ]}
+
+    def click(self, window_id, x, y):
+        self.clicks.append((window_id, int(x), int(y)))
+        return {"click": [x, y]}
+
+
+class BetPanelTests(unittest.TestCase):
+    def test_bet_panel_uses_pot_fraction_and_bet_confirm(self):
+        scout = BetPanelScout()
+        result = execute_raise(scout, 7, raise_point=(1100, 1024), size=None, wait=0)
+        self.assertEqual(result["size"], "pot")  # default order prefers "pot"
+        self.assertEqual(len(scout.clicks), 3)
+        self.assertEqual(scout.clicks[0], (7, 1100, 1024))  # opened the Bet panel
 
 
 if __name__ == "__main__":
