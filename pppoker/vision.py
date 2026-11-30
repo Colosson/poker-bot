@@ -93,7 +93,12 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
         if presets:
             break
     if not presets:
-        return {"acted": True, "raise": "clicked_raise_only", "presets": {}}
+        # Diagnostic: what does the main window show right after Raise/Bet?
+        diag = Path(tempfile.gettempdir()) / "raise-diag.png"
+        scout.capture(diag, window_id=window_id)
+        diag_items = [i["text"] for i in scout.ocr(str(diag))["items"]]
+        return {"acted": True, "raise": "clicked_raise_only", "presets": {},
+                "diag": str(diag), "diag_items": diag_items}
     chosen = multiplier if multiplier in presets else sorted(presets, key=float)[0]
     point = presets[chosen]
     scout.click(window_id, int(point[0]), int(point[1]))
