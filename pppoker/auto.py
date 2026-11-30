@@ -12,10 +12,14 @@ import argparse
 import json
 import os
 import time
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .reader import read_pppoker, pppoker_targets
 from .scout import PPPokerScout, ScoutError
+
+ROOT = Path(__file__).resolve().parents[1]
 
 __all__ = ["ConsentError", "SessionStopped", "StopControl", "validate_profile",
            "same_turn", "action_label", "decide_action", "pick_window",
@@ -125,9 +129,11 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
 
     view = reader(capture_image(), table=profile)
     if view.get("done") or view.get("actor") != view.get("hero"):
-        return {"acted": False, "reason": "not_hero_turn"}
+        return {"acted": False, "reason": "not_hero_turn",
+                "hand": view.get("hand"), "seq": view.get("seq")}
     chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
-    result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan}
+    result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan,
+              "hand": view.get("hand"), "seq": view.get("seq")}
     if not click:
         result["reason"] = "advisory"
         return result
@@ -148,25 +154,45 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
 
 def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
         temperature=0.35, trials=72, interval=1.0, reader=read_pppoker,
-        decide=decide_action, targets_fn=pppoker_targets, on_advice=None):
+        decide=decide_action, targets_fn=pppoker_targets, on_advice=None,
+        journal=None, session_id=None):
     profile = validate_profile(profile)
     if click and window_id is None:
         window_id = pick_window(scout)
     report = on_advice or (lambda turn: print(json.dumps(turn, ensure_ascii=False), flush=True))
-    while True:
-        if control is not None:
-            control.check()
-        try:
-            turn = play_turn(scout, profile, click=click, window_id=window_id, control=control,
-                             seed=seed, temperature=temperature, trials=trials,
-                             reader=reader, decide=decide, targets_fn=targets_fn)
-        except SessionStopped:
-            break
-        report(turn)
-        if control is not None:
-            control.wait(interval)
-        else:
-            time.sleep(interval)
+    if journal is not None and session_id:
+        journal.append(session_id, 0, 0, "session", {
+            "club_id": profile["club_id"], "mode": "auto" if click else "advise",
+            "temperature": temperature, "surface": "pppoker",
+            "started_utc": datetime.now(timezone.utc).isoformat(),
+        })
+    last = (0, 0)
+    try:
+        while True:
+            if control is not None:
+                control.check()
+            try:
+                turn = play_turn(scout, profile, click=click, window_id=window_id, control=control,
+                                 seed=seed, temperature=temperature, trials=trials,
+                                 reader=reader, decide=decide, targets_fn=targets_fn)
+            except SessionStopped:
+                break
+            if journal is not None and session_id and turn.get("chosen") is not None:
+                hand, seq = int(turn.get("hand") or 0), int(turn.get("seq") or 0)
+                journal.append(session_id, hand, seq, "decision", turn)
+                last = (hand, seq)
+            report(turn)
+            if control is not None:
+                control.wait(interval)
+            else:
+                time.sleep(interval)
+    except SessionStopped:
+        pass
+    finally:
+        if journal is not None and session_id:
+            journal.append(session_id, last[0], last[1], "session_end", {
+                "status": "stopped", "ended_utc": datetime.now(timezone.utc).isoformat(),
+            })
 
 
 def main():
@@ -180,17 +206,23 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.35)
     parser.add_argument("--interval", type=float, default=1.0, help="Segundos entre capturas")
     parser.add_argument("--overlay", action="store_true", help="Mostrar la recomendación en un overlay flotante")
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs" / "pppoker.sqlite3",
+                        help="Archivo SQLite donde registrar la sesión")
+    parser.add_argument("--session-id", type=str, help="UUID único de la sesión")
     args = parser.parse_args()
     try:
         profile = json.loads(args.profile.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         parser.exit(1, f"No se pudo leer el perfil: {exc}\n")
+    from storage.journal import Journal
+    session_id = args.session_id or datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6]
+    journal = Journal(args.runs)
     control = StopControl(args.stop_file) if args.stop_file else None
     try:
         with PPPokerScout() as scout:
             kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
                           control=control, seed=args.seed, temperature=args.temperature,
-                          interval=args.interval)
+                          interval=args.interval, journal=journal, session_id=session_id)
             if args.overlay:
                 from .overlay import Overlay, make_advice_callback
                 with Overlay() as overlay:
@@ -200,6 +232,7 @@ def main():
     except (ConsentError, ScoutError) as exc:
         print(f"Error: {exc}")
         return 1
+    print(f"Sesión {session_id} registrada en {args.runs}")
     return 0
 
 

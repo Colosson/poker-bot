@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pppoker.auto import (
     ConsentError, SessionStopped, StopControl, validate_profile, same_turn,
-    action_label, play_turn,
+    action_label, play_turn, run,
 )
 
 from PIL import Image
@@ -149,6 +149,41 @@ class StopControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             control = StopControl(stop_file=Path(tmp) / "stop")
             control.check()  # must not raise
+
+
+class JournalingTests(unittest.TestCase):
+    def test_run_records_session_decision_and_end(self):
+        import tempfile
+        from storage.journal import Journal
+
+        scout = FakeScout()
+        reader = FakeReader([make_view()])
+        targets = {"call": (10, 20)}
+        decide = lambda view, **kw: ("call", {})
+
+        class OnceControl:
+            def __init__(self):
+                self.checks = 0
+
+            def check(self):
+                self.checks += 1
+                if self.checks >= 2:
+                    raise SessionStopped()
+
+            def wait(self, seconds):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Journal(Path(tmp) / "j.sqlite3")
+            run(scout, {"consented": True, "club_id": "c", "targets": targets},
+                click=False, reader=reader, decide=decide,
+                targets_fn=lambda view, table=None: targets,
+                journal=journal, session_id="s1", control=OnceControl(),
+                interval=0, on_advice=lambda turn: None)
+            kinds = {e["kind"] for e in journal.events("s1")}
+            self.assertIn("session", kinds)
+            self.assertIn("decision", kinds)
+            self.assertIn("session_end", kinds)
 
 
 if __name__ == "__main__":

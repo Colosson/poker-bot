@@ -66,6 +66,8 @@ python3 -m pppoker.auto --profile perfil.json --mode auto --stop-file /tmp/stop.
   las capturas). Las acciones con subida se mapean desde `pppoker/reader.py:pppoker_targets`.
 - `--stop-file` (o matar el proceso padre) detiene el bucle en el siguiente punto seguro.
 - Antes de cada clic se vuelve a capturar y leer la mesa; si cambió, no se hace clic.
+- Cada decisión se registra en SQLite (por defecto `runs/pppoker.sqlite3`, configurable con
+  `--runs` y `--session-id`), igual que el simulador; luego se sube con `python3 -m storage.sync`.
 
 El clic automático **solo** está pensado para un club propio con consentimiento de todos los
 presentes. Nunca contra desconocidos.
