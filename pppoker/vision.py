@@ -109,14 +109,21 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
     if click:
         validate_profile(profile)
         if window_id is None:
-            window_id = pick_window(scout)
+            for _ in range(60):
+                try:
+                    window_id = pick_window(scout)
+                    break
+                except ScoutError:
+                    time.sleep(1)
+            else:
+                raise ScoutError("No hay una ventana de PPPoker visible.")
     report = on_advice or (lambda turn: print(json.dumps(turn, ensure_ascii=False), flush=True))
     if journal is not None and session_id:
         journal.append(session_id, 0, 0, "session", {
             "mode": "auto" if click else "advise", "surface": "pppoker-vision",
             "started_utc": datetime.now(timezone.utc).isoformat(),
         })
-    last = (0, 0)
+    last = 0
     try:
         while True:
             if control is not None:
@@ -130,7 +137,8 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
             except (ScoutError, OSError, ValueError) as exc:
                 turn = {"acted": False, "reason": "scout_error", "error": str(exc)}
             if journal is not None and session_id and turn.get("chosen") is not None:
-                journal.append(session_id, last[0], last[1], "decision", turn)
+                last += 1
+                journal.append(session_id, 0, last, "decision", turn)
             report(turn)
             if control is not None:
                 control.wait(interval)
@@ -140,6 +148,6 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
         pass
     finally:
         if journal is not None and session_id:
-            journal.append(session_id, last[0], last[1], "session_end", {
+            journal.append(session_id, 0, last, "session_end", {
                 "status": "stopped", "ended_utc": datetime.now(timezone.utc).isoformat(),
             })

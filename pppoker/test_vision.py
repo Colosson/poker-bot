@@ -91,6 +91,30 @@ class RunVisionTests(unittest.TestCase):
             self.assertIn("decision", kinds)
             self.assertIn("session_end", kinds)
 
+    def test_two_decisions_do_not_conflict(self):
+        import tempfile
+        from storage.journal import Journal
+
+        class TwoControl:
+            def __init__(self):
+                self.checks = 0
+
+            def check(self):
+                self.checks += 1
+                if self.checks >= 3:
+                    raise SessionStopped()
+
+            def wait(self, seconds):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Journal(Path(tmp) / "j.sqlite3")
+            run_vision(FakeScout([FOLD, CHECK]), click=False, control=TwoControl(),
+                       decide=fake_decide, journal=journal, session_id="s1",
+                       interval=0, on_advice=lambda turn: None)
+            decisions = [e for e in journal.events("s1") if e["kind"] == "decision"]
+            self.assertEqual(len(decisions), 2)
+
 
 class RaiseScout:
     def __init__(self):
