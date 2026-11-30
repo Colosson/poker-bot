@@ -236,6 +236,8 @@ def main():
                     run(scout, profile, on_advice=make_advice_callback(overlay), **kwargs)
             else:
                 run(scout, profile, **kwargs)
+    except SessionStopped:
+        return 0
     except (ConsentError, ScoutError) as exc:
         print(f"Error: {exc}")
         return 1

@@ -78,7 +78,6 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
     first click and reports ``clicked_raise_only``.
     """
     scout.click(window_id, int(raise_point[0]), int(raise_point[1]))
-    time.sleep(wait)
 
     def snapshot():
         with tempfile.TemporaryDirectory(prefix="pppoker-raise-") as tmp:
@@ -86,17 +85,26 @@ def execute_raise(scout, window_id, *, raise_point, multiplier="3", control=None
             scout.capture(path, window_id=window_id)
             return scout.ocr(str(path))["items"]
 
-    items = snapshot()
-    presets = raise_presets(items)
+    # The size panel takes a moment to appear; poll briefly for the presets.
+    presets = {}
+    for _ in range(6):
+        time.sleep(wait)
+        presets = raise_presets(snapshot())
+        if presets:
+            break
     if not presets:
         return {"acted": True, "raise": "clicked_raise_only", "presets": {}}
     chosen = multiplier if multiplier in presets else sorted(presets, key=float)[0]
     point = presets[chosen]
     scout.click(window_id, int(point[0]), int(point[1]))
-    time.sleep(wait)
     if control is not None:
         control.check()
-    confirm = button_points(snapshot()).get("raise")
+    confirm = None
+    for _ in range(4):
+        time.sleep(wait)
+        confirm = button_points(snapshot()).get("raise")
+        if confirm:
+            break
     if confirm:
         scout.click(window_id, int(confirm[0]), int(confirm[1]))
     return {"acted": True, "raise": "preset", "multiplier": chosen,
