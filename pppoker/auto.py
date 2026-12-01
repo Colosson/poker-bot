@@ -251,10 +251,12 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 journal.append(session_id, 0, seq_counter, "decision", turn)
                 last = (0, seq_counter)
             report(turn)
+            delay = max(interval, 5.0) if (turn.get("acted")
+                                           or turn.get("reason") == "no_click_point") else interval
             if control is not None:
-                control.wait(interval)
+                control.wait(delay)
             else:
-                time.sleep(interval)
+                time.sleep(delay)
     except SessionStopped:
         pass
     finally:
