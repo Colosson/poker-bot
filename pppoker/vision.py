@@ -52,6 +52,9 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         context = dict(parsed)
         if board:
             context["board"] = board
+        if context.get("to_call") and context.get("pot"):
+            context["call_pot_odds"] = round(
+                context["to_call"] / (context["pot"] + context["to_call"]), 3)
         receipt = decide(image, legal, key=key, timeout=timeout, context=context)
         result.update(receipt)
         chosen = receipt.get("chosen")

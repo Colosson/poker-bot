@@ -94,8 +94,10 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "In multiway pots (three or more opponents) tighten up significantly: "
                     "continue only with strong made hands and strong draws, and fold weak "
                     "hands such as ace-high with no pair to any bet. The `context` field "
-                    "carries OCR-read pot, blinds and call amount; use it to corroborate "
-                    "the screenshot. Choose the legal action with the strongest case."
+                    "carries OCR-read pot, blinds, call amount and `call_pot_odds` (the "
+                    "fraction of the final pot you must put in to call, i.e. the minimum "
+                    "equity a call needs); use it to corroborate the screenshot. Choose "
+                    "the legal action with the strongest case."
                 ),
                 "criteria": dict(legal),
             },
