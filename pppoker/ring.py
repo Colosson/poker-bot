@@ -103,7 +103,7 @@ def read_ring(items, width, height):
             if best_distance is None or distance < best_distance:
                 best_distance = distance
                 action = text.split()[0].lower()
-        seats.setdefault(seat, {"name": name.rstrip("."), "stack": stack,
+        seats.setdefault(seat, {"name": name.rstrip(".").lower(), "stack": stack,
                                 "action": action})
     if len(seats) < 3:
         return None

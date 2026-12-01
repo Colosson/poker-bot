@@ -28,15 +28,15 @@ def merge(session_profiles):
         return
     profiles = {}
     for name, info in load().items():
-        profiles.setdefault(name.rstrip("."), {"hands": 0, "actions": {}})
-        entry = profiles[name.rstrip(".")]
+        profiles.setdefault(name.rstrip(".").lower(), {"hands": 0, "actions": {}})
+        entry = profiles[name.rstrip(".").lower()]
         entry["hands"] += info.get("hands", 0)
         for action, count in (info.get("actions") or {}).items():
             if action.startswith("_"):
                 continue
             entry["actions"][action] = entry["actions"].get(action, 0) + count
     for name, info in session_profiles.items():
-        entry = profiles.setdefault(name.rstrip("."), {"hands": 0, "actions": {}})
+        entry = profiles.setdefault(name.rstrip(".").lower(), {"hands": 0, "actions": {}})
         entry["hands"] = entry.get("hands", 0) + info.get("hands", 0)
         actions = dict(entry.get("actions") or {})
         for action, count in (info.get("actions") or {}).items():
@@ -94,7 +94,7 @@ def lookup(names, min_hands=8):
     store = load()
     out = {}
     for name in names:
-        info = store.get(name.rstrip(".")) or {}
+        info = store.get(name.rstrip(".").lower()) or {}
         hands = info.get("hands", 0)
         if hands < min_hands:
             continue
@@ -104,8 +104,8 @@ def lookup(names, min_hands=8):
         aggressive = sum(actions.get(a, 0) for a in
                          ("raise", "raise to", "bet", "all-in", "allin"))
         vpip, pfr = involved / hands, aggressive / hands
-        out[name.rstrip(".")] = {
-            "name": name.rstrip("."), "hands": hands,
+        out[name.rstrip(".").lower()] = {
+            "name": name.rstrip(".").lower(), "hands": hands,
             "vpip": round(vpip, 3), "pfr": round(pfr, 3),
             "style": classify(vpip, pfr),
         }
