@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ENDPOINT = "https://api.openai.com/v1/chat/completions"
-MODEL = "gpt-4o-mini"
+MODEL = "gpt-6.2-astra"
 
 SYSTEM = (
     "You are a poker coach reviewing a bot's no-limit hold'em decision made from "
@@ -50,7 +50,6 @@ def review_decision(context, legal, chosen, *, key=None, timeout=15):
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": summary},
         ],
-        "temperature": 0.2,
     }
     started = time.monotonic()
     request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
