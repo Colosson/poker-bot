@@ -105,8 +105,6 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         else parsed.get("hero_cards") or [])
     cards = _complete_cards(cards)
     assumed = []
-    if len(cards) != 2:
-        raise CalibrationRequired("No se leyeron las dos cartas del héroe.")
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
@@ -121,7 +119,8 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
 
     stack = hero_stack(items, width=width, height=height)
     if not stack:
-        raise CalibrationRequired("No se leyó el stack del héroe.")
+        stack = 100 * big
+        assumed.append("hero_stack")
     pot = int(round(((parsed.get("pot") or 0) + (blinds.get("ante") or 0)) * scale))
     to_call = int(round((parsed.get("to_call") or 0) * scale))
     big_i = int(round(big * scale))
@@ -129,6 +128,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     stack_i = int(round(stack * scale))
 
     legal_map = legal_actions(items, height=height)
+    actor = 0 if legal_map else -1
 
     position = position if position in POSITIONS else "CO"
     button = (n_players - POSITIONS.index(position)) % n_players
@@ -168,11 +168,9 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         assumed.append("position")
 
     legal = _view_legal(legal_map, to_call, pot, stack_i, big_i)
-    if not legal:
-        raise CalibrationRequired("No se reconocieron acciones legales.")
 
     return {
-        "hand": 0, "seq": 0, "done": False, "street": street, "actor": 0,
+        "hand": 0, "seq": 0, "done": False, "street": street, "actor": actor,
         "hero": 0, "button": button, "small_blind": sb_seat,
         "big_blind": bb_seat, "board": board, "buy_in": stack_i,
         "small_blind_amount": small_i, "big_blind_amount": big_i,

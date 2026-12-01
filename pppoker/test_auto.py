@@ -16,6 +16,8 @@ def make_view(**overrides):
         "hand": 1, "seq": 3, "actor": 0, "hero": 0, "street": "flop",
         "done": False, "to_call": 100, "board": ["As", "Kd", "7c"],
         "legal": [{"id": "fold"}, {"id": "call", "amount": 100}, {"id": "raise_to_250"}],
+        "seats": [{"seat": 0, "stack": 1000, "bet": 0, "committed": 0,
+                   "status": "active", "cards": ["Qs", "Qd"]}],
         "window_id": 7,
     }
     view.update(overrides)

@@ -163,6 +163,11 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn",
                 "hand": view.get("hand"), "seq": view.get("seq")}
+    hero_cards = next(s for s in view["seats"] if s["seat"] == view["hero"]).get("cards", [])
+    if len(hero_cards) != 2:
+        return {"acted": False, "reason": "incomplete_reading",
+                "detail": "cartas del héroe incompletas",
+                "hand": view.get("hand"), "seq": view.get("seq")}
     chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
     result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan,
               "hand": view.get("hand"), "seq": view.get("seq")}
