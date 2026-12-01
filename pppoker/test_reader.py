@@ -4,7 +4,7 @@ import unittest
 
 from PIL import Image
 
-from pppoker.reader import CalibrationRequired, read_pppoker
+from pppoker.reader import CalibrationRequired, _merge_board, read_pppoker
 
 ITEMS = [
     {"text": "Blinds: 0.04/0.08", "x": 963, "y": 541, "w": 100, "h": 17, "conf": 1},
@@ -16,6 +16,19 @@ ITEMS = [
 ]
 
 IMAGE = Image.new("RGB", (1920, 1080), "black")
+
+
+class MergeBoardTests(unittest.TestCase):
+    def test_union_completes_flop(self):
+        first = [{"rank": "5", "x": 781, "y": 419}, {"rank": "8", "x": 929, "y": 419}]
+        zoomed = [{"rank": "7", "x": 868, "y": 430}]
+        merged = _merge_board(first, zoomed)
+        self.assertEqual([c["rank"] for c in merged], ["5", "7", "8"])
+
+    def test_no_duplicates(self):
+        first = [{"rank": "5", "x": 781, "y": 419}]
+        zoomed = [{"rank": "5", "x": 783, "y": 430}]
+        self.assertEqual(len(_merge_board(first, zoomed)), 1)
 
 
 class ReadPppokerTests(unittest.TestCase):

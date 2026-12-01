@@ -124,6 +124,14 @@ def _view_legal(actions_map, to_call, pot, stack, big):
     return out
 
 
+def _merge_board(first, zoomed):
+    """Union of two board reads by horizontal position."""
+    merged = {round(c["x"] / 26): c for c in first}
+    for card in zoomed:
+        merged.setdefault(round(card["x"] / 26), card)
+    return sorted(merged.values(), key=lambda c: c["x"])
+
+
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6):
     """Recognize a PPPoker table capture into a policy-ready view dict.
@@ -166,7 +174,8 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     board_raw = board_cards(image, items, table=table) if image is not None else []
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
-        board_raw = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
+        zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
+        board_raw = _merge_board(board_raw, zoomed)
     board = _board_suited(board_raw[:5])
     if board:
         assumed.append("board_suits")
