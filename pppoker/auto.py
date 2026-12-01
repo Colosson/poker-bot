@@ -409,9 +409,15 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                     continue
                 rivals_seen.add(name)
                 slot = session_profiles.setdefault(name, {"hands": 0, "actions": {}})
-                slot["hands"] += 1
+                # Count hands (not cycles): one hand per distinct hand_no, and
+                # each observed action once per hand.
+                if slot.get("_last_hand") != hand_no:
+                    slot["_last_hand"] = hand_no
+                    slot["hands"] += 1
+                    slot["_seen"] = set()
                 action = rival.get("action")
-                if action:
+                if action and action not in slot["_seen"]:
+                    slot["_seen"].add(action)
                     slot["actions"][action] = slot["actions"].get(action, 0) + 1
             if session_id:
                 _write_live_status(turn, session_id, hand_no, rivals_seen)

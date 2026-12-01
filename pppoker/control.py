@@ -26,6 +26,10 @@ STOP_FILE = Path("/tmp/stop")
 DB = ROOT / "runs" / "pppoker.sqlite3"
 PROFILE = ROOT / "perfil-mi-club.json"
 LOG = ROOT / "runs" / "auto-launcher.log"
+COACH_LOG = ROOT / "runs" / "coach.log"
+VALIDATE_LOG = ROOT / "runs" / "validate.log"
+COACH_JSON = ROOT / "runs" / "coach-proposals.json"
+VERDICTS = ROOT / "runs" / "validaciones" / "veredictos.json"
 
 PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Panel de poker</title>
@@ -50,6 +54,8 @@ PAGE = """<!doctype html>
  <h1>♠ Panel de poker — <span id="state" class="dim">cargando…</span></h1>
  <button id="start" onclick="act('start')">▶ Iniciar bot</button>
  <button id="stop" class="stop" onclick="act('stop')">⏸ Pausar</button>
+ <button class="ghost" onclick="act('coach')">🧠 Coach</button>
+ <button class="ghost" onclick="act('validate')">⚖ Validar propuestas</button>
  <button class="ghost" onclick="act('reset-rivals')">Resetear rivales</button>
 </header>
 <div class="grid">
@@ -58,6 +64,8 @@ PAGE = """<!doctype html>
  <div class="card"><h2>Rivales (acumulado)</h2><div id="rivals">—</div></div>
  <div class="card"><h2>Salud de lectura</h2><div id="health">—</div></div>
  <div class="card"><h2>Log del lanzador</h2><pre id="log" style="white-space:pre-wrap;font-size:12px;color:#8b949e;max-height:180px;overflow:auto">—</pre></div>
+ <div class="card"><h2>Coach</h2><pre id="coach" style="white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:220px;overflow:auto">—</pre></div>
+ <div class="card"><h2>Validador</h2><pre id="verdicts" style="white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:220px;overflow:auto">—</pre></div>
 </div>
 <script>
 async function get(url){const r=await fetch(url);return r.json();}
@@ -82,6 +90,8 @@ async function refresh(){
   const h=s.digest.reading_health||{};
   document.getElementById('health').innerHTML='<table>'+kv(Object.entries(h))+'</table>';
   document.getElementById('log').textContent=s.log||'—';
+  document.getElementById('coach').textContent=s.coach||'—';
+  document.getElementById('verdicts').textContent=s.verdicts||'—';
  }catch(e){document.getElementById('state').textContent='sin conexión';}
 }
 refresh();setInterval(refresh,3000);
@@ -129,8 +139,19 @@ class Handler(BaseHTTPRequestHandler):
                 except (FileNotFoundError, OSError):
                     pass
             digest = build_digest(DB) if DB.exists() else {}
+            coach = ""
+            try:
+                coach = COACH_LOG.read_text()[-1500:]
+            except (FileNotFoundError, OSError):
+                pass
+            verdicts = ""
+            try:
+                verdicts = VERDICTS.read_text()[-1500:]
+            except (FileNotFoundError, OSError):
+                pass
             self._json({"running": running, "live": live, "digest": digest,
-                        "rivals": profiles.summaries(), "log": log_tail})
+                        "rivals": profiles.summaries(), "log": log_tail,
+                        "coach": coach, "verdicts": verdicts})
             return
         self._json({"error": "not found"}, 404)
 
@@ -161,6 +182,21 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/api/reset-rivals":
             profiles.reset()
+            self._json({"ok": True})
+            return
+        if self.path == "/api/coach":
+            offline = "--offline" if not (Path.home() / ".config" / "poker-practica" /
+                                          "openai.key").is_file() else ""
+            command = [sys.executable, "-m", "pppoker.coach"] + ([offline] if offline else [])
+            with open(COACH_LOG, "w") as log:
+                subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            self._json({"ok": True})
+            return
+        if self.path == "/api/validate":
+            command = [sys.executable, "-m", "experiments.validate_knob",
+                       "--blocks", "256", "--workers", "3"]
+            with open(VALIDATE_LOG, "w") as log:
+                subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             self._json({"ok": True})
             return
         self._json({"error": "not found"}, 404)

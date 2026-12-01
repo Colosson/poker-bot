@@ -15,6 +15,8 @@ STORE = ROOT / "runs" / "rival-profiles.json"
 def load():
     try:
         data = json.loads(STORE.read_text())
+        if data.get("version") != 2:
+            return {}  # la v1 contaba ciclos, no manos: se descarta
         return data.get("profiles", {})
     except (FileNotFoundError, ValueError):
         return {}
@@ -30,15 +32,20 @@ def merge(session_profiles):
         entry = profiles[name.rstrip(".")]
         entry["hands"] += info.get("hands", 0)
         for action, count in (info.get("actions") or {}).items():
+            if action.startswith("_"):
+                continue
             entry["actions"][action] = entry["actions"].get(action, 0) + count
     for name, info in session_profiles.items():
         entry = profiles.setdefault(name.rstrip("."), {"hands": 0, "actions": {}})
         entry["hands"] = entry.get("hands", 0) + info.get("hands", 0)
         actions = dict(entry.get("actions") or {})
         for action, count in (info.get("actions") or {}).items():
+            if action.startswith("_"):
+                continue
             actions[action] = actions.get(action, 0) + count
         entry["actions"] = actions
-    STORE.write_text(json.dumps({"profiles": profiles}, ensure_ascii=False, indent=2))
+    STORE.write_text(json.dumps({"version": 2, "profiles": profiles},
+                                ensure_ascii=False, indent=2))
 
 
 def reset():
