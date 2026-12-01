@@ -32,22 +32,24 @@ def _normalize(text):
     return out
 
 
-def read_hero_cards(image, scout, *, upscale=6):
+def read_hero_cards(image, scout, *, upscale=6, with_positions=False):
     """Return up to two card codes (e.g. ``['T', 'Ts']``) from the hero area.
 
     ``scout`` is a PPPokerScout used to OCR the upscaled crop. Returns an empty
-    list when the cards cannot be read.
+    list when the cards cannot be read. With ``with_positions``, returns
+    ``(codes, [(x, y), ...])`` in image coordinates.
     """
     w, h = image.size
     x0, y0, x1, y1 = HERO_CARDS_BOX
-    crop = image.crop((int(w * x0), int(h * y0), int(w * x1), int(h * y1)))
+    cx0, cy0 = int(w * x0), int(h * y0)
+    crop = image.crop((cx0, cy0, int(w * x1), int(h * y1)))
     crop = crop.resize((crop.width * upscale, crop.height * upscale),
                        Image.Resampling.LANCZOS)
     with tempfile.TemporaryDirectory(prefix="pppoker-cards-") as tmp:
         path = Path(tmp) / "cards.png"
         crop.save(path)
         items = scout.ocr(str(path))["items"]
-    cards = []
+    cards, positions = [], []
     for item in items:
         text = _normalize((item.get("text") or "").strip())
         if _RANK_ONLY_RE.match(text):
@@ -59,6 +61,15 @@ def read_hero_cards(image, scout, *, upscale=6):
         if card not in seen:
             seen.add(card)
             out.append(card)
+    if with_positions:
+        for item in items:
+            text = _normalize((item.get("text") or "").strip())
+            if not (_RANK_ONLY_RE.match(text) or _CARD_RE.search(text)):
+                continue
+            x = cx0 + (item.get("x", 0) + item.get("w", 0) / 2) / upscale
+            y = cy0 + (item.get("y", 0) + item.get("h", 0) / 2) / upscale
+            positions.append((x, y))
+        return out[:2], positions[:2]
     return out[:2]
 
 

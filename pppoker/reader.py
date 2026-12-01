@@ -163,15 +163,17 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     small = blinds.get("small") or big / 2
     scale = _scale_factor(big)
 
-    cards = list(hero_cards) if hero_cards is not None else (
-        read_hero_cards(image, scout) if scout is not None and image is not None
-        else parsed.get("hero_cards") or [])
+    hero_positions = []
+    if hero_cards is None and scout is not None and image is not None:
+        cards, hero_positions = read_hero_cards(image, scout, with_positions=True)
+    else:
+        cards = list(hero_cards) if hero_cards is not None else []
     cards = _complete_cards(cards)
     assumed = ["blinds"] if assumed_blinds else []
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
-    board_raw = board_cards(image, items, table=table) if image is not None else []
+    board_raw = board_cards(image, items, table=table, exclude=hero_positions) if image is not None else []
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
         zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
