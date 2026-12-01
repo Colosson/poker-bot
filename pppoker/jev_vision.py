@@ -137,9 +137,10 @@ def read_board(image, *, key=None, timeout=20):
         questions[f"rank_{index}"] = {
             "type": "choice",
             "instructions": (
-                f"What is the rank of the community card number {index + 1} "
-                "(left to right) on the board? Choose none if there is no "
-                f"card at that position."
+                f"The image shows the community cards of a poker board in a "
+                f"horizontal strip, left to right. What is the rank of card "
+                f"number {index + 1}? Choose none if there is no card at that "
+                f"position."
             ),
             "criteria": criteria,
         }
