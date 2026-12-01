@@ -99,7 +99,7 @@ async function refresh(){
   document.getElementById('verdicts').textContent=s.verdicts||'—';
   const hist=(s.history||[]).map(h=>`${h.name}: ${h.from} → ${h.to} (${h.source})`).join('\n');
   document.getElementById('history').innerHTML='<pre style="white-space:pre-wrap;font-size:12px">'+(hist||'—')+'</pre>';
- }catch(e){document.getElementById('state').textContent='sin conexión';}
+ }catch(e){document.getElementById('state').textContent='sin conexión: '+e.message;}
 }
 refresh();setInterval(refresh,3000);
 </script></body></html>"""
