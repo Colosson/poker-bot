@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image
 
 # Fractions of the table image where the hero's two cards sit (bottom-left).
-HERO_CARDS_BOX = (0.35, 0.78, 0.50, 0.90)
+HERO_CARDS_BOX = (0.30, 0.72, 0.55, 0.95)
 
 _RANK = r"(?:10|[2-9TJQKA])"
 _SUIT = r"[cdhs]"
