@@ -45,10 +45,27 @@ class ReadPppokerTests(unittest.TestCase):
         self.assertLess(len(view["seats"][0]["cards"]), 2)
 
     def test_missing_blinds_raises(self):
+        import pppoker.reader as reader_mod
+        reader_mod._blinds_cache.clear()
         items = [i for i in ITEMS if "Blinds" not in i["text"]]
         with self.assertRaises(CalibrationRequired):
             read_pppoker(IMAGE, items=items, width=1920, height=1080,
                          hero_cards=["T", "Ts"])
+
+    def test_blinds_cached_when_header_hidden(self):
+        import pppoker.reader as reader_mod
+        reader_mod._blinds_cache.clear()
+        try:
+            first = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080,
+                                 position="CO", hero_cards=["T", "Ts"])
+            self.assertEqual(first["big_blind_amount"], 8)
+            items2 = [i for i in ITEMS if "Blinds" not in i["text"]]
+            second = read_pppoker(IMAGE, items=items2, width=1920, height=1080,
+                                  position="CO", hero_cards=["T", "Ts"])
+            self.assertEqual(second["big_blind_amount"], 8)
+            self.assertIn("blinds", second["assumed"])
+        finally:
+            reader_mod._blinds_cache.clear()
 
 
 if __name__ == "__main__":

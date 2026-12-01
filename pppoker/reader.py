@@ -20,6 +20,10 @@ POSITIONS = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
 RANKS = "23456789TJQKA"
 _SUIT_FALLBACK = ("s", "h", "d", "c")
 
+# Last successfully read blinds, reused when the header is not visible in a
+# capture (the blinds do not change within a table session).
+_blinds_cache = {}
+
 
 class CalibrationRequired(NotImplementedError):
     """The PPPoker recognizer has not been calibrated for this table layout."""
@@ -113,8 +117,18 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     parsed = parse_table(items)
     blinds = parsed.get("blinds") or {}
     big = blinds.get("big")
+    if not big and _blinds_cache:
+        big = _blinds_cache["big"]
+        blinds = {"small": _blinds_cache["small"], "big": big,
+                  "ante": _blinds_cache["ante"]}
+        assumed_blinds = True
+    else:
+        assumed_blinds = False
     if not big:
         raise CalibrationRequired("No se leyeron las ciegas de la mesa.")
+    if not assumed_blinds:
+        _blinds_cache.update(small=blinds.get("small") or big / 2,
+                             big=big, ante=blinds.get("ante") or 0)
     small = blinds.get("small") or big / 2
     scale = _scale_factor(big)
 
@@ -122,7 +136,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         read_hero_cards(image, scout) if scout is not None and image is not None
         else parsed.get("hero_cards") or [])
     cards = _complete_cards(cards)
-    assumed = []
+    assumed = ["blinds"] if assumed_blinds else []
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
