@@ -6,7 +6,7 @@ structured guidance instead of re-teaching basic poker in the prompt.
 """
 
 from cash_strategy.short_stack import opening_frequency
-from strategy.preflop import lookup
+from strategy.preflop import _rows
 from table.engine import RANKS
 
 POSITIONS = ("BTN", "SB", "BB", "UTG", "HJ", "CO", "BTN/SB")
@@ -34,11 +34,10 @@ def local_preflop(cards, position=None, depth_bb=None):
     if not hc:
         return None
     out = {"hand_class": hc}
-    for opponents in (1, 3):
-        try:
-            out[f"equity_vs_{opponents}"] = round(lookup(hc, opponents), 3)
-        except (KeyError, ValueError):
-            pass
+    row = _rows().get(hc)
+    if row:
+        for opponents in (1, 3):
+            out[f"equity_vs_{opponents}"] = round(row[opponents - 1], 3)
     if position and position in POSITIONS:
         depth = depth_bb if depth_bb and depth_bb > 0 else 100
         out["position"] = position

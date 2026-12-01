@@ -37,6 +37,12 @@ class LocalPreflopTests(unittest.TestCase):
         self.assertIn("open_frequency", out)
         self.assertEqual(out["open_frequency"], 1.0)
 
+    def test_offsuit_equity(self):
+        out = local_preflop(["7", "8"], depth_bb=97)
+        self.assertEqual(out["hand_class"], "87o")
+        self.assertAlmostEqual(out["equity_vs_1"], 0.448, places=2)
+        self.assertAlmostEqual(out["equity_vs_3"], 0.232, places=2)
+
 
 if __name__ == "__main__":
     unittest.main()
