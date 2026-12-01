@@ -1,0 +1,10 @@
+{
+  "club_id": "ejemplo-club",
+  "consented": false,
+  "targets": {
+    "fold": [0, 0],
+    "check": [0, 0],
+    "call": [0, 0],
+    "raise_to_min": [0, 0]
+  }
+}

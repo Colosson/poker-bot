@@ -10,6 +10,7 @@ from pppoker.auto import SessionStopped
 
 CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
 FOLD = {"text": "Fold", "x": 550, "y": 899, "w": 42, "h": 20, "conf": 1}
+CALL = {"text": "Call 0.5", "x": 850, "y": 899, "w": 60, "h": 20, "conf": 1}
 F_C = {"text": "F/C", "x": 756, "y": 899, "w": 39, "h": 22, "conf": 1}
 TIMER = {"text": "00:15", "x": 700, "y": 758, "w": 30, "h": 13, "conf": 1}
 
@@ -78,7 +79,8 @@ class VisionTurnTests(unittest.TestCase):
         self.assertEqual(scout.clicks, [])
 
     def test_review_override_changes_chosen(self):
-        scout = FakeScout([FOLD, CHECK, TIMER])
+        # With a bet to call, fold is legal, so the override can use it.
+        scout = FakeScout([FOLD, CHECK, CALL, TIMER])
 
         def override_review(context, legal, chosen, **kw):
             return {"verdict": "override", "override": "fold", "fallback": None,
@@ -89,6 +91,20 @@ class VisionTurnTests(unittest.TestCase):
         self.assertEqual(result["chosen"], "fold")
         self.assertEqual(result["review_overrode"], "check")
         self.assertEqual(scout.clicks, [(7, 571, 909)])
+
+    def test_no_fold_offered_when_check_is_free(self):
+        # Fold is dominated when checking costs nothing: the models never see it.
+        scout = FakeScout([FOLD, CHECK, TIMER])
+        seen_legal = {}
+
+        def capture_legal(image, legal, **kw):
+            seen_legal.update(legal)
+            return {"chosen": "check", "confidence": 0.9, "input_tokens": 10,
+                    "output_tokens": 2, "cost_usd": 0.0, "latency_ms": 5}
+
+        vision_turn(scout, click=True, decide=capture_legal, review=fake_review)
+        self.assertNotIn("fold", seen_legal)
+        self.assertIn("check", seen_legal)
 
 
 class RunVisionTests(unittest.TestCase):

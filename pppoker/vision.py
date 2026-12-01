@@ -47,14 +47,29 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             result["reason"] = "not_hero_turn"
             return result
         # Only "fold" detected is almost always an OCR miss (the call/all-in
-        # button was not read), so do not act rather than fold blindly.
+        # button was not read), so re-read once instead of acting blind.
         if set(legal) == {"fold"}:
-            result["reason"] = "fold_only_suspect"
-            return result
+            retry_path = capture("releer.png")
+            retry_ocr = scout.ocr(str(retry_path))
+            retry_items = retry_ocr["items"]
+            retry_height = retry_ocr.get("height")
+            retry_legal = legal_actions(retry_items, height=retry_height)
+            if set(retry_legal) != {"fold"}:
+                items, height, legal = retry_items, retry_height, retry_legal
+                parsed = parse_table(items)
+                result["legal"] = legal
+                result["context"] = {k: parsed[k] for k in ("pot", "to_call", "blinds", "hero_cards") if k in parsed}
+            else:
+                result["reason"] = "fold_only_suspect"
+                return result
         # Pre-select state: only generic F/C + Check buttons (no specific action).
         if not (set(legal) & {"fold", "call", "bet", "raise", "allin"}):
             result["reason"] = "pre_select"
             return result
+        # When checking is free, folding is dominated: never offer fold.
+        decision_legal = legal
+        if "check" in legal and not parsed.get("to_call"):
+            decision_legal = {k: v for k, v in legal.items() if k != "fold"}
         with Image.open(path) as im:
             image = im.convert("RGB")
             board = board_cards(image, items)
@@ -94,7 +109,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)
         result["context"] = context
-        receipt = decide(image, legal, key=key, timeout=timeout, context=context)
+        receipt = decide(image, decision_legal, key=key, timeout=timeout, context=context)
         result.update(receipt)
         chosen = receipt.get("chosen")
         if chosen is None:
@@ -105,13 +120,13 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
                               "override": None, "fallback": "disabled"}
         else:
             try:
-                review_receipt = review(context, legal, chosen, timeout=15)
+                review_receipt = review(context, decision_legal, chosen, timeout=15)
             except (ValueError, OSError):
                 review_receipt = {"request_attempted": False, "verdict": None,
                                   "override": None, "fallback": "no_key"}
         result["review"] = review_receipt
         override = review_receipt.get("override")
-        if override and override != chosen:
+        if override and override != chosen and override in decision_legal:
             result["review_overrode"] = chosen
             chosen = override
             result["chosen"] = chosen
