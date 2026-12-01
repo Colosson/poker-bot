@@ -98,7 +98,13 @@ def open_plan(hand, facts, view, depth, limpers, raises, fold_or_check):
     passive = fold_or_check
     if (pos in ("SB","BTN/SB") and "call" in {a["id"] for a in view["legal"]}
             and (hand in SMALL_BLIND_COMPLETE or (freq>0 and hand not in WIDE_VALUE))):
-        passive = "call"
+        # Deep stacks (paso 7): do not complete out of position without the
+        # pot odds; the 10/20 BB calibrated behaviour is untouched.
+        odds = facts["call_pot_odds"]
+        if depth > 30 and odds is not None and facts["equity_vs_random"] < odds:
+            passive = fold_or_check
+        else:
+            passive = "call"
     if not target:
         # A blind posted all-in can leave only a call or fold without any raise in the history.
         odds = facts["call_pot_odds"]
