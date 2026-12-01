@@ -307,10 +307,6 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     actor = 0 if legal_map else -1
 
     position = position if position in POSITIONS else "CO"
-    button = (n_players - POSITIONS.index(position)) % n_players
-    sb_seat = (button + 1) % n_players
-    bb_seat = (button + 2) % n_players
-    hero_blind = small_i if 0 == sb_seat else big_i if 0 == bb_seat else 0
 
     from .ring import read_ring
     ring = read_ring(items, width or 1920, height or 1080)
@@ -319,9 +315,19 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         for seat_index, info in ring.get("seats", {}).items():
             if info.get("stack") is not None:
                 rival_stacks[seat_index] = int(round(info["stack"] * scale))
+        if len(ring.get("seats", {})) >= 2:
+            # The club is short-handed and the roster changes often: use the
+            # real seat count (the engine supports 2-6 seats) instead of the
+            # fixed six-max layout.
+            n_players = min(6, len(ring["seats"]) + 1)
+            assumed.append(f"n_players_{n_players}")
     if position not in POSITIONS and ring and ring.get("position"):
         position = ring["position"]
         assumed.append("position_ring")
+    button = (n_players - POSITIONS.index(position)) % n_players
+    sb_seat = (button + 1) % n_players
+    bb_seat = (button + 2) % n_players
+    hero_blind = small_i if 0 == sb_seat else big_i if 0 == bb_seat else 0
     fallback_stack = max(stack_i, 10 * big_i)
     seats = []
     rivals = []

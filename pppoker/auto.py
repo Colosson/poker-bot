@@ -121,12 +121,11 @@ def decide_action(view, *, seed=0, temperature=0.35, trials=72):
 class PositionReader:
     """Per-hand Jev position read, constrained by the poker rotation.
 
-    The button advances exactly one seat per hand, so within a hand the
-    cached position never changes and a fresh read is accepted only when the
-    hero's cards changed (a new hand). The rotation rule (BTN -> SB -> BB ->
-    UTG -> HJ -> CO) guards against Jev's per-call oscillation, which flipped
-    the position mid-hand and made the engine decide one thing and click
-    another.
+    The button advances one seat per hand while the table composition is the
+    same, so within a hand the cached position never changes and a fresh read
+    is accepted only when the hero's cards changed (a new hand). When the
+    roster changes (a player joins or leaves), the rotation no longer anchors:
+    Jev's fresh read is trusted again to re-sync.
     """
 
     ROTATION = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
@@ -134,11 +133,12 @@ class PositionReader:
     def __init__(self):
         self._position = None
         self._key = None
+        self._table = None
 
     def get(self):
         return self._position
 
-    def update(self, image, cards_key):
+    def update(self, image, cards_key, table_key=None):
         """Refresh when the hand changed; returns the position to use."""
         if not cards_key or cards_key == self._key:
             return self._position
@@ -149,9 +149,13 @@ class PositionReader:
         except (ValueError, OSError):
             receipt = {"fallback": "no_key"}
         read = receipt.get("position")
-        if self._position is None:
-            # Cold start: trust Jev.
-            self._position = read if read in self.ROTATION else None
+        table_changed = bool(table_key) and table_key != self._table
+        self._table = table_key
+        if self._position is None or table_changed or read not in self.ROTATION:
+            # Cold start, roster change or an unreadable answer: re-sync with
+            # whatever Jev says (or hold the last known position on failure).
+            if read in self.ROTATION:
+                self._position = read
         else:
             # The button advances one seat per hand (two if a hand was sat
             # out); anything else Jev returns is vision noise.
@@ -227,9 +231,12 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     if position_reader is not None and len(ctx.get("hero_cards") or []) == 2:
         # The position is read once per hand: when the cards changed (a new
         # hand), refresh it and rebuild the view so the decision uses the
-        # correct seat layout from the first moment.
+        # correct seat layout from the first moment. The roster signature
+        # re-syncs the position when players join or leave.
         cards_key = tuple(sorted(ctx["hero_cards"]))
-        new_position = position_reader.update(image, cards_key)
+        table_key = tuple(sorted((r.get("name") or "").rstrip(".")
+                                 for r in (ctx.get("rivals") or [])))
+        new_position = position_reader.update(image, cards_key, table_key)
         if new_position and new_position != position:
             view = reader(image, table=profile, scout=scout, items=ocr["items"],
                           width=ocr.get("width"), height=ocr.get("height"),

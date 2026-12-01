@@ -240,3 +240,15 @@ class PositionReaderTests(unittest.TestCase):
                         side_effect=lambda image, timeout: {"position": next(answers)}):
             self.assertEqual(reader.update(None, ("As", "Kd")), "SB")
             self.assertEqual(reader.update(None, ("Qs", "Qd")), "UTG")
+
+    def test_roster_change_resyncs_with_vision(self):
+        from unittest import mock
+        from pppoker.auto import PositionReader
+        reader = PositionReader()
+        answers = iter(["SB", "BB"])
+        with mock.patch("pppoker.jev_vision.read_position",
+                        side_effect=lambda image, timeout: {"position": next(answers)}):
+            self.assertEqual(reader.update(None, ("As", "Kd"), ("a", "b")), "SB")
+            # A player left: the rotation no longer anchors, Jev re-syncs
+            # even to a backward seat.
+            self.assertEqual(reader.update(None, ("Qs", "Qd"), ("a",)), "BB")
