@@ -81,7 +81,11 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
                     "unpaired and unsuited unconnected cards. "
                     "Consider stack depth (SPR): with short effective stacks prefer larger "
                     "bets or all-in with strong hands; with deep stacks size up to build a "
-                    "big pot. Avoid over-committing one-pair hands in large pots. Choose "
+                    "big pot. Avoid over-committing one-pair hands in large pots. "
+                    "Do not donk bet: when out of position against the preflop aggressor, "
+                    "prefer checking to let them bet rather than leading out. On the river, "
+                    "fold to bets when you have no pair and no showdown value (air); only "
+                    "call river bets with a made hand or a reasonable bluff-catcher. Choose "
                     "the legal action with the strongest case."
                 ),
                 "criteria": dict(legal),
