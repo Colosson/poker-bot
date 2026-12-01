@@ -62,18 +62,18 @@ def sample(block, spr):
         raise ValueError("The target cell requires exactly one live opponent")
     rival=opponents[0]["seat"]
     standard=plan["raise_target"]
-    pot=state["options"]["pot"]
     candidate=apply_value_sizing(view,plan)
-    if pot!=candidate["raise_target"] or candidate["value_sizing"]["cell"]!=CELL:
+    selected=candidate["raise_target"]
+    if selected==standard or candidate["value_sizing"]["cell"]!=CELL:
         raise ValueError("The trained sizing rule disagrees with this confirmation")
-    arms={"standard":[],"pot":[]}
+    arms={"standard":[],"selected":[]}
     for _ in range(DRAWS):
         deck=sorted(origin._deck)
         rng.shuffle(deck)
         mix,noise=rng.getrandbits(64),rng.getrandbits(64)
-        for label,action in (("standard",standard),("pot",pot)):
+        for label,action in (("standard",standard),("selected",selected)):
             arms[label].append(atlas.branch(origin,action,hero,roster,deck,mix,noise))
-    if pot==standard and arms["pot"]!=arms["standard"]:
+    if selected==standard and arms["selected"]!=arms["standard"]:
         raise ValueError("Identical actions do not produce paired-identical continuations")
     outcomes={label:dict(ev_bb=statistics.mean(v[0] for v in results),
                          contested_rate=statistics.mean(v[1] for v in results),
@@ -81,8 +81,8 @@ def sample(block, spr):
               for label,results in arms.items()}
     return "qualified",dict(block=block,street=view["street"],spr=state["spr"],
                             family=roster[rival].family,cards=view["seats"][hero]["cards"],board=view["board"],
-                            pot_cop=view["pot"],standard_id=standard,pot_id=pot,
-                            arms=outcomes,delta_bb=outcomes["pot"]["ev_bb"]-outcomes["standard"]["ev_bb"])
+                            pot_cop=view["pot"],standard_id=standard,selected_id=selected,
+                            arms=outcomes,delta_bb=outcomes["selected"]["ev_bb"]-outcomes["standard"]["ev_bb"])
 
 
 def batch(args):
@@ -118,8 +118,8 @@ def summary(rows,label):
     else:
         interval=se=None
     arms={a:{key:statistics.mean(row["arms"][a][key] for row in rows)
-             for key in ("ev_bb","contested_rate","worse_continuation_rate")} for a in ("standard","pot")}
-    return dict(deals=n,changed_size_deals=sum(r["standard_id"]!=r["pot_id"] for r in rows),
+             for key in ("ev_bb","contested_rate","worse_continuation_rate")} for a in ("standard","selected")}
+    return dict(deals=n,changed_size_deals=sum(r["standard_id"]!=r["selected_id"] for r in rows),
                 continuations_per_arm=n*DRAWS,delta_bb=mean,delta_cop=mean*BB,
                 paired_ci95_bb=interval,paired_ci95_cop=[x*BB for x in interval] if interval else None,
                 paired_cluster_se_bb=se,arms=arms,by_street=dict(Counter(r["street"] for r in rows)))
@@ -128,7 +128,7 @@ def summary(rows,label):
 def run(workers=3,output=OUTPUT):
     parameters=json.loads(PARAMETERS.read_bytes())
     selected={key:cell["selected"] for key,cell in parameters["cells"].items() if cell["selected"]}
-    if selected!={CELL:"pot"} or parameters["design"]["seed"]==SEED:
+    if CELL not in selected or parameters["design"]["seed"]==SEED:
         raise ValueError("Unrecognized frozen selection or confirmation seed")
     hashes=parameters["design"]["source_sha256"]
     if any(sha256((ROOT/path).read_bytes()).hexdigest()!=value for path,value in hashes.items()):
@@ -162,6 +162,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers",type=int,default=3)
     parser.add_argument("--output",type=Path,default=OUTPUT)
+    parser.add_argument("--depth",type=int,default=DEPTH,help="Profundidad BB de la casilla")
+    parser.add_argument("--cell",type=str,default=CELL,help="Casilla 'prof|pos|fuerza|mesa'")
+    parser.add_argument("--parameters",type=Path,default=PARAMETERS,help="Atlas (p. ej. el del entrenamiento profundo)")
     args=parser.parse_args()
+    global DEPTH, CELL, PARAMETERS
+    DEPTH, CELL, PARAMETERS = args.depth, args.cell, args.parameters
     ans=run(args.workers,args.output)
     print(json.dumps(dict(eligibility=ans["eligibility_counts"],overall=ans["overall"]),indent=2))

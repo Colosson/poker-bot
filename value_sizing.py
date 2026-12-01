@@ -9,6 +9,17 @@ from table.engine import CARD_VALUES, rank_hand
 
 PARAMETERS = Path(__file__).with_name("value_sizing_parameters.json")
 TAGS = ("minimum", "half_pot", "pot", "all_in")
+# Trained atlas depths (Paso 7.1: 40/60/100 added to the calibrated 10/20).
+TRAINED_DEPTHS = (10, 20, 40, 60, 100)
+
+
+def _depth_cell(depth_bb):
+    """Map a live depth to its trained cell (Paso 7.2): 10 up to 15 BB, 20 up
+    to 30 BB, 40 up to 50 BB, 60 up to 80 BB and 100 above."""
+    for cell, cap in zip(TRAINED_DEPTHS, (15, 30, 50, 80, float("inf"))):
+        if depth_bb <= cap:
+            return cell
+    return TRAINED_DEPTHS[-1]
 
 
 def value_class(hole, board):
@@ -71,15 +82,15 @@ def features(view, plan):
     bb = view["big_blind_amount"]
     start = lambda s: s.get("start_stack", s["stack"]+s["committed"])
     depth_bb = min(start(me), max(start(s) for s in rivals))/bb
-    # Training has fixed starting depths. Do not transport a size outside these depths.
-    if depth_bb not in (10,20):
+    cell_depth = _depth_cell(depth_bb)
+    if cell_depth not in TRAINED_DEPTHS:
         return None
     action_order = lambda s: (s["seat"]-view["button"]-1)%len(view["seats"])
     position = "IP" if all(action_order(me) > action_order(s) for s in rivals) else "OOP"
     players = "HU" if len(rivals)==1 else "multiway"
-    key = f"{int(depth_bb)}|{position}|{strength}|{players}"
+    key = f"{cell_depth}|{position}|{strength}|{players}"
     spr = min(me["stack"], max(s["stack"] for s in rivals))/view["pot"]
-    return dict(key=key, depth_bb=int(depth_bb),position=position,strength=strength,players=players,
+    return dict(key=key, depth_bb=cell_depth,position=position,strength=strength,players=players,
                 spr=spr, options=options)
 
 

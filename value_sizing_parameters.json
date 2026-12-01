@@ -5,9 +5,8 @@
     "blocks_per_depth": 16384,
     "draws_per_spot": 6,
     "depths_bb": [
-      40,
-      60,
-      100
+      10,
+      20
     ],
     "minimum_independent_spots": 16,
     "minimum_changed_spots": 10,
@@ -24,172 +23,116 @@
     }
   },
   "cells": {
-    "40|IP|top_pair_overpair|HU": {
+    "10|IP|top_pair_overpair|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.19444444444444445,
+        4.5
       ]
     },
-    "40|IP|top_pair_overpair|multiway": {
+    "10|IP|top_pair_overpair|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.05217391304347826,
+        1.3333333333333333
       ]
     },
-    "40|IP|two_pair_plus|HU": {
+    "10|IP|two_pair_plus|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.020833333333333332,
+        4.5
       ]
     },
-    "40|IP|two_pair_plus|multiway": {
+    "10|IP|two_pair_plus|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.6041666666666666,
+        1.3333333333333333
       ]
     },
-    "40|OOP|top_pair_overpair|HU": {
+    "10|OOP|top_pair_overpair|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.07692307692307693,
+        4.5
       ]
     },
-    "40|OOP|top_pair_overpair|multiway": {
+    "10|OOP|top_pair_overpair|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.15555555555555556,
+        3.0
       ]
     },
-    "40|OOP|two_pair_plus|HU": {
+    "10|OOP|two_pair_plus|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.022222222222222223,
+        4.5
       ]
     },
-    "40|OOP|two_pair_plus|multiway": {
+    "10|OOP|two_pair_plus|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.2571428571428571,
+        3.0
       ]
     },
-    "60|IP|top_pair_overpair|HU": {
+    "20|IP|top_pair_overpair|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.0673076923076923,
+        9.5
       ]
     },
-    "60|IP|top_pair_overpair|multiway": {
+    "20|IP|top_pair_overpair|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.3560606060606061,
+        2.6296296296296298
       ]
     },
-    "60|IP|two_pair_plus|HU": {
+    "20|IP|two_pair_plus|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.00625,
+        9.5
       ]
     },
-    "60|IP|two_pair_plus|multiway": {
+    "20|IP|two_pair_plus|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.21621621621621623,
+        2.6296296296296298
       ]
     },
-    "60|OOP|top_pair_overpair|HU": {
+    "20|OOP|top_pair_overpair|HU": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.16287878787878787,
+        9.5
       ]
     },
-    "60|OOP|top_pair_overpair|multiway": {
+    "20|OOP|top_pair_overpair|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
+        0.2878787878787879,
+        6.333333333333333
       ]
     },
-    "60|OOP|two_pair_plus|HU": {
-      "selected": null,
+    "20|OOP|two_pair_plus|HU": {
+      "selected": "pot",
       "spr_range": [
-        0,
-        0
+        0.06944444444444445,
+        9.5
       ]
     },
-    "60|OOP|two_pair_plus|multiway": {
+    "20|OOP|two_pair_plus|multiway": {
       "selected": null,
       "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|IP|top_pair_overpair|HU": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|IP|top_pair_overpair|multiway": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|IP|two_pair_plus|HU": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|IP|two_pair_plus|multiway": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|OOP|top_pair_overpair|HU": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|OOP|top_pair_overpair|multiway": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|OOP|two_pair_plus|HU": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
-      ]
-    },
-    "100|OOP|two_pair_plus|multiway": {
-      "selected": null,
-      "spr_range": [
-        0,
-        0
+        0.328,
+        6.333333333333333
       ]
     }
   }
