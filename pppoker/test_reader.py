@@ -1,0 +1,55 @@
+"""Tests for read_pppoker: OCR items to a policy-ready view."""
+
+import unittest
+
+from PIL import Image
+
+from pppoker.reader import CalibrationRequired, read_pppoker
+
+ITEMS = [
+    {"text": "Blinds: 0.04/0.08", "x": 963, "y": 541, "w": 100, "h": 17, "conf": 1},
+    {"text": "Pot: 0.36", "x": 921, "y": 379, "w": 70, "h": 17, "conf": 1},
+    {"text": "Fold", "x": 737, "y": 1024, "w": 50, "h": 22, "conf": 1},
+    {"text": "Call 0.2", "x": 921, "y": 1024, "w": 81, "h": 23, "conf": 1},
+    {"text": "Raise", "x": 1130, "y": 1024, "w": 59, "h": 23, "conf": 1},
+    {"text": "3.6", "x": 943, "y": 968, "w": 31, "h": 17, "conf": 1},
+]
+
+IMAGE = Image.new("RGB", (1920, 1080), "black")
+
+
+class ReadPppokerTests(unittest.TestCase):
+    def test_preflop_view(self):
+        view = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        self.assertEqual(view["street"], "preflop")
+        self.assertEqual(view["pot"], 36)
+        self.assertEqual(view["to_call"], 20)
+        self.assertEqual(view["big_blind_amount"], 8)
+        self.assertEqual(view["seats"][0]["cards"], ["Ts", "Th"])
+        ids = [a["id"] for a in view["legal"]]
+        self.assertIn("fold", ids)
+        self.assertIn("call", ids)
+        self.assertTrue(any(a.startswith("raise_to_") for a in ids))
+
+    def test_engine_decides_raise_with_tens(self):
+        from tuned_policy import decide_tuned
+        view = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        plan = decide_tuned(view, seed=0, temperature=0.35, trials=72)
+        self.assertIn(plan["chosen"], [a["id"] for a in view["legal"]])
+        self.assertTrue(plan["chosen"].startswith("raise_to_"))
+
+    def test_missing_cards_raises(self):
+        with self.assertRaises(CalibrationRequired):
+            read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080, hero_cards=[])
+
+    def test_missing_blinds_raises(self):
+        items = [i for i in ITEMS if "Blinds" not in i["text"]]
+        with self.assertRaises(CalibrationRequired):
+            read_pppoker(IMAGE, items=items, width=1920, height=1080,
+                         hero_cards=["T", "Ts"])
+
+
+if __name__ == "__main__":
+    unittest.main()

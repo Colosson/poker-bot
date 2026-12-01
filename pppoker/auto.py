@@ -16,7 +16,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .reader import read_pppoker, pppoker_targets
+from .reader import CalibrationRequired, read_pppoker, pppoker_targets
 from .scout import PPPokerScout, ScoutError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,13 +121,16 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     from PIL import Image
     import tempfile
 
-    def capture_image():
+    def capture_state():
         with tempfile.TemporaryDirectory(prefix="pppoker-turn-") as tmp:
             path = Path(tmp) / "mesa.png"
             scout.capture(path, window_id=window_id)
-            return Image.open(path).copy()
+            ocr = scout.ocr(str(path))
+            return Image.open(path).copy(), ocr
 
-    view = reader(capture_image(), table=profile)
+    image, ocr = capture_state()
+    view = reader(image, table=profile, scout=scout, items=ocr["items"],
+                  width=ocr.get("width"), height=ocr.get("height"))
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn",
                 "hand": view.get("hand"), "seq": view.get("seq")}
@@ -139,7 +142,9 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
         return result
     if control is not None:
         control.check()
-    fresh = reader(capture_image(), table=profile)
+    fresh_image, fresh_ocr = capture_state()
+    fresh = reader(fresh_image, table=profile, scout=scout, items=fresh_ocr["items"],
+                   width=fresh_ocr.get("width"), height=fresh_ocr.get("height"))
     if not same_turn(view, fresh):
         result["reason"] = "table_changed"
         return result
@@ -177,6 +182,8 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                                  reader=reader, decide=decide, targets_fn=targets_fn)
             except SessionStopped:
                 break
+            except CalibrationRequired as exc:
+                turn = {"acted": False, "reason": "incomplete_reading", "detail": str(exc)}
             if journal is not None and session_id and turn.get("chosen") is not None:
                 hand, seq = int(turn.get("hand") or 0), int(turn.get("seq") or 0)
                 journal.append(session_id, hand, seq, "decision", turn)
