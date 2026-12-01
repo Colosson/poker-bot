@@ -6,6 +6,7 @@ same consented club profile as ``auto.run``.
 """
 
 import json
+import os
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -99,11 +100,15 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if chosen is None:
             result["reason"] = "vision_fallback"
             return result
-        try:
-            review_receipt = review(context, legal, chosen, timeout=15)
-        except (ValueError, OSError):
-            review_receipt = {"request_attempted": False, "verdict": None, "override": None,
-                              "fallback": "no_key"}
+        if os.environ.get("PPOKER_REVIEW", "1").lower() in ("0", "off", "no", "false"):
+            review_receipt = {"request_attempted": False, "verdict": None,
+                              "override": None, "fallback": "disabled"}
+        else:
+            try:
+                review_receipt = review(context, legal, chosen, timeout=15)
+            except (ValueError, OSError):
+                review_receipt = {"request_attempted": False, "verdict": None,
+                                  "override": None, "fallback": "no_key"}
         result["review"] = review_receipt
         override = review_receipt.get("override")
         if override and override != chosen:
