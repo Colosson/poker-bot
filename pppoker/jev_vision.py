@@ -85,8 +85,11 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
                     "Do not donk bet: when out of position against the preflop aggressor, "
                     "prefer checking to let them bet rather than leading out. On the river, "
                     "fold to bets when you have no pair and no showdown value (air); only "
-                    "call river bets with a made hand or a reasonable bluff-catcher. Choose "
-                    "the legal action with the strongest case."
+                    "call river bets with a made hand or a reasonable bluff-catcher. "
+                    "In multiway pots (three or more opponents) tighten up significantly: "
+                    "continue only with strong made hands and strong draws, and fold weak "
+                    "hands such as ace-high with no pair to any bet. Choose the legal action "
+                    "with the strongest case."
                 ),
                 "criteria": dict(legal),
             },
