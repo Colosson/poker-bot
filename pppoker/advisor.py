@@ -11,7 +11,6 @@ Commands
 --watch              Print when PPPoker appears or disappears.
 --snapshot PATH      Capture the current PPPoker window once to PATH.
 --calibrate DIR      Capture N samples of the table into DIR plus a manifest.
---advise             Capture, read and recommend once (needs calibration).
 """
 
 import argparse
@@ -21,7 +20,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .reader import read_pppoker, pppoker_targets, CalibrationRequired
 from .scout import PPPokerScout, detect, ScoutError
 
 
@@ -76,34 +74,6 @@ def calibrate(directory, count=6, interval=2.0):
     print(f"Manifiesto en {directory / 'manifest.json'}", flush=True)
 
 
-def advise(table_profile=None):
-    """Capture once, recognize, recommend. Requires a calibrated reader."""
-    import tempfile
-    from tuned_policy import decide_tuned
-
-    with tempfile.TemporaryDirectory(prefix="pppoker-advise-") as tmp:
-        path = Path(tmp) / "mesa.png"
-        with PPPokerScout() as scout:
-            scout.capture(path)
-        from PIL import Image
-        image = Image.open(path).copy()
-        view = read_pppoker(image, table=table_profile)
-    plan = decide_tuned(view, seed=0, temperature=0.35, trials=72)
-    chosen = plan["chosen"]
-    if chosen.startswith("raise_to_"):
-        label = f"Subir a {chosen.removeprefix('raise_to_')} fichas"
-    else:
-        label = {"fold": "Retirarse", "check": "Pasar", "call": "Igualar"}.get(chosen, chosen)
-    print(json.dumps({
-        "recomendacion": label,
-        "accion": chosen,
-        "contexto": plan.get("context"),
-        "pesos": plan.get("action_weights"),
-        "equity": plan.get("equity"),
-        "pot_odds": plan.get("pot_odds"),
-    }, ensure_ascii=False, indent=2))
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--watch", action="store_true", help="Avisar cuando PPPoker se abra/cierre")
@@ -111,10 +81,9 @@ def main():
     parser.add_argument("--calibrate", type=Path, help="Capturar muestras de calibración a esta carpeta")
     parser.add_argument("--count", type=int, default=6, help="Número de muestras de calibración")
     parser.add_argument("--interval", type=float, default=2.0, help="Segundos entre muestras")
-    parser.add_argument("--advise", action="store_true", help="Leer y recomendar una vez (requiere calibración)")
     args = parser.parse_args()
-    if not any((args.watch, args.snapshot, args.calibrate, args.advise)):
-        parser.error("Indica una operación: --watch, --snapshot, --calibrate o --advise.")
+    if not any((args.watch, args.snapshot, args.calibrate)):
+        parser.error("Indica una operación: --watch, --snapshot o --calibrate.")
     try:
         if args.watch:
             watch()
@@ -122,9 +91,7 @@ def main():
             snapshot(args.snapshot)
         if args.calibrate:
             calibrate(args.calibrate, args.count, args.interval)
-        if args.advise:
-            advise()
-    except (ScoutError, CalibrationRequired) as exc:
+    except ScoutError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0

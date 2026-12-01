@@ -126,14 +126,6 @@ def _view_legal(actions_map, to_call, pot, stack, big):
     return out
 
 
-def _merge_board(first, zoomed):
-    """Union of two board reads by horizontal position."""
-    merged = {round(c["x"] / 26): c for c in first}
-    for card in zoomed:
-        merged.setdefault(round(card["x"] / 26), card)
-    return sorted(merged.values(), key=lambda c: c["x"])
-
-
 def _board_strip(image, cards):
     """Concatenate the card crops (zoomed 4x) into one image for vision reading."""
     from PIL import Image
@@ -249,7 +241,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
-    board_raw = board_cards(image, items, table=table, exclude=hero_positions) if image is not None else []
+    board_raw = board_cards(image, items, exclude=hero_positions) if image is not None else []
     if board_raw and read_board_fn is not None:
         strip = _board_strip(image, board_raw)
         receipt = read_board_fn(strip) if strip is not None else None
@@ -263,10 +255,6 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                     card["rank"] = code[0]
                     card["suit"] = code[1]
             assumed.append("board_cards_jev")
-    if len(board_raw) in (1, 2) and scout is not None:
-        from .board import zoomed_board_cards
-        zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
-        board_raw = _merge_board(board_raw, zoomed)
     board = _board_suited(board_raw[:5])
     if board:
         assumed.append("board_suits")

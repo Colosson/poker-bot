@@ -6,7 +6,7 @@ import unittest
 
 from PIL import Image
 
-from pppoker.jev_vision import encode_image, decide_with_vision
+from pppoker.jev_vision import encode_image
 
 
 class EncodeImageTests(unittest.TestCase):
@@ -23,26 +23,6 @@ class EncodeImageTests(unittest.TestCase):
         import io
         with Image.open(io.BytesIO(base64.b64decode(data))) as im:
             self.assertLessEqual(max(im.size), 1568)
-
-
-@unittest.skipUnless(os.getenv("TYPESAFE_API_KEY") or
-                     os.path.isfile(os.path.expanduser("~/.config/poker-practica/typesafe.key")),
-                     "Requiere clave de TypeSafe")
-class VisionIntegrationTests(unittest.TestCase):
-    def test_decides_on_flop_capture(self):
-        from credentials import enable_jev
-        enable_jev()
-        png = "/Users/juansebastiangonzalez/Documents/deepseek-harness/default-workspace/calibracion/flop-163541.png"
-        import pathlib
-        if not pathlib.Path(png).exists():
-            self.skipTest("captura de flop no disponible")
-        with Image.open(png) as im:
-            receipt = decide_with_vision(im.convert("RGB"),
-                                         {"fold": "Fold", "check": "Check", "bet": "Bet"},
-                                         timeout=30)
-        self.assertIsNotNone(receipt.get("chosen") or receipt.get("fallback"))
-        if receipt.get("fallback"):
-            self.fail(f"Jev vision falló: {receipt['fallback']}")
 
 
 if __name__ == "__main__":

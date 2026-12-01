@@ -19,7 +19,6 @@ from decimal import Decimal, InvalidOperation
 RANKS = "23456789TJQKA"
 DECK = tuple(rank + suit for suit in "cdhs" for rank in RANKS)
 CARD_VALUES = {card: RANKS.index(card[0]) + 2 for card in DECK}
-BUY_IN = 200
 BIG_BLIND = 2
 
 

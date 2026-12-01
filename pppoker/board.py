@@ -11,13 +11,6 @@ from PIL import Image
 RANKS = set("23456789TJQKA")
 
 
-def board_region(table=None):
-    """Back-compat: profile-provided board region, or None for visual detection."""
-    if table and table.get("board_region"):
-        return tuple(table["board_region"])
-    return None
-
-
 def _red_fraction(image, box):
     crop = image.crop(box).convert("RGB")
     px = list(crop.getdata())
@@ -96,11 +89,8 @@ def _white_cards(image, y0, y1):
     return sorted(max(clusters, key=len), key=lambda c: c[0])
 
 
-def board_cards(image, items, table=None, exclude=None):
+def board_cards(image, items, exclude=None):
     """Return community-card dicts ``{"rank", "suit_color", "x", "y", "box"}``."""
-    region = board_region(table)
-    if region:
-        return _board_cards_in(image, items, *region)
     y0, y1 = _anchors(items, image.height, image.width)
     rects = _white_cards(image, y0, y1)
     cards = []
@@ -118,57 +108,6 @@ def board_cards(image, items, table=None, exclude=None):
             continue
         color = "red" if _red_fraction(image, (rx0, ry0, rx1, ry1)) > 0.04 else "black"
         cards.append({"rank": rank or "?", "suit_color": color,
-                      "x": (rx0 + rx1) / 2, "y": (ry0 + ry1) / 2,
-                      "box": (rx0, ry0, rx1, ry1)})
-    return sorted(cards, key=lambda c: c["x"])
-
-
-def _board_cards_in(image, items, x0, y0, x1, y1):
-    ranks = []
-    for item in items:
-        text = (item.get("text") or "").strip()
-        x, y = item.get("x", 0), item.get("y", 0)
-        if x0 <= x <= x1 and y0 <= y <= y1 and len(text) == 1 and text in RANKS:
-            ranks.append((x, y, text))
-    ranks.sort()
-    cards = []
-    for x, y, rank in ranks:
-        box = (max(0, x - 4), max(0, y - 4), x + 44, y + 50)
-        color = "red" if _red_fraction(image, box) > 0.02 else "black"
-        cards.append({"rank": rank, "suit_color": color, "x": x, "y": y})
-    return cards
-
-
-def zoomed_board_cards(image, scout, table=None, anchor=None):
-    """OCR each board card's rectangle individually (zoomed 6x) for missed ranks."""
-    import tempfile
-    from pathlib import Path
-    rects = [c["box"] for c in anchor if c.get("box")] if anchor else []
-    if not rects:
-        y0, y1 = _anchors([], image.height, image.width)
-        rects = _white_cards(image, y0, y1)
-    cards = []
-    for index, (rx0, ry0, rx1, ry1) in enumerate(rects):
-        pad = 6
-        crop = image.crop((max(0, rx0 - pad), max(0, ry0 - pad),
-                           min(image.width, rx1 + pad), min(image.height, ry1 + pad)))
-        factor = 6
-        crop = crop.resize((crop.width * factor, crop.height * factor),
-                           Image.Resampling.LANCZOS)
-        with tempfile.TemporaryDirectory(prefix="pppoker-card-") as tmp:
-            path = Path(tmp) / f"card-{index}.png"
-            crop.save(path)
-            items = scout.ocr(str(path))["items"]
-        rank = None
-        for item in items:
-            text = (item.get("text") or "").strip()
-            if len(text) == 1 and text in RANKS:
-                rank = text
-                break
-        if rank is None:
-            continue
-        color = "red" if _red_fraction(image, (rx0, ry0, rx1, ry1)) > 0.04 else "black"
-        cards.append({"rank": rank, "suit_color": color,
                       "x": (rx0 + rx1) / 2, "y": (ry0 + ry1) / 2,
                       "box": (rx0, ry0, rx1, ry1)})
     return sorted(cards, key=lambda c: c["x"])
