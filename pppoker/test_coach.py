@@ -43,6 +43,29 @@ class KnobRegistryTests(unittest.TestCase):
                             f"{section}.{name}={value} fuera de {low}-{high}")
 
 
+class ApplyKnobTests(unittest.TestCase):
+    def test_apply_persists_and_logs_history(self):
+        from cash_strategy.knobs import apply, change_history
+        before = knobs()["sampling"]["trials"]
+        target = before + 10
+        apply("sampling", "trials", target, source="test")
+        try:
+            self.assertEqual(knobs()["sampling"]["trials"], target)
+            history = change_history()
+            last = history[-1]
+            self.assertEqual(last["name"], "trials")
+            self.assertEqual(last["from"], before)
+            self.assertEqual(last["to"], target)
+            self.assertEqual(last["source"], "test")
+        finally:
+            apply("sampling", "trials", before, source="test-rollback")
+
+    def test_apply_rejects_invalid(self):
+        from cash_strategy.knobs import apply
+        with self.assertRaises(ValueError):
+            apply("sampling", "trials", 99999)
+
+
 class VerdictTests(unittest.TestCase):
     def test_positive_evidence_approved(self):
         values = [0.5 + (i % 7) * 0.05 for i in range(200)]

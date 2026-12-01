@@ -100,3 +100,45 @@ def override(section, name, value):
 def clear_overrides():
     _OVERRIDES.clear()
     knobs.cache_clear()
+
+
+HISTORY = PARAMETERS.parent.parent / "runs" / "knob-history.json"
+
+
+def apply(section, name, value, source="manual"):
+    """Persist an approved knob change (atomic) + append to the history."""
+    proposal = {"seccion": section, "perilla": name, "valor": value}
+    ok, error = validate_proposal(proposal)
+    if not ok:
+        raise ValueError(error)
+    current = knobs()[section].get(name)
+    if current == value:
+        return current
+    try:
+        data = json.loads(PARAMETERS.read_text())
+    except (FileNotFoundError, ValueError):
+        data = {}
+    data.setdefault(section, {})[name] = value
+    tmp = PARAMETERS.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    tmp.replace(PARAMETERS)
+    knobs.cache_clear()
+    history = []
+    try:
+        history = json.loads(HISTORY.read_text())
+    except (FileNotFoundError, ValueError):
+        pass
+    history.append({"at": __import__("datetime").datetime.now(
+        __import__("datetime").timezone.utc).isoformat(),
+                    "section": section, "name": name,
+                    "from": current, "to": value, "source": source})
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2))
+    return value
+
+
+def change_history():
+    try:
+        return json.loads(HISTORY.read_text())
+    except (FileNotFoundError, ValueError):
+        return []

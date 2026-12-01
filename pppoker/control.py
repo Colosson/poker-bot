@@ -56,6 +56,7 @@ PAGE = """<!doctype html>
  <button id="stop" class="stop" onclick="act('stop')">⏸ Pausar</button>
  <button class="ghost" onclick="act('coach')">🧠 Coach</button>
  <button class="ghost" onclick="act('validate')">⚖ Validar propuestas</button>
+ <button class="ghost" onclick="act('apply-verdicts')">✅ Aplicar aprobadas</button>
  <button class="ghost" onclick="act('reset-rivals')">Resetear rivales</button>
 </header>
 <div class="grid">
@@ -66,6 +67,7 @@ PAGE = """<!doctype html>
  <div class="card"><h2>Log del lanzador</h2><pre id="log" style="white-space:pre-wrap;font-size:12px;color:#8b949e;max-height:180px;overflow:auto">—</pre></div>
  <div class="card"><h2>Coach</h2><pre id="coach" style="white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:220px;overflow:auto">—</pre></div>
  <div class="card"><h2>Validador</h2><pre id="verdicts" style="white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:220px;overflow:auto">—</pre></div>
+ <div class="card"><h2>Cambios aplicados</h2><div id="history">—</div></div>
 </div>
 <script>
 async function get(url){const r=await fetch(url);return r.json();}
@@ -92,6 +94,8 @@ async function refresh(){
   document.getElementById('log').textContent=s.log||'—';
   document.getElementById('coach').textContent=s.coach||'—';
   document.getElementById('verdicts').textContent=s.verdicts||'—';
+  const hist=(s.history||[]).map(h=>`${h.name}: ${h.from} → ${h.to} (${h.source})`).join('\n');
+  document.getElementById('history').innerHTML='<pre style="white-space:pre-wrap;font-size:12px">'+(hist||'—')+'</pre>';
  }catch(e){document.getElementById('state').textContent='sin conexión';}
 }
 refresh();setInterval(refresh,3000);
@@ -149,9 +153,12 @@ class Handler(BaseHTTPRequestHandler):
                 verdicts = VERDICTS.read_text()[-1500:]
             except (FileNotFoundError, OSError):
                 pass
+            from cash_strategy.knobs import change_history
+            history = change_history()[-6:]
             self._json({"running": running, "live": live, "digest": digest,
                         "rivals": profiles.summaries(), "log": log_tail,
-                        "coach": coach, "verdicts": verdicts})
+                        "coach": coach, "verdicts": verdicts,
+                        "history": history})
             return
         self._json({"error": "not found"}, 404)
 
@@ -198,6 +205,26 @@ class Handler(BaseHTTPRequestHandler):
             with open(VALIDATE_LOG, "w") as log:
                 subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             self._json({"ok": True})
+            return
+        if self.path == "/api/apply-verdicts":
+            from cash_strategy.knobs import apply as apply_knob
+            applied, skipped = [], []
+            try:
+                verdicts = json.loads(VERDICTS.read_text())["resultados"]
+            except (FileNotFoundError, ValueError):
+                verdicts = []
+            for verdict in verdicts:
+                proposal = verdict.get("propuesta") or {}
+                if verdict.get("estado") != "aprobada":
+                    skipped.append(proposal.get("perilla", "?"))
+                    continue
+                try:
+                    apply_knob(proposal["seccion"], proposal["perilla"],
+                               proposal["valor_propuesto"], source="validador")
+                    applied.append(f"{proposal['seccion']}.{proposal['perilla']}")
+                except ValueError as error:
+                    skipped.append(f"{proposal.get('perilla', '?')} ({error})")
+            self._json({"ok": True, "aplicadas": applied, "omitidas": skipped})
             return
         self._json({"error": "not found"}, 404)
 

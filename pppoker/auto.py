@@ -278,6 +278,16 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
         raise ScoutError("No se pudo determinar la ventana para el clic.")
     from .parse import button_points as ocr_button_points
     pts = ocr_button_points(fresh_ocr["items"], height=fresh_ocr.get("height"))
+    # The button row is occasionally missed by one OCR pass (the row renders
+    # progressively); retry the capture a couple of times instead of waiting a
+    # full cooldown cycle.
+    wanted = ("raise", "bet") if chosen.startswith("raise_to_") else (chosen,)
+    for _ in range(2):
+        if any(pts.get(key) for key in wanted):
+            break
+        time.sleep(0.4)
+        retry_image, retry_ocr = capture_state()
+        pts = ocr_button_points(retry_ocr["items"], height=retry_ocr.get("height"))
     if chosen.startswith("raise_to_"):
         from .vision import execute_engine_raise
         raise_point = pts.get("raise") or pts.get("bet")
