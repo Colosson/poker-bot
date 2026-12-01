@@ -82,15 +82,6 @@ def _board_cards_in(image, items, x0, y0, x1, y1):
     return cards
 
 
-<<<<<<< HEAD
-def zoomed_board_cards(image, scout, table=None):
-    """Re-read the board region zoomed 4x and re-OCR it (for missed ranks)."""
-    import tempfile
-    from pathlib import Path
-    x0, y0, x1, y1 = board_region(table)
-    crop = image.crop((x0, y0, x1, y1))
-    crop = crop.resize(((x1 - x0) * 4, (y1 - y0) * 4), Image.Resampling.LANCZOS)
-=======
 def zoomed_board_cards(image, scout, table=None, anchor=None):
     """Re-read the board zoomed 6x and re-OCR it (for missed ranks).
 
@@ -111,7 +102,6 @@ def zoomed_board_cards(image, scout, table=None, anchor=None):
     crop = image.crop((x0, y0, x1, y1))
     crop = crop.resize(((x1 - x0) * factor, (y1 - y0) * factor),
                        Image.Resampling.LANCZOS)
->>>>>>> feature/pppoker-control
     with tempfile.TemporaryDirectory(prefix="pppoker-board-") as tmp:
         path = Path(tmp) / "board.png"
         crop.save(path)
@@ -121,15 +111,9 @@ def zoomed_board_cards(image, scout, table=None, anchor=None):
         text = (item.get("text") or "").strip()
         if len(text) != 1 or text not in RANKS:
             continue
-<<<<<<< HEAD
-        x = x0 + (item.get("x", 0) + item.get("w", 0) / 2) / 4
-        y = y0 + (item.get("y", 0) + item.get("h", 0) / 2) / 4
-        key = round(x / 24)
-=======
         x = x0 + (item.get("x", 0) + item.get("w", 0) / 2) / factor
         y = y0 + (item.get("y", 0) + item.get("h", 0) / 2) / factor
         key = round(x / 26)
->>>>>>> feature/pppoker-control
         if key in seen:
             continue
         seen.add(key)
