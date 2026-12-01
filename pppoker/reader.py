@@ -199,10 +199,12 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     else:
         cards = list(hero_cards) if hero_cards is not None else []
     assumed = ["blinds"] if assumed_blinds else []
-    if len(cards) < 2 and read_hero_fn is not None:
+    if cards and read_hero_fn is not None:
+        # The zoomed OCR is noisy on the hero's stylised glyphs; Jev's read is
+        # authoritative when available (the OCR stays as fallback).
         receipt = read_hero_fn(image)
         jev_cards = receipt.get("cards") if isinstance(receipt, dict) else None
-        if jev_cards:
+        if jev_cards and len(jev_cards) == 2:
             cards = list(jev_cards)
             assumed.append("hero_cards_jev")
     cards = _complete_cards(cards)
