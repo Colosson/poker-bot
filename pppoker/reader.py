@@ -57,6 +57,24 @@ def _street(board):
     return {0: "preflop", 3: "flop", 4: "turn", 5: "river"}.get(len(board))
 
 
+def _board_suited(board_raw):
+    """Assign distinct suits by color: red -> h then d, black -> s then c.
+
+    The exact suit pip is not read yet (paso 3.2); this keeps every board card
+    with a valid, distinct code instead of dropping same-color duplicates.
+    """
+    counts = {"red": 0, "black": 0}
+    suits = {"red": ("h", "d"), "black": ("s", "c")}
+    codes = []
+    for card in board_raw:
+        color = card.get("suit_color", "black")
+        color = color if color in suits else "black"
+        suit = suits[color][min(counts[color], 1)]
+        counts[color] += 1
+        codes.append(card["rank"] + suit)
+    return _complete_cards(codes)
+
+
 def _view_legal(actions_map, to_call, pot, stack, big):
     """Convert OCR legal actions into the engine's action menu (integer chips)."""
     out = []
@@ -109,8 +127,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         assumed.append("hero_suits")
 
     board_raw = board_cards(image, items, table=table) if image is not None else []
-    board = _complete_cards(
-        [c["rank"] + ("h" if c["suit_color"] == "red" else "s") for c in board_raw])
+    board = _board_suited(board_raw)
     if board:
         assumed.append("board_suits")
     street = _street(board)
@@ -128,6 +145,10 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     stack_i = int(round(stack * scale))
 
     legal_map = legal_actions(items, height=height)
+    if set(legal_map) == {"fold"}:
+        legal_map = {}  # fold-only is an OCR miss (call/all-in unread): never act blind
+    elif not (set(legal_map) & {"fold", "call", "bet", "raise", "allin"}):
+        legal_map = {}  # pre-select (F/C + Check): not a real turn
     actor = 0 if legal_map else -1
 
     position = position if position in POSITIONS else "CO"

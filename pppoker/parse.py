@@ -106,23 +106,51 @@ def _action_id(low):
 
 
 def _button_y_min(height):
-    """Bottom-strip threshold: the action buttons sit in the lowest ~12%."""
-    return BUTTON_Y_MIN if height is None else int(height * 0.88)
+    """Bottom band where size presets appear (layout-agnostic)."""
+    return BUTTON_Y_MIN if height is None else int(height * 0.72)
+
+
+def _button_row_items(items, height=None):
+    """Return the button items of the bottom-most button row.
+
+    The action row sits at the bottom of the window, but its exact band
+    depends on the client layout (it moves with the window size), so we take
+    the lowest row of button-shaped texts instead of a fixed band.
+    """
+    y_floor = 0.72 * height if height else 620
+    rows = {}
+    for item in items:
+        text = (item.get("text") or "").strip()
+        low = text.lower()
+        y = item.get("y", 0)
+        if y < y_floor or _action_id(low) is None:
+            continue
+        placed = False
+        for key in list(rows):
+            if abs(key - y) <= 30:
+                rows[key].append(item)
+                placed = True
+                break
+        if not placed:
+            rows[y] = [item]
+    if not rows:
+        return []
+    row = rows[max(rows)]
+    if len(row) == 1 and _action_id((row[0].get("text") or "").strip().lower()) == "fold":
+        return []  # a lone "Fold" near the avatar is a label, not a button
+    return row
 
 
 def legal_actions(items, height=None):
-    """Map OCR button items (bottom strip) to ``{action_id: description}``.
+    """Map the bottom-most button row to ``{action_id: description}``.
 
     The ids are the clickable families the vision model may choose among, so a
     single button such as PPPoker's ``F/C`` stays one family rather than two.
     """
-    y_min = _button_y_min(height)
     legal = {}
-    for item in items:
+    for item in _button_row_items(items, height):
         text = (item.get("text") or "").strip()
         low = text.lower()
-        if item.get("y", 0) < y_min:
-            continue
         action = _action_id(low)
         if not action or action in legal:
             continue
@@ -134,14 +162,11 @@ def legal_actions(items, height=None):
 
 
 def button_points(items, height=None):
-    """Return ``{action_id: (cx, cy)}`` click points for the bottom buttons."""
-    y_min = _button_y_min(height)
+    """Return ``{action_id: (cx, cy)}`` click points for the bottom button row."""
     points = {}
-    for item in items:
+    for item in _button_row_items(items, height):
         text = (item.get("text") or "").strip()
         low = text.lower()
-        if item.get("y", 0) < y_min:
-            continue
         action = _action_id(low)
         if action:
             cx = item.get("x", 0) + item.get("w", 0) / 2
