@@ -163,7 +163,9 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
         answer = payload["answers"]["action"]
         chosen = answer["choice"]
         for name in ("flush_draw", "straight_draw", "board_monotone"):
-            receipt[name] = bool(payload["answers"].get(name, {}).get("noul"))
+            score = payload["answers"].get(name, {}).get("noul")
+            receipt[name] = bool(score is not None and score > 0.5)
+            receipt[f"{name}_score"] = score
         receipt["position"] = payload["answers"].get("position", {}).get("choice")
         if chosen not in legal:
             receipt["fallback"] = "illegal_choice"
