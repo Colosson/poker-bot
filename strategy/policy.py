@@ -11,6 +11,7 @@ from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from cash_strategy import knobs as _knobs
 from table.engine import BIG_BLIND, DECK, rank_hand
 from .cash_math import draw_features, position_depth, pots_on_call
 from .preflop import lookup
@@ -112,6 +113,10 @@ def _rule_choice(facts, actions):
     future = 0 if facts["street"] == "river" else min(spr / 6, 1)
     field = (opponents - 1) / 4
     discount = future * (.025 + .055 * (1 - position) + .035 * field)
+    # Made hands realize their equity far better than marginal ones: the
+    # discount shrinks with the hand's strength (two pair+ pays its price).
+    discount *= max(0.15, 1.5 - 2 * equity)
+    discount = min(discount, _knobs.deep_patches().get("postflop_realization_cap", 0.12))
     fair_share = 1 / (opponents + 1)
     value = max(fair_share + .12 + .04 * (1 - position) + .04 * field,
                 odds + .11 + discount)
