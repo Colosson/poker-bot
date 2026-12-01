@@ -16,6 +16,7 @@ from PIL import Image
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
 from .board import board_cards
+from .card_reader import read_hero_cards
 from .parse import button_points, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
@@ -49,7 +50,10 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         with Image.open(path) as im:
             image = im.convert("RGB")
             board = board_cards(image, items)
+            hero_cards = read_hero_cards(image, scout)
         context = dict(parsed)
+        if hero_cards:
+            context["hero_cards"] = hero_cards
         if board:
             context["board"] = board
         if context.get("to_call") and context.get("pot"):
