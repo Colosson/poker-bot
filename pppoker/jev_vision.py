@@ -80,6 +80,10 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "full-pot or larger bets for very strong hands (sets, straights, "
                     "flushes) and wet, coordinated boards, to charge draws. Use smaller "
                     "bets (1/3 to 1/2 pot) on dry or paired boards and heads-up. "
+                    "Consider board texture: on a monotone board (all one suit) opponents "
+                    "may hold a flush or flush draw, so be cautious without a strong hand "
+                    "and size up to charge draws when you have value. Recognize your own "
+                    "flush and straight draws."
                     "Do NOT fold strong starting hands: pocket pairs (77+), strong aces "
                     "(AK, AQ, AJ) or big suited cards (KQs, QJs, JTs); call or raise with "
                     "them even facing a normal-sized bet. Fold genuinely weak hands: low "
@@ -109,6 +113,21 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "or more cards of the same suit?"
                 ),
             },
+            "straight_draw": {
+                "type": "noul",
+                "instructions": (
+                    "Does the hero have a straight draw? That is, do the hero's two "
+                    "hole cards plus the board cards contain four cards to a straight "
+                    "(open-ended or gutshot)?"
+                ),
+            },
+            "board_monotone": {
+                "type": "noul",
+                "instructions": (
+                    "Is the board monotone? That is, are all visible community cards "
+                    "the same suit, so opponents could hold a flush?"
+                ),
+            },
         },
     }
     started = time.monotonic()
@@ -129,8 +148,8 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
         receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
         answer = payload["answers"]["action"]
         chosen = answer["choice"]
-        flush = payload["answers"].get("flush_draw", {})
-        receipt["flush_draw"] = bool(flush.get("noul"))
+        for name in ("flush_draw", "straight_draw", "board_monotone"):
+            receipt[name] = bool(payload["answers"].get(name, {}).get("noul"))
         if chosen not in legal:
             receipt["fallback"] = "illegal_choice"
         else:
