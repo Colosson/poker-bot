@@ -45,20 +45,25 @@ class KnobRegistryTests(unittest.TestCase):
 
 class ApplyKnobTests(unittest.TestCase):
     def test_apply_persists_and_logs_history(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
         from cash_strategy.knobs import apply, change_history
-        before = knobs()["sampling"]["trials"]
-        target = before + 10
-        apply("sampling", "trials", target, source="test")
-        try:
-            self.assertEqual(knobs()["sampling"]["trials"], target)
-            history = change_history()
-            last = history[-1]
-            self.assertEqual(last["name"], "trials")
-            self.assertEqual(last["from"], before)
-            self.assertEqual(last["to"], target)
-            self.assertEqual(last["source"], "test")
-        finally:
-            apply("sampling", "trials", before, source="test-rollback")
+        with tempfile.TemporaryDirectory() as tmp:
+            history_file = Path(tmp) / "history.json"
+            with mock.patch("cash_strategy.knobs.HISTORY", history_file):
+                before = knobs()["sampling"]["trials"]
+                target = before + 10
+                apply("sampling", "trials", target, source="test")
+                try:
+                    self.assertEqual(knobs()["sampling"]["trials"], target)
+                    last = change_history()[-1]
+                    self.assertEqual(last["name"], "trials")
+                    self.assertEqual(last["from"], before)
+                    self.assertEqual(last["to"], target)
+                    self.assertEqual(last["source"], "test")
+                finally:
+                    apply("sampling", "trials", before, source="test-rollback")
 
     def test_apply_rejects_invalid(self):
         from cash_strategy.knobs import apply
