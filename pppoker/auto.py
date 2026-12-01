@@ -148,11 +148,33 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     if not same_turn(view, fresh):
         result["reason"] = "table_changed"
         return result
-    point = targets_fn(fresh, table=profile)[chosen]
     target_window = window_id if window_id is not None else fresh.get("window_id")
     if target_window is None:
         raise ScoutError("No se pudo determinar la ventana para el clic.")
-    scout.click(target_window, *point)
+    from .parse import button_points as ocr_button_points
+    pts = ocr_button_points(fresh_ocr["items"], height=fresh_ocr.get("height"))
+    if chosen.startswith("raise_to_"):
+        from .vision import execute_engine_raise
+        raise_point = pts.get("raise") or pts.get("bet")
+        if raise_point is None:
+            result["reason"] = "no_click_point"
+            return result
+        scale = view.get("scale", 1)
+        exec_result = execute_engine_raise(
+            scout, target_window, raise_point=raise_point,
+            target=int(chosen.removeprefix("raise_to_")) / scale,
+            pot=view["pot"] / scale, to_call=view["to_call"] / scale,
+            stack=view["seats"][0]["stack"] / scale, control=control)
+        result.update(exec_result)
+        result.update(acted=True, point=raise_point, window_id=target_window)
+        return result
+    point = pts.get(chosen)
+    if point is None:
+        point = targets_fn(fresh, table=profile).get(chosen)
+    if point is None:
+        result["reason"] = "no_click_point"
+        return result
+    scout.click(target_window, int(point[0]), int(point[1]))
     result.update(acted=True, point=point, window_id=target_window)
     return result
 
