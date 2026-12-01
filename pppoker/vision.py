@@ -92,19 +92,6 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             local = local_preflop(hero_cards, depth_bb=context.get("depth_bb"))
             if local:
                 context["local"] = local
-        if (context.get("local") and context.get("to_call")
-                and context.get("call_pot_odds") is not None):
-            odds = context["call_pot_odds"]
-            eq1 = context["local"].get("equity_vs_1")
-            eq3 = context["local"].get("equity_vs_3")
-            if eq3 is not None:
-                if eq3 < odds:
-                    verdict = "FOLD"
-                elif (eq1 or 0) > odds:
-                    verdict = "CALL"
-                else:
-                    verdict = "MARGINAL"
-                context["call_verdict"] = verdict
         if context.get("to_call") and context.get("pot"):
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)
@@ -115,15 +102,15 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if chosen is None:
             result["reason"] = "vision_fallback"
             return result
-        if os.environ.get("PPOKER_REVIEW", "1").lower() in ("0", "off", "no", "false"):
-            review_receipt = {"request_attempted": False, "verdict": None,
-                              "override": None, "fallback": "disabled"}
-        else:
+        if os.environ.get("PPOKER_REVIEW", "0").lower() in ("1", "on", "yes", "true"):
             try:
                 review_receipt = review(context, decision_legal, chosen, timeout=15)
             except (ValueError, OSError):
                 review_receipt = {"request_attempted": False, "verdict": None,
                                   "override": None, "fallback": "no_key"}
+        else:
+            review_receipt = {"request_attempted": False, "verdict": None,
+                              "override": None, "fallback": "disabled"}
         result["review"] = review_receipt
         override = review_receipt.get("override")
         if override and override != chosen and override in decision_legal:

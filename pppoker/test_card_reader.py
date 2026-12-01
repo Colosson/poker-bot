@@ -4,7 +4,7 @@ import unittest
 
 from PIL import Image
 
-from pppoker.card_reader import _normalize, read_hero_cards
+from pppoker.card_reader import _normalize, hand_summary, read_hero_cards
 
 
 class NormalizeTests(unittest.TestCase):
@@ -15,6 +15,11 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(_normalize("20h"), "Th")
         self.assertEqual(_normalize("Os"), "Qs")    # Queen read as letter O
 
+    def test_ten_with_letter_o_digit(self):
+        self.assertEqual(_normalize("1Os"), "Ts")   # "10s" read as "1Os"
+        self.assertEqual(_normalize("lOh"), "Th")   # "10h" read as "lOh"
+        self.assertEqual(_normalize("Qs"), "Qs")    # a real queen stays a queen
+
 
 class FakeScout:
     def __init__(self, items):
@@ -22,6 +27,14 @@ class FakeScout:
 
     def ocr(self, path):
         return {"items": self.items}
+
+
+class HandSummaryTests(unittest.TestCase):
+    def test_poker_rank_order(self):
+        self.assertEqual(hand_summary(["A", "K"]), "AK")
+        self.assertEqual(hand_summary(["K", "Q"]), "KQ")
+        self.assertEqual(hand_summary(["T", "A"]), "AT")
+        self.assertEqual(hand_summary(["T", "Ts"]), "pocket Ts")
 
 
 class ReadHeroCardsTests(unittest.TestCase):

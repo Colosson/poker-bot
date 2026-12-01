@@ -11,6 +11,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from table.engine import RANKS
+
 # Fractions of the table image where the hero's two cards sit (bottom-left).
 HERO_CARDS_BOX = (0.30, 0.72, 0.55, 0.95)
 
@@ -23,8 +25,8 @@ _RANK_ONLY_RE = re.compile(rf"^{_RANK}$", re.IGNORECASE)
 def _normalize(text):
     # Common Vision OCR misreads on this small card text.
     out = text.replace("20", "10")  # "1" in "10" read as "2"
+    out = out.replace("1O", "10").replace("lO", "10")  # "1" read as "l", "0" as "O"
     out = out.replace("O", "Q").replace("o", "q")
-    out = out.replace("1O", "10").replace("lO", "10")
     # Ten is "T" in the repo's card code alphabet.
     out = out.replace("10", "T")
     return out
@@ -61,11 +63,11 @@ def read_hero_cards(image, scout, *, upscale=6):
 
 
 def hand_summary(cards):
-    """Return a readable hand label such as ``pocket Ts`` or ``A9``."""
+    """Return a readable hand label such as ``pocket Ts`` or ``AK``."""
     if len(cards) < 2:
         return None
     r0, r1 = cards[0][0], cards[1][0]
     if r0 == r1:
         return f"pocket {r0}s"
-    hi, lo = sorted([r0, r1], reverse=True)
+    hi, lo = sorted([r0, r1], key=lambda r: RANKS.index(r), reverse=True)
     return f"{hi}{lo}"

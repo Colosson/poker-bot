@@ -241,15 +241,16 @@ def main():
                 run_vision(scout, profile, click=(args.mode == "auto"),
                            window_id=args.window_id, control=control,
                            interval=args.interval, journal=journal, session_id=session_id)
-            kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
-                          control=control, seed=args.seed, temperature=args.temperature,
-                          interval=args.interval, journal=journal, session_id=session_id)
-            if args.overlay:
-                from .overlay import Overlay, make_advice_callback
-                with Overlay() as overlay:
-                    run(scout, profile, on_advice=make_advice_callback(overlay), **kwargs)
             else:
-                run(scout, profile, **kwargs)
+                kwargs = dict(click=(args.mode == "auto"), window_id=args.window_id,
+                              control=control, seed=args.seed, temperature=args.temperature,
+                              interval=args.interval, journal=journal, session_id=session_id)
+                if args.overlay:
+                    from .overlay import Overlay, make_advice_callback
+                    with Overlay() as overlay:
+                        run(scout, profile, on_advice=make_advice_callback(overlay), **kwargs)
+                else:
+                    run(scout, profile, **kwargs)
     except SessionStopped:
         return 0
     except (ConsentError, ScoutError) as exc:
