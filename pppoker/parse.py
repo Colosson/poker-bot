@@ -53,6 +53,7 @@ def parse_table(items):
                                     "ante": _number(m.group(3))}
         elif low.startswith("pot:"):
             result["pot"] = _number(text)
+            result["pot_raw"] = text
         elif y >= BUTTON_Y_MIN and low.startswith("call") and not low.startswith("call any"):
             result["to_call"] = _number(text)
             result["buttons"].append({"text": text, "amount": _number(text)})
