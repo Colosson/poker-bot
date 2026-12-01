@@ -100,8 +100,11 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "hands such as ace-high with no pair to any bet. The `context` field "
                     "carries OCR-read pot, blinds, call amount and `call_pot_odds` (the "
                     "fraction of the final pot you must put in to call, i.e. the minimum "
-                    "equity a call needs); use it to corroborate the screenshot. Choose "
-                    "the legal action with the strongest case."
+                    "equity a call needs); use it to corroborate the screenshot. The "
+                    "`local` field is the repo's own strategy engine preflop guidance "
+                    "(hand class and equity versus one and three opponents); trust it "
+                    "as the authoritative read on hand strength. Choose the legal action "
+                    "with the strongest case."
                 ),
                 "criteria": dict(legal),
             },

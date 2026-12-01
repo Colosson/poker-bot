@@ -17,6 +17,7 @@ from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
 from .board import board_cards
 from .card_reader import hand_summary, read_hero_cards
+from .local_strategy import local_preflop
 from .parse import button_points, hero_stack, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
@@ -70,6 +71,10 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             big = (parsed.get("blinds") or {}).get("big")
             if big:
                 context["depth_bb"] = round(stack / big, 1)
+        if hero_cards:
+            local = local_preflop(hero_cards, depth_bb=context.get("depth_bb"))
+            if local:
+                context["local"] = local
         if context.get("to_call") and context.get("pot"):
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)
