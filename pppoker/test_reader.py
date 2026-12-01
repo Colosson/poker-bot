@@ -40,9 +40,9 @@ class ReadPppokerTests(unittest.TestCase):
         self.assertIn(plan["chosen"], [a["id"] for a in view["legal"]])
         self.assertTrue(plan["chosen"].startswith("raise_to_"))
 
-    def test_missing_cards_raises(self):
-        with self.assertRaises(CalibrationRequired):
-            read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080, hero_cards=[])
+    def test_missing_cards_kept_as_incomplete(self):
+        view = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080, hero_cards=[])
+        self.assertLess(len(view["seats"][0]["cards"]), 2)
 
     def test_missing_blinds_raises(self):
         items = [i for i in ITEMS if "Blinds" not in i["text"]]
