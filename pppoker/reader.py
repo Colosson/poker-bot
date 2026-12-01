@@ -112,7 +112,10 @@ def _view_legal(actions_map, to_call, pot, stack, big):
     if "call" in actions_map:
         out.append({"id": "call", "label": "Igualar", "amount": to_call})
     if set(actions_map) & {"bet", "raise", "allin"} and stack > to_call:
-        floor = to_call + max(to_call, big)
+        if to_call:
+            floor = to_call + max(to_call, big)  # match the bet + the last raise
+        else:
+            floor = 2 * big  # min-open is to 2 BB (unopened or limped pot)
         ceiling = stack
         pot_after_call = pot + to_call
         targets = {floor, ceiling}
@@ -133,13 +136,17 @@ def _merge_board(first, zoomed):
 
 
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
-                 height=None, position=None, hero_cards=None, n_players=6):
+                 height=None, position=None, hero_cards=None, n_players=6,
+                 read_board_fn=None):
     """Recognize a PPPoker table capture into a policy-ready view dict.
 
     ``image`` is a PIL Image of the table window; ``items`` are the OCR items
     of the same capture (the main read). ``scout`` is used for the zoomed hero
     card read when ``hero_cards`` is not provided. ``position`` is the hero's
     position label (BTN/SB/BB/UTG/HJ/CO) when known; it defaults to CO.
+    ``read_board_fn`` is an optional callable ``(image) -> receipt`` whose
+    ``board`` field carries the board ranks read by vision, used to complete
+    the pixel-based community-card read.
 
     Raises CalibrationRequired when a valid view cannot be built.
     """
@@ -174,6 +181,12 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         assumed.append("hero_suits")
 
     board_raw = board_cards(image, items, table=table, exclude=hero_positions) if image is not None else []
+    if board_raw and read_board_fn is not None:
+        receipt = read_board_fn(image)
+        ranks = receipt.get("board") if isinstance(receipt, dict) else None
+        if ranks and len(ranks) == len(board_raw):
+            board_raw = [dict(c, rank=ranks[i]) for i, c in enumerate(board_raw)]
+            assumed.append("board_ranks_jev")
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
         zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
