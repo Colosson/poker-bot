@@ -170,6 +170,15 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             ocr = scout.ocr(str(path))
             return Image.open(path).copy(), ocr
 
+    def _view_context(view):
+        hero = next((s for s in view.get("seats", []) if s["seat"] == view.get("hero")), {})
+        return {
+            "hero_cards": hero.get("cards"), "board": view.get("board"),
+            "pot": view.get("pot"), "to_call": view.get("to_call"),
+            "assumed": view.get("assumed"), "street": view.get("street"),
+            "scale": view.get("scale", 1), "big_blind": view.get("big_blind_amount"),
+        }
+
     image, ocr = capture_state()
     position = None
     if position_reader is not None:
@@ -179,24 +188,19 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+    ctx = _view_context(view)
     if view.get("done") or view.get("actor") != view.get("hero"):
-        return {"acted": False, "reason": "not_hero_turn",
+        return {"acted": False, "reason": "not_hero_turn", "context": ctx,
                 "hand": view.get("hand"), "seq": view.get("seq")}
-    hero_cards = next(s for s in view["seats"] if s["seat"] == view["hero"]).get("cards", [])
+    hero_cards = ctx.get("hero_cards") or []
     if len(hero_cards) != 2:
-        return {"acted": False, "reason": "incomplete_reading",
+        return {"acted": False, "reason": "incomplete_reading", "context": ctx,
                 "detail": "cartas del héroe incompletas",
                 "hand": view.get("hand"), "seq": view.get("seq")}
     chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
     result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan,
               "hand": view.get("hand"), "seq": view.get("seq"),
-              "context": {
-                  "hero_cards": next(s for s in view["seats"] if s["seat"] == view["hero"]).get("cards"),
-                  "board": view.get("board"), "pot": view.get("pot"),
-                  "to_call": view.get("to_call"), "assumed": view.get("assumed"),
-                  "street": view.get("street"),
-                  "scale": view.get("scale", 1),
-                  "big_blind": view.get("big_blind_amount"),
+              "context": ctx,
               }}
     if not click:
         result["reason"] = "advisory"

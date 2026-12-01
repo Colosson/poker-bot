@@ -81,10 +81,25 @@ def make_status_callback(overlay, hands=5):
     history = deque(maxlen=hands)
 
     def show(turn):
+        ctx = turn.get("context") or {}
         if turn.get("chosen") is None:
-            return  # keep the last state visible while waiting
+            # No decision yet: show the live read so the panel always reflects
+            # what the machine sees right now, not a stale state.
+            cards = " ".join(ctx.get("hero_cards") or [])
+            board = " ".join(ctx.get("board") or [])
+            if not cards and not board:
+                return
+            scale = ctx.get("scale") or 1
+            lines = []
+            if cards:
+                lines.append(f"mano  {cards}")
+            lines.append(f"board {board or '—'}")
+            lines.append(f"pot {_fmt(ctx.get('pot'), scale)} · call {_fmt(ctx.get('to_call'), scale)}")
+            lines.append("─" * 26)
+            lines.extend(f"{h:<5} {p:<4} {a}" for h, p, a in history)
+            overlay.show("Esperando…", "mesa leída", "\n".join(lines))
+            return
         plan = turn.get("plan", {}) or {}
-        ctx = turn.get("context", {}) or {}
         scale = ctx.get("scale") or 1
         action = turn.get("label", "")
         target = plan.get("raise_target")
