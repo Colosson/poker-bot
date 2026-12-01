@@ -39,6 +39,75 @@ def encode_image(image, max_side=MAX_SIDE):
     return "jpg", base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+POSITIONS = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
+
+
+def read_position(image, *, key=None, timeout=15):
+    """Ask Jev only for the hero's position relative to the dealer button.
+
+    Returns a receipt with ``position`` (one of the POSITIONS labels, when
+    read), ``confidence``, cost and ``fallback`` on failure.
+    """
+    key = key or os.getenv("TYPESAFE_API_KEY")
+    if not key:
+        try:
+            from credentials import enable_jev
+            enable_jev()
+            key = os.getenv("TYPESAFE_API_KEY")
+        except (PermissionError, OSError):
+            pass
+    if not key:
+        raise ValueError("Falta TYPESAFE_API_KEY")
+    fmt, data = encode_image(image)
+    ref = str(uuid.uuid4())
+    body = {
+        "model": MODEL,
+        "state": {"table": ref},
+        "assets": {ref: {"type": "image", "format": fmt, "data_base64": data}},
+        "questions": {
+            "position": {
+                "type": "choice",
+                "instructions": "What is the hero's position relative to the dealer button?",
+                "criteria": {
+                    "BTN": "The hero is the dealer (on the button).",
+                    "SB": "The hero is the small blind.",
+                    "BB": "The hero is the big blind.",
+                    "UTG": "The hero is under the gun (first to act preflop).",
+                    "HJ": "The hero is in the hijack.",
+                    "CO": "The hero is in the cutoff.",
+                },
+            },
+        },
+    }
+    started = time.monotonic()
+    request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {key}",
+        "TypeSafe-Danger-Zone-Images": "true",
+    })
+    receipt = {"request_attempted": True, "position": None, "confidence": None,
+               "fallback": None, "latency_ms": 0}
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.load(response)
+        answer = payload["answers"]["position"]
+        receipt["position"] = answer.get("choice")
+        receipt["confidence"] = answer.get("confidence")
+        usage = payload["usage"]
+        receipt["input_tokens"] = usage["input_tokens"]
+        receipt["output_tokens"] = usage["output_tokens"]
+        receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
+    except HTTPError as exc:
+        receipt["fallback"] = f"http_{exc.code}"
+    except (URLError, OSError, HTTPException) as exc:
+        reason = getattr(exc, "reason", exc)
+        receipt["fallback"] = "timeout" if isinstance(reason, TimeoutError) else "network_error"
+    except (KeyError, TypeError, ValueError):
+        receipt["fallback"] = "invalid_response"
+    receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
+    return receipt
+
+
 def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
     """Ask Jev to choose among ``legal`` actions by looking at ``image``.
 

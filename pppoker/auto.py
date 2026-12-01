@@ -107,6 +107,30 @@ def decide_action(view, *, seed=0, temperature=0.35, trials=72):
     return plan["chosen"], plan
 
 
+class PositionReader:
+    """Cached Jev position read: the button moves once per hand, so a short
+    TTL avoids one vision call per loop cycle."""
+
+    def __init__(self, ttl=45.0):
+        self.ttl = ttl
+        self._position = None
+        self._at = -float("inf")
+
+    def __call__(self, image):
+        now = time.monotonic()
+        if self._position and now - self._at < self.ttl:
+            return self._position
+        try:
+            from .jev_vision import read_position
+            receipt = read_position(image, timeout=15)
+        except (ValueError, OSError):
+            receipt = {"fallback": "no_key"}
+        self._at = now
+        if receipt.get("position"):
+            self._position = receipt["position"]
+        return self._position
+
+
 def pick_window(scout):
     windows = scout.windows()
     if not windows:
@@ -116,7 +140,7 @@ def pick_window(scout):
 
 def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=0,
               temperature=0.35, trials=72, reader=read_pppoker, decide=decide_action,
-              targets_fn=pppoker_targets):
+              targets_fn=pppoker_targets, position_reader=None):
     """Capture, read, decide, and — if requested — re-verify and click once."""
     from PIL import Image
     import tempfile
@@ -129,8 +153,13 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             return Image.open(path).copy(), ocr
 
     image, ocr = capture_state()
+    position = None
+    if position_reader is not None:
+        from .parse import legal_actions
+        if legal_actions(ocr["items"], height=ocr.get("height")):
+            position = position_reader(image)
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
-                  width=ocr.get("width"), height=ocr.get("height"))
+                  width=ocr.get("width"), height=ocr.get("height"), position=position)
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn",
                 "hand": view.get("hand"), "seq": view.get("seq")}
@@ -182,7 +211,9 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
 def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
         temperature=0.35, trials=72, interval=1.0, reader=read_pppoker,
         decide=decide_action, targets_fn=pppoker_targets, on_advice=None,
-        journal=None, session_id=None):
+        journal=None, session_id=None, position_reader=None):
+    if position_reader is None:
+        position_reader = PositionReader()
     profile = validate_profile(profile)
     if click and window_id is None:
         window_id = pick_window(scout)
@@ -201,7 +232,8 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             try:
                 turn = play_turn(scout, profile, click=click, window_id=window_id, control=control,
                                  seed=seed, temperature=temperature, trials=trials,
-                                 reader=reader, decide=decide, targets_fn=targets_fn)
+                                 reader=reader, decide=decide, targets_fn=targets_fn,
+                                 position_reader=position_reader)
             except SessionStopped:
                 break
             except CalibrationRequired as exc:
