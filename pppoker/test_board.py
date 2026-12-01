@@ -14,7 +14,7 @@ def _image():
 
 class BoardRegionTests(unittest.TestCase):
     def test_default_region(self):
-        self.assertEqual(board_region(None), (680, 710, 900, 810))
+        self.assertEqual(board_region(None), (650, 690, 980, 840))
 
     def test_profile_region_overrides(self):
         self.assertEqual(board_region({"board_region": (1, 2, 3, 4)}), (1, 2, 3, 4))
