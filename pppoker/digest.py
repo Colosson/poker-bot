@@ -18,8 +18,12 @@ PREFLOP_ACTIONS = {"call", "call any", "raise", "raise to", "bet", "all-in", "al
 AGGRESSIVE = {"raise", "raise to", "bet", "all-in", "allin"}
 
 
+def _connect(db_path):
+    return sqlite3.connect(db_path, timeout=5)
+
+
 def build(db_path):
-    db = sqlite3.connect(db_path)
+    db = _connect(db_path)
     rows = db.execute(
         "SELECT payload FROM events WHERE kind='decision' ORDER BY id"
     ).fetchall()
@@ -72,7 +76,7 @@ def build(db_path):
 
 def session_list(db_path):
     """Per-session summary: hands, chips and BB/100 for each session."""
-    db = sqlite3.connect(db_path)
+    db = _connect(db_path)
     rows = db.execute(
         "SELECT session_id, payload FROM events WHERE kind='hand_result' ORDER BY id"
     ).fetchall()

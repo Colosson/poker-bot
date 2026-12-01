@@ -145,7 +145,15 @@ class Handler(BaseHTTPRequestHandler):
                     log_tail = "\n".join(LOG.read_text().splitlines()[-12:])
                 except (FileNotFoundError, OSError):
                     pass
-            digest = build_digest(DB) if DB.exists() else {}
+            digest, rivals, sessions = {}, [], []
+            try:
+                digest = build_digest(DB) if DB.exists() else {}
+            except Exception:
+                digest = {}
+            try:
+                rivals = profiles.summaries()
+            except Exception:
+                rivals = []
             coach = ""
             try:
                 coach = COACH_LOG.read_text()[-1500:]
@@ -156,16 +164,19 @@ class Handler(BaseHTTPRequestHandler):
                 verdicts = VERDICTS.read_text()[-1500:]
             except (FileNotFoundError, OSError):
                 pass
-            from cash_strategy.knobs import change_history
-            history = change_history()[-6:]
-            sessions = []
+            history = []
+            try:
+                from cash_strategy.knobs import change_history
+                history = change_history()[-6:]
+            except Exception:
+                pass
             try:
                 from .digest import session_list
                 sessions = session_list(DB)
             except Exception:
-                pass
+                sessions = []
             self._json({"running": running, "live": live, "digest": digest,
-                        "rivals": profiles.summaries(), "log": log_tail,
+                        "rivals": rivals, "log": log_tail,
                         "coach": coach, "verdicts": verdicts,
                         "history": history, "sessions": sessions[-8:]})
             return
