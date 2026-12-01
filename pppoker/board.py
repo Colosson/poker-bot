@@ -13,7 +13,7 @@ def board_region(table=None):
     """Return the (x0, y0, x1, y1) box containing the community cards."""
     if table and table.get("board_region"):
         return tuple(table["board_region"])
-    return (680, 710, 900, 810)
+    return (650, 690, 980, 840)
 
 
 def _red_fraction(image, box):
@@ -41,3 +41,31 @@ def board_cards(image, items, table=None):
         color = "red" if _red_fraction(image, box) > 0.02 else "black"
         cards.append({"rank": rank, "suit_color": color, "x": x, "y": y})
     return cards
+
+
+def zoomed_board_cards(image, scout, table=None):
+    """Re-read the board region zoomed 4x and re-OCR it (for missed ranks)."""
+    import tempfile
+    from pathlib import Path
+    x0, y0, x1, y1 = board_region(table)
+    crop = image.crop((x0, y0, x1, y1))
+    crop = crop.resize(((x1 - x0) * 4, (y1 - y0) * 4), Image.Resampling.LANCZOS)
+    with tempfile.TemporaryDirectory(prefix="pppoker-board-") as tmp:
+        path = Path(tmp) / "board.png"
+        crop.save(path)
+        items = scout.ocr(str(path))["items"]
+    cards, seen = [], set()
+    for item in items:
+        text = (item.get("text") or "").strip()
+        if len(text) != 1 or text not in RANKS:
+            continue
+        x = x0 + (item.get("x", 0) + item.get("w", 0) / 2) / 4
+        y = y0 + (item.get("y", 0) + item.get("h", 0) / 2) / 4
+        key = round(x / 24)
+        if key in seen:
+            continue
+        seen.add(key)
+        box = (max(0, int(x) - 4), max(0, int(y) - 4), int(x) + 44, int(y) + 50)
+        color = "red" if _red_fraction(image, box) > 0.02 else "black"
+        cards.append({"rank": text, "suit_color": color, "x": x, "y": y})
+    return sorted(cards, key=lambda c: c["x"])
