@@ -6,7 +6,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from pppoker.vision import vision_turn, run_vision, execute_raise
+from pppoker.vision import (
+    vision_turn, run_vision, execute_raise, preset_amount, preset_for_target,
+)
 from pppoker.auto import SessionStopped
 
 CHECK = {"text": "Check", "x": 700, "y": 898, "w": 60, "h": 20, "conf": 1}
@@ -44,6 +46,26 @@ def fake_decide(image, legal, **kw):
 def fake_review(context, legal, chosen, **kw):
     return {"request_attempted": False, "verdict": "ok", "override": None,
             "fallback": None, "latency_ms": 0}
+
+
+class PresetForTargetTests(unittest.TestCase):
+    def test_pick_closest_fraction(self):
+        presets = {"1/3": (1, 1), "1/2": (2, 2), "2/3": (3, 3), "pot": (4, 4)}
+        self.assertEqual(preset_for_target(presets, 70, pot=100, to_call=0, stack=1000), "2/3")
+
+    def test_pick_closest_multiplier(self):
+        presets = {"2x": (1, 1), "2.5x": (2, 2), "3x": (3, 3), "4x": (4, 4)}
+        self.assertEqual(preset_for_target(presets, 48, pot=50, to_call=20, stack=1000), "2.5x")
+
+    def test_allin_for_big_target(self):
+        presets = {"allin": (1, 1), "pot": (2, 2)}
+        self.assertEqual(preset_for_target(presets, 95, pot=50, to_call=0, stack=100), "allin")
+
+    def test_implied_amounts(self):
+        self.assertEqual(preset_amount("2.5x", pot=50, to_call=20), 50.0)
+        self.assertEqual(preset_amount("1/2", pot=100, to_call=0), 50.0)
+        self.assertEqual(preset_amount("pot", pot=80, to_call=0), 80.0)
+        self.assertIsNone(preset_amount("allin", pot=80, to_call=0))
 
 
 class VisionTurnTests(unittest.TestCase):
