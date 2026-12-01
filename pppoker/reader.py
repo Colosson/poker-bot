@@ -185,8 +185,15 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         receipt = read_board_fn(image)
         ranks = receipt.get("board") if isinstance(receipt, dict) else None
         if ranks and len(ranks) == len(board_raw):
-            board_raw = [dict(c, rank=ranks[i]) for i, c in enumerate(board_raw)]
-            assumed.append("board_ranks_jev")
+            # Keep the OCR ranks when present; Jev fills the positions the OCR
+            # could not read (its stylised glyphs are its weak spot).
+            changed = False
+            for i, card in enumerate(board_raw):
+                if card.get("rank") == "?":
+                    card["rank"] = ranks[i]
+                    changed = True
+            if changed:
+                assumed.append("board_ranks_jev")
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
         zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
