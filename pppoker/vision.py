@@ -15,6 +15,7 @@ from PIL import Image
 
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
+from .board import board_cards
 from .parse import button_points, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
@@ -47,7 +48,11 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             return result
         with Image.open(path) as im:
             image = im.convert("RGB")
-        receipt = decide(image, legal, key=key, timeout=timeout, context=parsed)
+            board = board_cards(image, items)
+        context = dict(parsed)
+        if board:
+            context["board"] = board
+        receipt = decide(image, legal, key=key, timeout=timeout, context=context)
         result.update(receipt)
         chosen = receipt.get("chosen")
         if chosen is None:
