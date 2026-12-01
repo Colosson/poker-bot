@@ -27,12 +27,14 @@ def _red_fraction(image, box):
     return red / len(px)
 
 
-def board_cards(image, items, table=None):
+def board_cards(image, items, table=None, exclude=None):
     """Return community-card dicts ``{"rank", "suit_color", "x", "y"}``.
 
     The board is the densest horizontal row of single-rank letters in the
     table's middle band, which makes the reader independent of the window
-    layout (the board moves when the client is resized).
+    layout (the board moves when the client is resized). ``exclude`` is an
+    optional list of (x, y) points (e.g. the hero's hole cards) that ranks
+    must stay away from.
     """
     if table and table.get("board_region"):
         return _board_cards_in(image, items, *table["board_region"])
@@ -46,6 +48,9 @@ def board_cards(image, items, table=None):
         x, y = item.get("x", 0), item.get("y", 0)
         if (len(text) != 1 or text not in RANKS
                 or not (y0 <= y <= y1) or not (x0 <= x <= x1)):
+            continue
+        if exclude and any(abs(x - hx) <= 45 and abs(y - hy) <= 45
+                           for hx, hy in exclude):
             continue
         placed = False
         for key in list(rows):
