@@ -75,9 +75,8 @@ async function get(url){const r=await fetch(url);return r.json();}
 function act(op){fetch('/api/'+op,{method:'POST'}).then(()=>refresh());}
 function esc(s){return String(s??'—').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
 function kv(list){return list.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')||'<span class="dim">—</span>';}
-async function refresh(){
- try{
-  const s=await get('/api/state');
+const INITIAL={};
+function render(s){
   document.getElementById('state').textContent=s.running?'● corriendo':'○ pausado';
   const t=s.live&&s.live.last_turn||{};
   const lv=[['Acción',t.label],['Cartas',(t.cards||[]).join(' ')],['Board',(t.board||[]).join(' ')],
@@ -99,15 +98,69 @@ async function refresh(){
   document.getElementById('verdicts').textContent=s.verdicts||'—';
   const hist=(s.history||[]).map(h=>`${h.name}: ${h.from} → ${h.to} (${h.source})`).join('\n');
   document.getElementById('history').innerHTML='<pre style="white-space:pre-wrap;font-size:12px">'+(hist||'—')+'</pre>';
- }catch(e){document.getElementById('state').textContent='sin conexión: '+e.message;}
 }
-refresh();setInterval(refresh,3000);
+async function refresh(){
+ try{render(await get('/api/state'));}
+ catch(e){render(INITIAL);document.getElementById('state').textContent='sin conexión: '+e.message;}
+}
+render(INITIAL);refresh();setInterval(refresh,3000);
 </script></body></html>"""
 
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     auto_process = None
+
+
+def build_state():
+    """The dashboard data (shared by the page and /api/state)."""
+    live = None
+    try:
+        live = json.loads(_live_status_path().read_text())
+    except (FileNotFoundError, ValueError):
+        pass
+    try:
+        digest = build_digest(DB) if DB.exists() else {}
+    except Exception:
+        digest = {}
+    try:
+        rivals = profiles.summaries()
+    except Exception:
+        rivals = []
+    coach = verdicts = ""
+    try:
+        coach = COACH_LOG.read_text()[-1500:]
+    except (FileNotFoundError, OSError):
+        pass
+    try:
+        verdicts = VERDICTS.read_text()[-1500:]
+    except (FileNotFoundError, OSError):
+        pass
+    history = []
+    try:
+        from cash_strategy.knobs import change_history
+        history = change_history()[-6:]
+    except Exception:
+        pass
+    sessions = []
+    try:
+        from .digest import session_list
+        sessions = session_list(DB)
+    except Exception:
+        sessions = []
+    return {"live": live, "digest": digest, "rivals": rivals,
+            "coach": coach, "verdicts": verdicts, "history": history,
+            "sessions": sessions[-8:], "log": "", "running": False}
+
+
+def render_page(state):
+    embedded = json.dumps(state, ensure_ascii=False, default=str).replace("<", "\\u003c")
+    return PAGE.replace(
+        "<span id=\"state\" class=\"dim\">cargando…</span>",
+        "<span id=\"state\" class=\"dim\">○ pausado</span>"
+    ).replace(
+        "const INITIAL={};",
+        "const INITIAL=" + embedded + ";")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -136,7 +189,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/":
-            body = PAGE.encode()
+            body = render_page(build_state()).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -146,53 +199,15 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
         if self.path == "/api/state":
-            live = None
-            try:
-                live = json.loads(_live_status_path().read_text())
-            except (FileNotFoundError, ValueError):
-                pass
+            state = build_state()
             process = self.server.auto_process
-            running = process is not None and process.poll() is None
-            log_tail = ""
-            if not running:
+            state["running"] = process is not None and process.poll() is None
+            if not state["running"]:
                 try:
-                    log_tail = "\n".join(LOG.read_text().splitlines()[-12:])
+                    state["log"] = "\n".join(LOG.read_text().splitlines()[-12:])
                 except (FileNotFoundError, OSError):
                     pass
-            digest, rivals, sessions = {}, [], []
-            try:
-                digest = build_digest(DB) if DB.exists() else {}
-            except Exception:
-                digest = {}
-            try:
-                rivals = profiles.summaries()
-            except Exception:
-                rivals = []
-            coach = ""
-            try:
-                coach = COACH_LOG.read_text()[-1500:]
-            except (FileNotFoundError, OSError):
-                pass
-            verdicts = ""
-            try:
-                verdicts = VERDICTS.read_text()[-1500:]
-            except (FileNotFoundError, OSError):
-                pass
-            history = []
-            try:
-                from cash_strategy.knobs import change_history
-                history = change_history()[-6:]
-            except Exception:
-                pass
-            try:
-                from .digest import session_list
-                sessions = session_list(DB)
-            except Exception:
-                sessions = []
-            self._json({"running": running, "live": live, "digest": digest,
-                        "rivals": rivals, "log": log_tail,
-                        "coach": coach, "verdicts": verdicts,
-                        "history": history, "sessions": sessions[-8:]})
+            self._json(state)
             return
         self._json({"error": "not found"}, 404)
 
