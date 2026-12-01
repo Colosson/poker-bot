@@ -40,7 +40,7 @@ def board_cards(image, items, table=None, exclude=None):
         return _board_cards_in(image, items, *table["board_region"])
     height = image.height if image is not None else 949
     width = image.width if image is not None else 1512
-    y0, y1 = 0.30 * height, 0.88 * height
+    y0, y1 = 0.30 * height, 0.75 * height
     x0, x1 = 0.38 * width, 0.62 * width
     rows = {}
     for item in items:
