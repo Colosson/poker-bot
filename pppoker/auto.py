@@ -170,7 +170,13 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
                 "hand": view.get("hand"), "seq": view.get("seq")}
     chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
     result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan,
-              "hand": view.get("hand"), "seq": view.get("seq")}
+              "hand": view.get("hand"), "seq": view.get("seq"),
+              "context": {
+                  "hero_cards": next(s for s in view["seats"] if s["seat"] == view["hero"]).get("cards"),
+                  "board": view.get("board"), "pot": view.get("pot"),
+                  "to_call": view.get("to_call"), "assumed": view.get("assumed"),
+                  "street": view.get("street"),
+              }}
     if not click:
         result["reason"] = "advisory"
         return result
