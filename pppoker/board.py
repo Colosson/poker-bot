@@ -6,6 +6,8 @@ from the card's pixels. Exact suit (heart vs diamond, spade vs club) needs a
 richer calibration set and is left for a follow-up.
 """
 
+from PIL import Image
+
 RANKS = set("23456789TJQKA")
 
 
