@@ -134,6 +134,74 @@
         0.328,
         6.333333333333333
       ]
+    },
+    "40|OOP|two_pair_plus|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.059027777777777776,
+        19.5
+      ],
+      "spots": 238
+    },
+    "60|OOP|top_pair_overpair|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.05787037037037037,
+        29.5
+      ],
+      "spots": 275
+    },
+    "60|OOP|two_pair_plus|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.046153846153846156,
+        29.5
+      ],
+      "spots": 233
+    },
+    "100|IP|top_pair_overpair|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.12422839506172839,
+        49.5
+      ],
+      "spots": 67
+    },
+    "100|IP|two_pair_plus|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.6222222222222222,
+        49.5
+      ],
+      "spots": 45
+    },
+    "100|OOP|top_pair_overpair|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        1.0205223880597014,
+        49.5
+      ],
+      "spots": 254
+    },
+    "100|OOP|two_pair_plus|HU": {
+      "selected": "all_in",
+      "spr_range": [
+        0.4363425925925926,
+        49.5
+      ],
+      "spots": 250
+    },
+    "100|OOP|two_pair_plus|multiway": {
+      "selected": "all_in",
+      "spr_range": [
+        0.3663194444444444,
+        33.0
+      ],
+      "spots": 105
     }
+  },
+  "deep_cells": {
+    "source": "ajuste-cash-deep-20261130",
+    "selected": 8
   }
 }

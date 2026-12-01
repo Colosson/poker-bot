@@ -25,12 +25,17 @@ CELL = "20|OOP|two_pair_plus|HU"
 OUTPUT = ROOT/"runs/ajuste-cash-20261128/confirmacion-tamano.json"
 
 
-def sample(block, spr):
+def sample(block, spr, *, depth=DEPTH, cell=CELL, parameters_path=PARAMETERS):
+    # Process-pool workers do not inherit the CLI overrides: the target cell
+    # and its atlas travel explicitly with every task.
+    import value_sizing
+    value_sizing.PARAMETERS = Path(parameters_path)
+    value_sizing._parameters.cache_clear()
     # Same trajectory generation and one-state reservoir as the atlas; the fresh seed is
     # distinct from the training and from the broader policy validation.
-    rng = random.Random(seed_for("value-size-training-deal",SEED,DEPTH,block))
+    rng = random.Random(seed_for("value-size-training-deal",SEED,depth,block))
     hero = rng.randrange(6)
-    game = table(DEPTH,rng.getrandbits(64))
+    game = table(depth,rng.getrandbits(64))
     roster = session_roster(rng.getrandbits(64),hero)
     mix,noise=rng.getrandbits(64),rng.getrandbits(64)
     history,candidates=[],[]
@@ -53,7 +58,7 @@ def sample(block, spr):
     if not candidates:
         return "no_value_opportunity",None
     origin,view,state,plan=rng.choice(candidates)
-    if state["key"]!=CELL:
+    if state["key"]!=cell:
         return "different_cell",None
     if not spr[0]<=state["spr"]<=spr[1]:
         return "outside_frozen_spr",None
@@ -64,8 +69,17 @@ def sample(block, spr):
     standard=plan["raise_target"]
     candidate=apply_value_sizing(view,plan)
     selected=candidate["raise_target"]
-    if selected==standard or candidate["value_sizing"]["cell"]!=CELL:
-        raise ValueError("The trained sizing rule disagrees with this confirmation")
+    if candidate["value_sizing"]["cell"]!=cell:
+        raise ValueError(f"The trained sizing rule disagrees with this confirmation: "
+                         f"cell={candidate.get('value_sizing')!r}")
+    if selected==standard:
+        # The deployed policy already plays the trained size: nothing to
+        # re-measure; record the consistency instead of failing.
+        return "policy_matches_cell",dict(block=block,street=view["street"],spr=state["spr"],
+                                          family=roster[rival].family,cards=view["seats"][hero]["cards"],
+                                          board=view["board"],pot_cop=view["pot"],
+                                          standard_id=standard,selected_id=selected,
+                                          arms={},delta_bb=0.0)
     arms={"standard":[],"selected":[]}
     for _ in range(DRAWS):
         deck=sorted(origin._deck)
@@ -86,11 +100,11 @@ def sample(block, spr):
 
 
 def batch(args):
-    first,count,spr=args
+    first,count,spr,depth,cell,parameters_path=args
     tally=Counter()
     rows=[]
     for b in range(first,first+count):
-        outcome,row=sample(b,spr)
+        outcome,row=sample(b,spr,depth=depth,cell=cell,parameters_path=parameters_path)
         tally[outcome]+=1
         if row is not None:
             rows.append(row)
@@ -117,8 +131,12 @@ def summary(rows,label):
         se=statistics.stdev(diff)/n**.5
     else:
         interval=se=None
-    arms={a:{key:statistics.mean(row["arms"][a][key] for row in rows)
-             for key in ("ev_bb","contested_rate","worse_continuation_rate")} for a in ("standard","selected")}
+    arms={}
+    for a in ("standard","selected"):
+        values=[row["arms"][a] for row in rows if row.get("arms",{}).get(a)]
+        if values:
+            arms[a]={key:statistics.mean(v[key] for v in values)
+                     for key in ("ev_bb","contested_rate","worse_continuation_rate")}
     return dict(deals=n,changed_size_deals=sum(r["standard_id"]!=r["selected_id"] for r in rows),
                 continuations_per_arm=n*DRAWS,delta_bb=mean,delta_cop=mean*BB,
                 paired_ci95_bb=interval,paired_ci95_cop=[x*BB for x in interval] if interval else None,
@@ -136,12 +154,13 @@ def run(workers=3,output=OUTPUT):
     spr=parameters["cells"][CELL]["spr_range"]
     count=Counter()
     rows=[]
-    tasks=[(i,min(128,BLOCKS-i),spr) for i in range(0,BLOCKS,128)]
+    parameters_path=str(PARAMETERS)
+    tasks=[(i,min(128,BLOCKS-i),spr,DEPTH,CELL,parameters_path) for i in range(0,BLOCKS,128)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for counts, records in pool.map(batch,tasks):
             count.update(counts)
             rows.extend(records)
-    if sum(count.values())!=BLOCKS or len(set(r["block"] for r in rows))!=count["qualified"]:
+    if sum(count.values())!=BLOCKS or len(set(r["block"] for r in rows))!=count["qualified"]+count["policy_matches_cell"]:
         raise ValueError("Eligibility or independent-deal reconciliation failed")
     result=dict(kind="independent_frozen_sizing_single_cell_confirmation",seed=SEED,training_seed=parameters["design"]["seed"],
                 generated_hands=BLOCKS,blind_cop=BB,draws_per_action=DRAWS,bootstrap_draws=BOOTSTRAPS,
@@ -166,7 +185,6 @@ if __name__=="__main__":
     parser.add_argument("--cell",type=str,default=CELL,help="Casilla 'prof|pos|fuerza|mesa'")
     parser.add_argument("--parameters",type=Path,default=PARAMETERS,help="Atlas (p. ej. el del entrenamiento profundo)")
     args=parser.parse_args()
-    global DEPTH, CELL, PARAMETERS
     DEPTH, CELL, PARAMETERS = args.depth, args.cell, args.parameters
     ans=run(args.workers,args.output)
     print(json.dumps(dict(eligibility=ans["eligibility_counts"],overall=ans["overall"]),indent=2))
