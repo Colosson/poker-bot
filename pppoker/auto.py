@@ -230,6 +230,7 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             "started_utc": datetime.now(timezone.utc).isoformat(),
         })
     last = (0, 0)
+    seq_counter = 0
     try:
         while True:
             if control is not None:
@@ -244,9 +245,9 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             except CalibrationRequired as exc:
                 turn = {"acted": False, "reason": "incomplete_reading", "detail": str(exc)}
             if journal is not None and session_id and turn.get("chosen") is not None:
-                hand, seq = int(turn.get("hand") or 0), int(turn.get("seq") or 0)
-                journal.append(session_id, hand, seq, "decision", turn)
-                last = (hand, seq)
+                seq_counter += 1
+                journal.append(session_id, 0, seq_counter, "decision", turn)
+                last = (0, seq_counter)
             report(turn)
             if control is not None:
                 control.wait(interval)
