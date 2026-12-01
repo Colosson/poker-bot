@@ -217,8 +217,9 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if to_call:
         aggressor = (button + 4) % n_players
         if aggressor != 0:
-            seats[aggressor]["bet"] = to_call
-            seats[aggressor]["committed"] = max(seats[aggressor]["committed"], to_call)
+            faced = to_call + seats[0]["bet"]  # bet faced = to_call + hero's street chips
+            seats[aggressor]["bet"] = faced
+            seats[aggressor]["committed"] = max(seats[aggressor]["committed"], faced)
         assumed.append("raiser" if to_call > big_i else "limper")
     leftover = pot - sum(s["committed"] for s in seats)
     if leftover > 0:
