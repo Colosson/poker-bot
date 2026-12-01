@@ -143,7 +143,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     board_raw = board_cards(image, items, table=table) if image is not None else []
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
-        board_raw = zoomed_board_cards(image, scout, table=table)
+        board_raw = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
     board = _board_suited(board_raw[:5])
     if board:
         assumed.append("board_suits")
