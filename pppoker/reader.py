@@ -161,7 +161,7 @@ def _board_strip(image, cards):
 
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6,
-                 read_board_fn=None):
+                 read_board_fn=None, read_hero_fn=None):
     """Recognize a PPPoker table capture into a policy-ready view dict.
 
     ``image`` is a PIL Image of the table window; ``items`` are the OCR items
@@ -199,8 +199,14 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         cards, hero_positions = read_hero_cards(image, scout, with_positions=True)
     else:
         cards = list(hero_cards) if hero_cards is not None else []
-    cards = _complete_cards(cards)
     assumed = ["blinds"] if assumed_blinds else []
+    if len(cards) < 2 and read_hero_fn is not None:
+        receipt = read_hero_fn(image)
+        jev_cards = receipt.get("cards") if isinstance(receipt, dict) else None
+        if jev_cards:
+            cards = list(jev_cards)
+            assumed.append("hero_cards_jev")
+    cards = _complete_cards(cards)
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
