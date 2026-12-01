@@ -119,29 +119,46 @@ def decide_action(view, *, seed=0, temperature=0.35, trials=72):
 
 
 class PositionReader:
-    """Cached Jev position read: the button moves once per hand, so the read
-    is reused while the hero's cards stay the same and refreshed per hand."""
+    """Per-hand Jev position read, constrained by the poker rotation.
 
-    def __init__(self, ttl=45.0):
-        self.ttl = ttl
+    The button advances exactly one seat per hand, so within a hand the
+    cached position never changes and a fresh read is accepted only when the
+    hero's cards changed (a new hand). The rotation rule (BTN -> SB -> BB ->
+    UTG -> HJ -> CO) guards against Jev's per-call oscillation, which flipped
+    the position mid-hand and made the engine decide one thing and click
+    another.
+    """
+
+    ROTATION = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
+
+    def __init__(self):
         self._position = None
-        self._at = -float("inf")
         self._key = None
 
-    def __call__(self, image, cards=None):
-        key = tuple(sorted(cards or [])) or None
-        now = time.monotonic()
-        if key and key == self._key and self._position and now - self._at < self.ttl:
+    def get(self):
+        return self._position
+
+    def update(self, image, cards_key):
+        """Refresh when the hand changed; returns the position to use."""
+        if not cards_key or cards_key == self._key:
             return self._position
+        self._key = cards_key
         try:
             from .jev_vision import read_position
             receipt = read_position(image, timeout=15)
         except (ValueError, OSError):
             receipt = {"fallback": "no_key"}
-        self._at = now
-        if receipt.get("position"):
-            self._position = receipt["position"]
-        self._key = key
+        read = receipt.get("position")
+        if self._position is None:
+            # Cold start: trust Jev.
+            self._position = read if read in self.ROTATION else None
+        else:
+            # The button advances one seat per hand (two if a hand was sat
+            # out); anything else Jev returns is vision noise.
+            index = self.ROTATION.index(self._position)
+            expected = self.ROTATION[(index + 1) % 6]
+            skipped = self.ROTATION[(index + 2) % 6]
+            self._position = read if read in (expected, skipped) else expected
         return self._position
 
 
@@ -198,20 +215,29 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     image, ocr = capture_state()
     position = None
     if position_reader is not None:
-        from .parse import legal_actions, parse_table
+        from .parse import legal_actions
         if legal_actions(ocr["items"], height=ocr.get("height")):
-            # The position changes per hand; key the cache with the OCR card
-            # texts so a fast new hand triggers a fresh read.
-            cards_signature = parse_table(ocr["items"]).get("hero_cards") or []
-            position = position_reader(image, cards=cards_signature)
+            position = position_reader.get()
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
-    # The reader has no hand/seq source; give the engine's RNG a varying
-    # public turn identifier instead of the frozen (0, 0).
     view["hand"] = 0
     view["seq"] = next(_view_seq)
     ctx = _view_context(view)
+    if position_reader is not None and len(ctx.get("hero_cards") or []) == 2:
+        # The position is read once per hand: when the cards changed (a new
+        # hand), refresh it and rebuild the view so the decision uses the
+        # correct seat layout from the first moment.
+        cards_key = tuple(sorted(ctx["hero_cards"]))
+        new_position = position_reader.update(image, cards_key)
+        if new_position and new_position != position:
+            view = reader(image, table=profile, scout=scout, items=ocr["items"],
+                          width=ocr.get("width"), height=ocr.get("height"),
+                          position=new_position,
+                          read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+            view["hand"] = 0
+            view["seq"] = next(_view_seq)
+            ctx = _view_context(view)
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn", "context": ctx,
                 "hand": view.get("hand"), "seq": view.get("seq")}

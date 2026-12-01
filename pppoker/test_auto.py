@@ -203,3 +203,40 @@ class JournalingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PositionReaderTests(unittest.TestCase):
+    def test_rotation_guards_against_vision_noise(self):
+        from unittest import mock
+        from pppoker.auto import PositionReader
+        reader = PositionReader()
+        answers = iter(["SB", "BB", "UTG"])  # cold start + per-hand reads
+        with mock.patch("pppoker.jev_vision.read_position",
+                        side_effect=lambda image, timeout: {"position": next(answers)}):
+            self.assertEqual(reader.update(None, ("As", "Kd")), "SB")   # cold start
+            self.assertEqual(reader.update(None, ("As", "Kd")), "SB")   # same hand: cached
+            # New hand; Jev says "BB" (= the +1 rotation): accepted.
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "BB")
+            # New hand; Jev says "UTG" (+1 from BB): accepted.
+            self.assertEqual(reader.update(None, ("7s", "2c")), "UTG")
+
+    def test_rotation_overrides_backward_flip(self):
+        from unittest import mock
+        from pppoker.auto import PositionReader
+        reader = PositionReader()
+        answers = iter(["SB", "SB"])  # cold start SB, then a backward repeat
+        with mock.patch("pppoker.jev_vision.read_position",
+                        side_effect=lambda image, timeout: {"position": next(answers)}):
+            self.assertEqual(reader.update(None, ("As", "Kd")), "SB")
+            # New hand but Jev repeats SB: the button advances anyway -> BB.
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "BB")
+
+    def test_skipped_hand_advances_two_seats(self):
+        from unittest import mock
+        from pppoker.auto import PositionReader
+        reader = PositionReader()
+        answers = iter(["SB", "UTG"])  # cold start SB, then a sat-out hand
+        with mock.patch("pppoker.jev_vision.read_position",
+                        side_effect=lambda image, timeout: {"position": next(answers)}):
+            self.assertEqual(reader.update(None, ("As", "Kd")), "SB")
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "UTG")
