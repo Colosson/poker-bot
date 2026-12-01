@@ -144,6 +144,16 @@ def read_board(image, *, key=None, timeout=20):
             ),
             "criteria": criteria,
         }
+        suits = {"s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs"}
+        suits["none"] = "there is no card at that position"
+        questions[f"suit_{index}"] = {
+            "type": "choice",
+            "instructions": (
+                f"What is the suit of card number {index + 1} in the strip? "
+                f"Choose none if there is no card at that position."
+            ),
+            "criteria": suits,
+        }
     body = {
         "model": MODEL,
         "state": {"table": ref},
@@ -164,8 +174,9 @@ def read_board(image, *, key=None, timeout=20):
         for index in range(5):
             answer = payload["answers"].get(f"rank_{index}", {})
             chosen = answer.get("choice")
-            if chosen and chosen != "none":
-                ranks.append(str(chosen))
+            suit = payload["answers"].get(f"suit_{index}", {}).get("choice")
+            if chosen and chosen != "none" and suit and suit in _SUITS:
+                ranks.append(f"{chosen}{suit}")
             else:
                 break
         receipt["board"] = ranks
