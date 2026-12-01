@@ -68,6 +68,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if context.get("to_call") and context.get("pot"):
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)
+        result["context"] = context
         receipt = decide(image, legal, key=key, timeout=timeout, context=context)
         result.update(receipt)
         chosen = receipt.get("chosen")
