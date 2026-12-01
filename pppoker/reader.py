@@ -85,19 +85,18 @@ def _street(board):
 
 
 def _board_suited(board_raw):
-    """Assign distinct suits by color: red -> h then d, black -> s then c.
-
-    The exact suit pip is not read yet (paso 3.2); this keeps every board card
-    with a valid, distinct code instead of dropping same-color duplicates.
-    """
+    """Assign suits: the exact suit read by vision when present, else distinct
+    by colour (red -> h then d, black -> s then c)."""
     counts = {"red": 0, "black": 0}
     suits = {"red": ("h", "d"), "black": ("s", "c")}
     codes = []
     for card in board_raw:
-        color = card.get("suit_color", "black")
-        color = color if color in suits else "black"
-        suit = suits[color][min(counts[color], 1)]
-        counts[color] += 1
+        suit = card.get("suit")
+        if not suit:
+            color = card.get("suit_color", "black")
+            color = color if color in suits else "black"
+            suit = suits[color][min(counts[color], 1)]
+            counts[color] += 1
         codes.append(card["rank"] + suit)
     return _complete_cards(codes)
 
@@ -214,17 +213,17 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if board_raw and read_board_fn is not None:
         strip = _board_strip(image, board_raw)
         receipt = read_board_fn(strip) if strip is not None else None
-        ranks = receipt.get("board") if isinstance(receipt, dict) else None
-        if ranks and len(ranks) == len(board_raw):
-            # Keep the OCR ranks when present; Jev fills the positions the OCR
-            # could not read (its stylised glyphs are its weak spot).
-            changed = False
+        codes = receipt.get("board") if isinstance(receipt, dict) else None
+        if codes and len(codes) == len(board_raw):
+            # Keep the OCR ranks when present; Jev fills the missing ranks and
+            # provides the exact suit for every card.
             for i, card in enumerate(board_raw):
-                if card.get("rank") == "?":
-                    card["rank"] = ranks[i]
-                    changed = True
-            if changed:
-                assumed.append("board_ranks_jev")
+                code = codes[i]
+                if len(code) == 2 and code[0] in RANKS and code[1] in "shdc":
+                    if card.get("rank") == "?":
+                        card["rank"] = code[0]
+                    card["suit"] = code[1]
+            assumed.append("board_cards_jev")
     if len(board_raw) in (1, 2) and scout is not None:
         from .board import zoomed_board_cards
         zoomed = zoomed_board_cards(image, scout, table=table, anchor=board_raw)
