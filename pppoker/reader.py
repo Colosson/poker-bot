@@ -9,6 +9,10 @@ Reading is honest about what it could not verify: ``assumed`` lists which
 fields were filled with assumptions (Mateo's minimum reading, paso 2.2).
 """
 
+import json
+import time
+from pathlib import Path
+
 from .board import board_cards
 from .card_reader import read_hero_cards
 from .parse import hero_stack, legal_actions, parse_table
@@ -23,6 +27,25 @@ _SUIT_FALLBACK = ("s", "h", "d", "c")
 # Last successfully read blinds, reused when the header is not visible in a
 # capture (the blinds do not change within a table session).
 _blinds_cache = {}
+
+_debug_dumps = 0
+
+
+def _dump_board_debug(image, items, board_raw):
+    """Save failing board reads for offline calibration (bounded)."""
+    global _debug_dumps
+    if _debug_dumps >= 20:
+        return
+    _debug_dumps += 1
+    folder = Path(__file__).resolve().parents[1] / "runs" / "debug-board"
+    folder.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%H%M%S")
+    try:
+        image.save(folder / f"board-{stamp}-{_debug_dumps}.png")
+        (folder / f"board-{stamp}-{_debug_dumps}.json").write_text(
+            json.dumps({"items": items, "board_raw": board_raw}, ensure_ascii=False))
+    except OSError:
+        pass
 
 
 class CalibrationRequired(NotImplementedError):
@@ -149,6 +172,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         assumed.append("board_suits")
     street = _street(board)
     if street is None:
+        _dump_board_debug(image, items, board_raw)
         raise CalibrationRequired("Número de cartas comunitarias no reconocido.")
 
     stack = hero_stack(items, width=width, height=height)
