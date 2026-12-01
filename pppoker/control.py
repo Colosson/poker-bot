@@ -51,13 +51,13 @@ PAGE = """<!doctype html>
  .pill{display:inline-block;padding:2px 8px;border-radius:10px;background:#21262d;margin:1px 2px}
 </style></head><body>
 <header>
- <h1>♠ Panel de poker — <span id="state" class="dim">cargando…</span></h1>
- <button id="start" onclick="act('start')">▶ Iniciar bot</button>
- <button id="stop" class="stop" onclick="act('stop')">⏸ Pausar</button>
- <button class="ghost" onclick="act('coach')">🧠 Coach</button>
- <button class="ghost" onclick="act('validate')">⚖ Validar propuestas</button>
- <button class="ghost" onclick="act('apply-verdicts')">✅ Aplicar aprobadas</button>
- <button class="ghost" onclick="act('reset-rivals')">Resetear rivales</button>
+ <h1>♠ Panel de poker — <span id="state" class="dim">○ pausado</span></h1>
+ <form method="post" action="/api/start?redir=1" style="display:inline"><button type="submit">▶ Iniciar bot</button></form>
+ <form method="post" action="/api/stop?redir=1" style="display:inline"><button type="submit" class="stop">⏸ Pausar</button></form>
+ <form method="post" action="/api/coach?redir=1" style="display:inline"><button type="submit" class="ghost">🧠 Coach</button></form>
+ <form method="post" action="/api/validate?redir=1" style="display:inline"><button type="submit" class="ghost">⚖ Validar propuestas</button></form>
+ <form method="post" action="/api/apply-verdicts?redir=1" style="display:inline"><button type="submit" class="ghost">✅ Aplicar aprobadas</button></form>
+ <form method="post" action="/api/reset-rivals?redir=1" style="display:inline"><button type="submit" class="ghost">Resetear rivales</button></form>
 </header>
 <div class="grid">
  <div class="card"><h2>Última lectura</h2><div id="live">—</div></div>
@@ -156,9 +156,6 @@ def build_state():
 def render_page(state):
     embedded = json.dumps(state, ensure_ascii=False, default=str).replace("<", "\\u003c")
     return PAGE.replace(
-        "<span id=\"state\" class=\"dim\">cargando…</span>",
-        "<span id=\"state\" class=\"dim\">○ pausado</span>"
-    ).replace(
         "const INITIAL={};",
         "const INITIAL=" + embedded + ";")
 
@@ -211,10 +208,22 @@ class Handler(BaseHTTPRequestHandler):
             return
         self._json({"error": "not found"}, 404)
 
+    def _done(self, payload, redir=False):
+        if redir:
+            self.send_response(303)
+            self.send_header("Location", "/")
+            self._cors()
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self._json(payload)
+
     def do_POST(self):
-        if self.path == "/api/start":
+        redir = "redir=1" in self.path
+        path = self.path.split("?", 1)[0]
+        if path == "/api/start":
             if self.server.auto_process is not None and self.server.auto_process.poll() is None:
-                self._json({"ok": False, "error": "ya está corriendo"})
+                self._done({"ok": False, "error": "ya está corriendo"}, redir)
                 return
             STOP_FILE.unlink(missing_ok=True)
             _live_status_path().unlink(missing_ok=True)  # quitar estado obsoleto
@@ -224,9 +233,9 @@ class Handler(BaseHTTPRequestHandler):
             with open(LOG, "w") as log:
                 self.server.auto_process = subprocess.Popen(
                     command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-            self._json({"ok": True, "pid": self.server.auto_process.pid})
+            self._done({"ok": True, "pid": self.server.auto_process.pid}, redir)
             return
-        if self.path == "/api/stop":
+        if path == "/api/stop":
             STOP_FILE.touch(exist_ok=True)
             process = self.server.auto_process
             if process is not None and process.poll() is None:
@@ -234,28 +243,28 @@ class Handler(BaseHTTPRequestHandler):
                     process.wait(timeout=20)
                 except subprocess.TimeoutExpired:
                     process.terminate()
-            self._json({"ok": True})
+            self._done({"ok": True}, redir)
             return
-        if self.path == "/api/reset-rivals":
+        if path == "/api/reset-rivals":
             profiles.reset()
-            self._json({"ok": True})
+            self._done({"ok": True}, redir)
             return
-        if self.path == "/api/coach":
+        if path == "/api/coach":
             offline = "--offline" if not (Path.home() / ".config" / "poker-practica" /
                                           "openai.key").is_file() else ""
             command = [sys.executable, "-m", "pppoker.coach"] + ([offline] if offline else [])
             with open(COACH_LOG, "w") as log:
                 subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-            self._json({"ok": True})
+            self._done({"ok": True}, redir)
             return
-        if self.path == "/api/validate":
+        if path == "/api/validate":
             command = [sys.executable, "-m", "experiments.validate_knob",
                        "--blocks", "256", "--workers", "3"]
             with open(VALIDATE_LOG, "w") as log:
                 subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-            self._json({"ok": True})
+            self._done({"ok": True}, redir)
             return
-        if self.path == "/api/apply-verdicts":
+        if path == "/api/apply-verdicts":
             from cash_strategy.knobs import apply as apply_knob
             applied, skipped = [], []
             try:
@@ -273,9 +282,9 @@ class Handler(BaseHTTPRequestHandler):
                     applied.append(f"{proposal['seccion']}.{proposal['perilla']}")
                 except ValueError as error:
                     skipped.append(f"{proposal.get('perilla', '?')} ({error})")
-            self._json({"ok": True, "aplicadas": applied, "omitidas": skipped})
+            self._done({"ok": True, "aplicadas": applied, "omitidas": skipped}, redir)
             return
-        self._json({"error": "not found"}, 404)
+        self._done({"error": "not found"}, redir)
 
 
 def main():
