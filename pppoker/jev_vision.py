@@ -224,21 +224,25 @@ def read_hero_cards_jev(image, *, key=None, timeout=20):
     ref = str(uuid.uuid4())
     questions = {}
     for index in range(2):
+        rank_criteria = {rank: _RANK_LABELS[rank] for rank in _BOARD_RANKS}
+        rank_criteria["none"] = "there is no visible card at that spot"
         questions[f"card_{index}_rank"] = {
             "type": "choice",
             "instructions": (
                 f"The image shows a poker table. What is the rank of the "
                 f"hero's hole card number {index + 1} (the bottom player's "
-                f"cards)?"
+                f"cards)? Choose none if the hero has no visible cards."
             ),
-            "criteria": {rank: _RANK_LABELS[rank] for rank in _BOARD_RANKS},
+            "criteria": rank_criteria,
         }
+        suit_criteria = {"s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs"}
+        suit_criteria["none"] = "there is no visible card at that spot"
         questions[f"card_{index}_suit"] = {
             "type": "choice",
             "instructions": (
                 f"What is the suit of the hero's hole card number {index + 1}?"
             ),
-            "criteria": {"s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs"},
+            "criteria": suit_criteria,
         }
     body = {
         "model": MODEL,

@@ -13,6 +13,7 @@ separate caller that has explicitly enabled a known club/table.
 import argparse
 import json
 import os
+import select
 import subprocess
 import sys
 from pathlib import Path
@@ -42,6 +43,13 @@ class PPPokerScout:
     def request(self, op, **fields):
         self.process.stdin.write(json.dumps(dict(op=op, **fields)) + "\n")
         self.process.stdin.flush()
+        timeout = 45 if op == "ocr" else 15
+        ready, _, _ = select.select([self.process.stdout], [], [], timeout)
+        if not ready:
+            # A hung capture/OCR must not freeze the auto loop forever.
+            self.process.kill()
+            self.process.wait()
+            raise ScoutError(f"El detector no respondió a '{op}' en {timeout}s.")
         line = self.process.stdout.readline()
         if not line:
             raise ScoutError("El detector de ventanas se cerró sin responder.")

@@ -9,6 +9,7 @@ tested and so calibration can land in ``reader.read_pppoker`` independently.
 """
 
 import argparse
+import itertools
 import json
 import os
 import time
@@ -18,6 +19,8 @@ from pathlib import Path
 
 from .reader import CalibrationRequired, read_pppoker, pppoker_targets
 from .scout import PPPokerScout, ScoutError
+
+_view_seq = itertools.count(1)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -84,15 +87,23 @@ def validate_profile(profile):
     return normalized
 
 
+def _action_families(view):
+    """fold/check/call/raise families of a legal menu (raise_to_N collapses to raise)."""
+    families = set()
+    for action in view.get("legal", []):
+        ident = action.get("id") or ""
+        families.add("raise" if ident.startswith("raise_to_") else ident)
+    return sorted(families)
+
+
 def same_turn(a, b):
     """True when two reads describe the same decision to act on."""
-    for key in ("hand", "seq", "actor", "hero", "street", "done", "to_call"):
+    for key in ("actor", "hero", "street", "done", "to_call", "pot"):
         if a.get(key) != b.get(key):
             return False
     if a.get("board") != b.get("board"):
         return False
-    legal = lambda view: sorted(x.get("id") for x in view.get("legal", []))
-    return legal(a) == legal(b)
+    return _action_families(a) == _action_families(b)
 
 
 def action_label(chosen):
@@ -188,6 +199,10 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+    # The reader has no hand/seq source; give the engine's RNG a varying
+    # public turn identifier instead of the frozen (0, 0).
+    view["hand"] = 0
+    view["seq"] = next(_view_seq)
     ctx = _view_context(view)
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn", "context": ctx,
@@ -207,9 +222,13 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     if control is not None:
         control.check()
     fresh_image, fresh_ocr = capture_state()
+    # The fresh re-read only re-verifies the OCR numbers and the button row:
+    # the cards and the board stay as the first read (no second Jev round),
+    # so OCR jitter on stylised glyphs can no longer abort the click.
     fresh = reader(fresh_image, table=profile, scout=scout, items=fresh_ocr["items"],
                    width=fresh_ocr.get("width"), height=fresh_ocr.get("height"),
-                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+                   hero_cards=ctx.get("hero_cards"), board_codes=view.get("board"),
+                   read_board_fn=None, read_hero_fn=None)
     if not same_turn(view, fresh):
         result["reason"] = "table_changed"
         return result
@@ -312,7 +331,21 @@ def try_sync(journal):
     return "Eventos guardados en SQLite; configura la URL y el token de ingesta para Dokploy."
 
 
+def _acquire_instance_lock():
+    """flock on a temp file: only one auto process may click at a time."""
+    import fcntl
+    import tempfile
+    handle = open(Path(tempfile.gettempdir()) / "pppoker-auto.lock", "w")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        raise SystemExit("Ya hay una instancia del auto ejecutándose.")
+    return handle
+
+
 def main():
+    _acquire_instance_lock()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, required=True, help="Perfil JSON del club/mesa")
     parser.add_argument("--mode", choices=("advise", "auto"), default="advise",

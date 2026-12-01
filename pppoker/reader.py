@@ -101,25 +101,27 @@ def _board_suited(board_raw):
     return _complete_cards(codes)
 
 
-def _view_legal(actions_map, to_call, pot, stack, big):
-    """Convert OCR legal actions into the engine's action menu (integer chips)."""
+def _view_legal(actions_map, to_call, pot, stack, big, hero_street=0):
+    """Convert OCR legal actions into the engine's action menu (integer chips).
+
+    ``hero_street`` is what the hero already put in this street (their blind
+    preflop): the minimum raise-to is ``to_call + hero_street + big``, matching
+    the engine's ``current_bet + last_raise``.
+    """
     out = []
     if "fold" in actions_map:
         out.append({"id": "fold", "label": "Retirarse", "amount": 0})
     if "check" in actions_map:
         out.append({"id": "check", "label": "Pasar", "amount": 0})
     if "call" in actions_map:
-        out.append({"id": "call", "label": "Igualar", "amount": to_call})
+        out.append({"id": "call", "label": "Igualar", "amount": min(to_call, stack)})
     if set(actions_map) & {"bet", "raise", "allin"} and stack > to_call:
-        if to_call:
-            floor = to_call + max(to_call, big)  # match the bet + the last raise
-        else:
-            floor = 2 * big  # min-open is to 2 BB (unopened or limped pot)
+        floor = to_call + hero_street + big
         ceiling = stack
         pot_after_call = pot + to_call
         targets = {floor, ceiling}
         for extra in (pot_after_call // 2, pot_after_call):
-            targets.add(min(ceiling, max(floor, to_call + extra)))
+            targets.add(min(ceiling, max(floor, to_call + hero_street + extra)))
         for target in sorted(t for t in targets if floor <= t <= ceiling):
             label = "All-in" if target >= ceiling else ("Apostar" if not to_call else "Subir")
             out.append({"id": f"raise_to_{target}", "label": label, "amount": target})
@@ -179,7 +181,7 @@ def _zoomed_number(scout, image, item, tail=90):
 
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6,
-                 read_board_fn=None, read_hero_fn=None):
+                 read_board_fn=None, read_hero_fn=None, board_codes=None):
     """Recognize a PPPoker table capture into a policy-ready view dict.
 
     ``image`` is a PIL Image of the table window; ``items`` are the OCR items
@@ -202,7 +204,10 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                 zoomed = _zoomed_number(scout, image, item)
                 if zoomed is not None:
                     parsed["pot"] = zoomed
-            elif low.startswith("call") and "any" not in low:
+                else:
+                    parsed["pot_not_zoomed"] = True
+            elif low.startswith("call") and "any" not in low and \
+                    item.get("y", 0) >= 0.72 * (height or 949):
                 zoomed = _zoomed_number(scout, image, item)
                 if zoomed is not None:
                     parsed["to_call"] = zoomed
@@ -229,9 +234,9 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     else:
         cards = list(hero_cards) if hero_cards is not None else []
     assumed = ["blinds"] if assumed_blinds else []
-    if cards and read_hero_fn is not None:
-        # The zoomed OCR is noisy on the hero's stylised glyphs; Jev's read is
-        # authoritative when available (the OCR stays as fallback).
+    if read_hero_fn is not None:
+        # Jev is authoritative for the hero's stylised glyphs; the zoomed OCR
+        # stays as the fallback when Jev cannot read the cards.
         receipt = read_hero_fn(image)
         jev_cards = receipt.get("cards") if isinstance(receipt, dict) else None
         if jev_cards and len(jev_cards) == 2:
@@ -241,26 +246,34 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if any(card not in cards for card in parsed.get("hero_cards") or []):
         assumed.append("hero_suits")
 
-    board_raw = board_cards(image, items, exclude=hero_positions) if image is not None else []
-    if board_raw and read_board_fn is not None:
-        strip = _board_strip(image, board_raw)
-        receipt = read_board_fn(strip) if strip is not None else None
-        codes = receipt.get("board") if isinstance(receipt, dict) else None
-        if codes and len(codes) == len(board_raw):
-            # Jev is authoritative for the board glyphs: its rank + suit
-            # replace the OCR's stylised-glyph guesses.
-            for i, card in enumerate(board_raw):
-                code = codes[i]
-                if len(code) == 2 and code[0] in RANKS and code[1] in "shdc":
-                    card["rank"] = code[0]
-                    card["suit"] = code[1]
-            assumed.append("board_cards_jev")
-    board = _board_suited(board_raw[:5])
+    if board_codes is not None:
+        board = list(board_codes)
+    else:
+        board_raw = board_cards(image, items, exclude=hero_positions) if image is not None else []
+        if board_raw and read_board_fn is not None:
+            strip = _board_strip(image, board_raw)
+            receipt = read_board_fn(strip) if strip is not None else None
+            codes = receipt.get("board") if isinstance(receipt, dict) else None
+            if codes and len(codes) == len(board_raw):
+                # Jev is authoritative for the board glyphs: its rank + suit
+                # replace the OCR's stylised-glyph guesses.
+                for i, card in enumerate(board_raw):
+                    code = codes[i]
+                    if len(code) == 2 and code[0] in RANKS and code[1] in "shdc":
+                        card["rank"] = code[0]
+                        card["suit"] = code[1]
+                assumed.append("board_cards_jev")
+        if len(board_raw) not in (0, 3, 4, 5):
+            # 1-2 = unread cards, 6+ = white UI caught by the detector: never
+            # play a guessed street.
+            _dump_board_debug(image, items, board_raw)
+            raise CalibrationRequired("Número de cartas comunitarias no reconocido.")
+        board = _board_suited(board_raw)
     if board:
         assumed.append("board_suits")
     street = _street(board)
     if street is None:
-        _dump_board_debug(image, items, board_raw)
+        _dump_board_debug(image, items, board_raw if board_codes is None else [])
         raise CalibrationRequired("Número de cartas comunitarias no reconocido.")
 
     stack = hero_stack(items, width=width, height=height)
@@ -268,13 +281,8 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         stack = 100 * big
         assumed.append("hero_stack")
     pot = parsed.get("pot") or 0
-    pot_raw = parsed.get("pot_raw") or ""
-    if pot and pot >= 20 * big:
-        # PPPoker renders the pot with 2 decimals; an implausibly big value
-        # means the OCR dropped the leading "0." (and maybe the dot): rescale.
-        dots = pot_raw.count(".")
-        pot = pot / 100 if dots == 0 else pot / 10
-        assumed.append("pot_rescaled")
+    if parsed.get("pot_not_zoomed"):
+        assumed.append("pot_raw")  # the zoomed re-read failed: raw OCR value
     pot = int(round((pot + (blinds.get("ante") or 0)) * scale))
     to_call = int(round((parsed.get("to_call") or 0) * scale))
     big_i = int(round(big * scale))
@@ -326,7 +334,8 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if position == "CO" and "position" not in assumed:
         assumed.append("position")
 
-    legal = _view_legal(legal_map, to_call, pot, stack_i, big_i)
+    legal = _view_legal(legal_map, to_call, pot, stack_i, big_i,
+                        hero_street=seats[0]["bet"])
 
     return {
         "hand": 0, "seq": 0, "done": False, "street": street, "actor": actor,

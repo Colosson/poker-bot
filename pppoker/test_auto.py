@@ -81,8 +81,9 @@ class SameTurnTests(unittest.TestCase):
     def test_equal_views_match(self):
         self.assertTrue(same_turn(make_view(), make_view()))
 
-    def test_different_seq_differs(self):
-        self.assertFalse(same_turn(make_view(), make_view(seq=4)))
+    def test_seq_is_ignored(self):
+        # hand/seq are RNG bookkeeping, not table state: they never block a click.
+        self.assertTrue(same_turn(make_view(), make_view(seq=4)))
 
     def test_different_legal_differs(self):
         other = make_view()
@@ -131,7 +132,7 @@ class PlayTurnTests(unittest.TestCase):
 
     def test_auto_refuses_when_table_changed(self):
         scout = FakeScout()
-        reader = FakeReader([make_view(), make_view(seq=4)])
+        reader = FakeReader([make_view(), make_view(to_call=250)])
         targets = {"call": (10, 20)}
         decide = lambda view, **kw: ("call", {})
         result = play_turn(scout, {"targets": targets}, click=True, reader=reader,

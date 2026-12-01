@@ -72,7 +72,9 @@ def _white_cards(image, y0, y1):
     for gy0, gy1, gx0, gx1 in groups:
         gh = gy1 - gy0
         gw = gx1 - gx0
-        if 28 <= gh <= 260 and 22 <= gw <= 220 and gh * 0.45 <= gw <= gh * 1.5:
+        # Playing cards are taller than wide (~0.69): reject wide UI plates
+        # (bet chips, "PF" indicators) that the red channel also catches.
+        if 28 <= gh <= 260 and 22 <= gw <= 220 and gh * 0.40 <= gw <= gh * 0.95:
             cards.append((gx0, gy0, gx1, gy1))
     cards.sort(key=lambda c: c[0])
     if not cards:
