@@ -101,6 +101,14 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                 ),
                 "criteria": dict(legal),
             },
+            "flush_draw": {
+                "type": "noul",
+                "instructions": (
+                    "Is the hero on a flush draw or holding a made flush? That is, "
+                    "do the hero's two hole cards plus the board cards contain four "
+                    "or more cards of the same suit?"
+                ),
+            },
         },
     }
     started = time.monotonic()
@@ -121,6 +129,8 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
         receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
         answer = payload["answers"]["action"]
         chosen = answer["choice"]
+        flush = payload["answers"].get("flush_draw", {})
+        receipt["flush_draw"] = bool(flush.get("noul"))
         if chosen not in legal:
             receipt["fallback"] = "illegal_choice"
         else:
