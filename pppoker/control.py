@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STOP_FILE = Path("/tmp/stop")
 DB = ROOT / "runs" / "pppoker.sqlite3"
 PROFILE = ROOT / "perfil-mi-club.json"
+LOG = ROOT / "runs" / "auto-launcher.log"
 
 PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Panel de poker</title>
@@ -56,6 +57,7 @@ PAGE = """<!doctype html>
  <div class="card"><h2>Sesión</h2><div id="session">—</div></div>
  <div class="card"><h2>Rivales (acumulado)</h2><div id="rivals">—</div></div>
  <div class="card"><h2>Salud de lectura</h2><div id="health">—</div></div>
+ <div class="card"><h2>Log del lanzador</h2><pre id="log" style="white-space:pre-wrap;font-size:12px;color:#8b949e;max-height:180px;overflow:auto">—</pre></div>
 </div>
 <script>
 async function get(url){const r=await fetch(url);return r.json();}
@@ -79,6 +81,7 @@ async function refresh(){
   document.getElementById('rivals').innerHTML='<table><tr><th>Rival</th><th>Manos</th><th>VPIP</th><th>PFR</th></tr>'+rv+'</table>';
   const h=s.digest.reading_health||{};
   document.getElementById('health').innerHTML='<table>'+kv(Object.entries(h))+'</table>';
+  document.getElementById('log').textContent=s.log||'—';
  }catch(e){document.getElementById('state').textContent='sin conexión';}
 }
 refresh();setInterval(refresh,3000);
@@ -119,9 +122,15 @@ class Handler(BaseHTTPRequestHandler):
                 pass
             process = self.server.auto_process
             running = process is not None and process.poll() is None
+            log_tail = ""
+            if not running:
+                try:
+                    log_tail = "\n".join(LOG.read_text().splitlines()[-12:])
+                except (FileNotFoundError, OSError):
+                    pass
             digest = build_digest(DB) if DB.exists() else {}
             self._json({"running": running, "live": live, "digest": digest,
-                        "rivals": profiles.summaries()})
+                        "rivals": profiles.summaries(), "log": log_tail})
             return
         self._json({"error": "not found"}, 404)
 
@@ -131,12 +140,13 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"ok": False, "error": "ya está corriendo"})
                 return
             STOP_FILE.unlink(missing_ok=True)
+            _live_status_path().unlink(missing_ok=True)  # quitar estado obsoleto
             command = [sys.executable, "-m", "pppoker.auto", "--profile", str(PROFILE),
                        "--mode", "auto", "--overlay", "--stop-file", str(STOP_FILE),
                        "--interval", "1.2"]
-            self.server.auto_process = subprocess.Popen(
-                command, cwd=ROOT,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            with open(LOG, "w") as log:
+                self.server.auto_process = subprocess.Popen(
+                    command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             self._json({"ok": True, "pid": self.server.auto_process.pid})
             return
         if self.path == "/api/stop":
