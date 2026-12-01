@@ -62,6 +62,7 @@ PAGE = """<!doctype html>
 <div class="grid">
  <div class="card"><h2>Última lectura</h2><div id="live">—</div></div>
  <div class="card"><h2>Sesión</h2><div id="session">—</div></div>
+ <div class="card"><h2>Sesiones</h2><div id="sessions">—</div></div>
  <div class="card"><h2>Rivales (acumulado)</h2><div id="rivals">—</div></div>
  <div class="card"><h2>Salud de lectura</h2><div id="health">—</div></div>
  <div class="card"><h2>Log del lanzador</h2><pre id="log" style="white-space:pre-wrap;font-size:12px;color:#8b949e;max-height:180px;overflow:auto">—</pre></div>
@@ -87,6 +88,8 @@ async function refresh(){
   document.getElementById('session').innerHTML='<div class="big">'+esc(s.digest.bb_per_100)+' <span class="dim">BB/100</span></div>'+
    '<p>'+esc(s.digest.hands_with_result)+' manos · '+esc(s.digest.bb_won)+' BB · '+esc(s.digest.decisions)+' decisiones</p>'+
    '<p class="dim">acciones: '+Object.entries(s.digest.hero_actions||{}).map(([k,v])=>k+' '+v).join(' · ')+'</p>';
+  const sv=(s.sessions||[]).map(x=>`<tr><td>${esc(x.session)}</td><td>${esc(x.hands)}</td><td>${esc(x.chips)}</td><td>${esc(x.bb_per_100)}</td></tr>`).join('');
+  document.getElementById('sessions').innerHTML='<table><tr><th>Sesión</th><th>Manos</th><th>Chips</th><th>BB/100</th></tr>'+sv+'</table>';
   const rv=(s.rivals||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.hands)}</td><td>${esc(r.vpip)}</td><td>${esc(r.pfr)}</td></tr>`).join('');
   document.getElementById('rivals').innerHTML='<table><tr><th>Rival</th><th>Manos</th><th>VPIP</th><th>PFR</th></tr>'+rv+'</table>';
   const h=s.digest.reading_health||{};
@@ -155,10 +158,16 @@ class Handler(BaseHTTPRequestHandler):
                 pass
             from cash_strategy.knobs import change_history
             history = change_history()[-6:]
+            sessions = []
+            try:
+                from .digest import session_list
+                sessions = session_list(DB)
+            except Exception:
+                pass
             self._json({"running": running, "live": live, "digest": digest,
                         "rivals": profiles.summaries(), "log": log_tail,
                         "coach": coach, "verdicts": verdicts,
-                        "history": history})
+                        "history": history, "sessions": sessions[-8:]})
             return
         self._json({"error": "not found"}, 404)
 

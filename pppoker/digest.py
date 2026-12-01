@@ -70,6 +70,31 @@ def build(db_path):
     }
 
 
+def session_list(db_path):
+    """Per-session summary: hands, chips and BB/100 for each session."""
+    db = sqlite3.connect(db_path)
+    rows = db.execute(
+        "SELECT session_id, payload FROM events WHERE kind='hand_result' ORDER BY id"
+    ).fetchall()
+    sessions = defaultdict(lambda: {"hands": 0, "delta": 0, "bb": 0.0})
+    for session_id, payload in rows:
+        result = json.loads(payload)
+        sessions[session_id]["hands"] += 1
+        sessions[session_id]["delta"] += result.get("delta") or 0
+        if result.get("big_blind"):
+            sessions[session_id]["bb"] += (result.get("delta") or 0) / result["big_blind"]
+    out = []
+    for session_id, stats in sorted(sessions.items()):
+        hands = stats["hands"]
+        out.append({
+            "session": session_id[:13],
+            "hands": hands,
+            "chips": round(stats["delta"], 1),
+            "bb_per_100": round(stats["bb"] / max(1, hands) * 100, 1),
+        })
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("db", type=Path, nargs="?", default=DEFAULT_DB)
