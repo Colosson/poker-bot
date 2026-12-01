@@ -205,7 +205,7 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     point = pts.get(chosen)
     if point is None:
         point = targets_fn(fresh, table=profile).get(chosen)
-    if point is None:
+    if point is None or (int(point[0]) == 0 and int(point[1]) == 0):
         result["reason"] = "no_click_point"
         return result
     scout.click(target_window, int(point[0]), int(point[1]))

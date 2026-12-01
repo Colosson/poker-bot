@@ -99,6 +99,15 @@ class LabelTests(unittest.TestCase):
 
 
 class PlayTurnTests(unittest.TestCase):
+    def test_stub_target_never_clicked(self):
+        scout = FakeScout()
+        reader = FakeReader([make_view()])
+        targets = {"fold": (0, 0)}
+        result = play_turn(scout, {"targets": targets}, click=True, reader=reader,
+                           decide=lambda view, **kw: ("fold", {}))
+        self.assertEqual(result["reason"], "no_click_point")
+        self.assertEqual(scout.clicks, [])
+
     def test_advisory_does_not_click(self):
         scout = FakeScout()
         reader = FakeReader([make_view()])
