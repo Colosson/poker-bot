@@ -135,6 +135,30 @@ def _merge_board(first, zoomed):
     return sorted(merged.values(), key=lambda c: c["x"])
 
 
+def _board_strip(image, cards):
+    """Concatenate the card crops (zoomed 4x) into one image for vision reading."""
+    from PIL import Image
+    crops = []
+    for card in cards:
+        box = card.get("box")
+        if not box:
+            x, y = int(card["x"]), int(card["y"])
+            box = (max(0, x - 24), max(0, y - 24),
+                   min(image.width, x + 80), min(image.height, y + 110))
+        crop = image.crop(box)
+        crop = crop.resize((crop.width * 4, crop.height * 4), Image.Resampling.LANCZOS)
+        crops.append(crop)
+    if not crops:
+        return None
+    width = sum(c.width for c in crops) + 40 * (len(crops) - 1)
+    strip = Image.new("RGB", (width, crops[0].height), "white")
+    offset = 0
+    for crop in crops:
+        strip.paste(crop, (offset, 0))
+        offset += crop.width + 40
+    return strip
+
+
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6,
                  read_board_fn=None):
@@ -182,7 +206,8 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
 
     board_raw = board_cards(image, items, table=table, exclude=hero_positions) if image is not None else []
     if board_raw and read_board_fn is not None:
-        receipt = read_board_fn(image)
+        strip = _board_strip(image, board_raw)
+        receipt = read_board_fn(strip) if strip is not None else None
         ranks = receipt.get("board") if isinstance(receipt, dict) else None
         if ranks and len(ranks) == len(board_raw):
             # Keep the OCR ranks when present; Jev fills the positions the OCR
