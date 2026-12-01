@@ -103,8 +103,11 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "equity a call needs); use it to corroborate the screenshot. The "
                     "`local` field is the repo's own strategy engine preflop guidance "
                     "(hand class and equity versus one and three opponents); trust it "
-                    "as the authoritative read on hand strength. Choose the legal action "
-                    "with the strongest case."
+                    "as the authoritative read on hand strength. If the `call_verdict` "
+                    "field is present, follow it strictly when facing a bet: FOLD means "
+                    "you must fold to the bet (your equity is below the pot odds), CALL "
+                    "means calling is profitable, MARGINAL is your discretion. Choose the "
+                    "legal action with the strongest case."
                 ),
                 "criteria": dict(legal),
             },

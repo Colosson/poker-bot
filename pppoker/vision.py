@@ -75,6 +75,19 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             local = local_preflop(hero_cards, depth_bb=context.get("depth_bb"))
             if local:
                 context["local"] = local
+        if (context.get("local") and context.get("to_call")
+                and context.get("call_pot_odds") is not None):
+            odds = context["call_pot_odds"]
+            eq1 = context["local"].get("equity_vs_1")
+            eq3 = context["local"].get("equity_vs_3")
+            if eq3 is not None:
+                if eq3 < odds:
+                    verdict = "FOLD"
+                elif (eq1 or 0) > odds:
+                    verdict = "CALL"
+                else:
+                    verdict = "MARGINAL"
+                context["call_verdict"] = verdict
         if context.get("to_call") and context.get("pot"):
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)
