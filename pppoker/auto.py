@@ -176,6 +176,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
                   "board": view.get("board"), "pot": view.get("pot"),
                   "to_call": view.get("to_call"), "assumed": view.get("assumed"),
                   "street": view.get("street"),
+                  "scale": view.get("scale", 1),
+                  "big_blind": view.get("big_blind_amount"),
               }}
     if not click:
         result["reason"] = "advisory"
@@ -323,9 +325,9 @@ def main():
                               control=control, seed=args.seed, temperature=args.temperature,
                               interval=args.interval, journal=journal, session_id=session_id)
                 if args.overlay:
-                    from .overlay import Overlay, make_advice_callback
+                    from .overlay import Overlay, make_status_callback
                     with Overlay() as overlay:
-                        run(scout, profile, on_advice=make_advice_callback(overlay), **kwargs)
+                        run(scout, profile, on_advice=make_status_callback(overlay), **kwargs)
                 else:
                     run(scout, profile, **kwargs)
     except SessionStopped:

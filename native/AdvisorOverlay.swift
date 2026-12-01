@@ -1,8 +1,10 @@
-// Always-on-top advisor overlay. Shows the recommended action over PPPoker
-// without stealing focus, so the human can see it and click themselves.
+// Always-on-top status panel for the PPPoker auto mode. Shows the action the
+// engine chose, the live table state it read (cards, board, pot, position)
+// and the last few hands, without stealing focus.
 //
 // Protocol: one JSON object per line on stdin, one reply line on stdout.
-//   {"op":"show","text":"Subir a 250","subtitle":"equity 0.61 · pot odds 0.23"}
+//   {"op":"show","text":"Subir a 0.36","subtitle":"TT · SB · 203 BB",
+//    "body":"board 5s 8h · pot 0.16\nequity 0.30 · odds 0.33\n──────\nTT SB raise 4x\n…"}
 //   {"op":"hide"}   {"op":"quit"}
 
 import AppKit
@@ -14,15 +16,17 @@ private struct Command: Decodable {
     let op: String
     let text: String?
     let subtitle: String?
+    let body: String?
 }
 
-@MainActor private final class Overlay: NSObject {
+@MainActor private final class Panel: NSObject {
     private let panel = NSPanel(
-        contentRect: NSRect(x: 0, y: 0, width: 380, height: 96),
+        contentRect: NSRect(x: 0, y: 0, width: 400, height: 96),
         styleMask: [.borderless, .nonactivatingPanel],
         backing: .buffered, defer: false)
     private let title = NSTextField(labelWithString: "")
     private let subtitle = NSTextField(labelWithString: "")
+    private let body = NSTextField(labelWithString: "")
     private var shown = false
 
     func configure() {
@@ -37,22 +41,30 @@ private struct Command: Decodable {
         title.font = .monospacedSystemFont(ofSize: 24, weight: .semibold)
         title.textColor = .labelColor
         title.alignment = .center
-        subtitle.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
+        subtitle.font = .monospacedDigitSystemFont(ofSize: 13, weight: .semibold)
         subtitle.textColor = .secondaryLabelColor
         subtitle.alignment = .center
-        subtitle.maximumNumberOfLines = 2
+        subtitle.maximumNumberOfLines = 1
+        body.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        body.textColor = .labelColor
+        body.alignment = .left
+        body.maximumNumberOfLines = 14
 
-        let stack = NSStackView(views: [title, subtitle])
+        let stack = NSStackView(views: [title, subtitle, body])
         stack.orientation = .vertical
-        stack.alignment = .centerX
-        stack.spacing = 6
+        stack.alignment = .leading
+        stack.spacing = 4
         stack.translatesAutoresizingMaskIntoConstraints = false
+        title.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
+        subtitle.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
+        body.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         panel.contentView = NSView()
         panel.contentView?.addSubview(stack)
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: panel.contentView!.leadingAnchor, constant: 12),
-            stack.trailingAnchor.constraint(equalTo: panel.contentView!.trailingAnchor, constant: -12),
-            stack.centerYAnchor.constraint(equalTo: panel.contentView!.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: panel.contentView!.leadingAnchor, constant: 14),
+            stack.trailingAnchor.constraint(equalTo: panel.contentView!.trailingAnchor, constant: -14),
+            stack.topAnchor.constraint(equalTo: panel.contentView!.topAnchor, constant: 12),
+            stack.bottomAnchor.constraint(lessThanOrEqualTo: panel.contentView!.bottomAnchor, constant: -12),
         ])
         position()
     }
@@ -64,9 +76,17 @@ private struct Command: Decodable {
         panel.setFrameOrigin(NSPoint(x: x, y: y))
     }
 
-    func show(text: String?, subtitle: String?) {
+    func show(text: String?, subtitle: String?, body: String?) {
         title.stringValue = text ?? ""
         self.subtitle.stringValue = subtitle ?? ""
+        self.body.stringValue = body ?? ""
+        let lines = (body ?? "").split(separator: "\n", omittingEmptySubsequences: false).count
+        var height = 78.0 + Double(max(0, lines)) * 14.5
+        height = min(430, max(96, height))
+        let frame = panel.frame
+        panel.setFrame(NSRect(x: frame.minX, y: frame.minY, width: 400, height: height),
+                       display: true, animate: false)
+        position()
         if !shown {
             shown = true
             panel.orderFrontRegardless()
@@ -83,7 +103,7 @@ private struct Command: Decodable {
             let c = try JSONDecoder().decode(Command.self, from: Data(line.utf8))
             switch c.op {
             case "show":
-                show(text: c.text, subtitle: c.subtitle)
+                show(text: c.text, subtitle: c.subtitle, body: c.body)
                 write(["ok": true, "shown": true])
             case "hide":
                 hide()
@@ -111,14 +131,14 @@ private struct Command: Decodable {
 @main private struct Main {
     @MainActor static func main() {
         let app = NSApplication.shared
-        let overlay = Overlay()
+        let panel = Panel()
         app.setActivationPolicy(.accessory)
-        overlay.configure()
+        panel.configure()
         DispatchQueue.global(qos: .userInitiated).async {
             while let line = readLine() {
                 let finished = DispatchSemaphore(value: 0)
                 DispatchQueue.main.async {
-                    _ = overlay.handle(line)
+                    _ = panel.handle(line)
                     finished.signal()
                 }
                 finished.wait()
