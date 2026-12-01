@@ -200,8 +200,7 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     chosen, plan = decide(view, seed=seed, temperature=temperature, trials=trials)
     result = {"acted": False, "chosen": chosen, "label": action_label(chosen), "plan": plan,
               "hand": view.get("hand"), "seq": view.get("seq"),
-              "context": ctx,
-              }}
+              "context": ctx}
     if not click:
         result["reason"] = "advisory"
         return result
