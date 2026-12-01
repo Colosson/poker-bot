@@ -8,6 +8,7 @@ from strategy.preflop import class_name
 from table.engine import RANKS
 
 from .ranges import BLOCKERS, OPEN, PREMIUM, SMALL_BLIND_COMPLETE, TIGHT_VALUE, WIDE_VALUE, call_equities
+from . import knobs as _knobs
 
 
 def tempered(weights, temperature):
@@ -101,7 +102,8 @@ def open_plan(hand, facts, view, depth, limpers, raises, fold_or_check):
         # Deep stacks (paso 7): do not complete out of position without the
         # pot odds; the 10/20 BB calibrated behaviour is untouched.
         odds = facts["call_pot_odds"]
-        if depth > 30 and odds is not None and facts["equity_vs_random"] < odds:
+        if depth > _knobs.deep_patches()["sb_complete_min_depth_bb"] and odds is not None \
+                and facts["equity_vs_random"] < odds:
             passive = fold_or_check
         else:
             passive = "call"
@@ -150,13 +152,17 @@ def vs_raise_plan(hand, facts, view, depth, aggressors, raises, fold_or_check, t
     margin = eq-odds-realization
     can_call = "call" in {a["id"] for a in view["legal"]}
     passive = "call" if can_call and margin>=0 else fold_or_check
-    if (can_call and len(hand) == 2 and hand[0] == hand[1] and depth >= 40
-            and cost <= depth * bb / 20 and not fourbet):
+    if (can_call and len(hand) == 2 and hand[0] == hand[1]
+            and depth >= _knobs.deep_patches()["set_mining_min_depth_bb"]
+            and cost <= depth * bb / _knobs.deep_patches()["set_mining_cost_divisor"]
+            and not fourbet):
         # Deep set-mining (paso 7): any pocket pair calls a small raise
         # (20-to-1 rule); the 10/20 BB calibrated behaviour is untouched.
         passive = "call"
-    if (can_call and len(hand) == 3 and hand[2] == "s" and depth >= 40
-            and cost <= 4 * bb and not fourbet and not capped
+    if (can_call and len(hand) == 3 and hand[2] == "s"
+            and depth >= _knobs.deep_patches()["suited_connector_min_depth_bb"]
+            and cost <= _knobs.deep_patches()["suited_connector_max_cost_bb"] * bb
+            and not fourbet and not capped
             and 1 <= RANKS.index(hand[0]) - RANKS.index(hand[1]) <= 2):
         # Deep implied odds (paso 7): suited connectors call small raises.
         passive = "call"

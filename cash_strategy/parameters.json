@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "design": {
+    "note": "Perillas del motor local. El entrenador (segundo plano) propone cambios; el validador (simulador A/B) los aprueba. Los valores actuales son los históricos: cargar este archivo no cambia el comportamiento."
+  },
+  "deep_patches": {
+    "sb_complete_min_depth_bb": 30,
+    "set_mining_min_depth_bb": 40,
+    "set_mining_cost_divisor": 20,
+    "suited_connector_min_depth_bb": 40,
+    "suited_connector_max_cost_bb": 4
+  },
+  "postflop_pressure_priors": {
+    "width_raise": 0.15,
+    "width_bet": 0.32,
+    "bluff_raise": 0.035,
+    "bluff_bet": 0.06,
+    "multiway_width_factor": 0.83,
+    "prior_barrel_decay": 0.12
+  },
+  "sampling": {
+    "temperature": 0.35,
+    "trials": 72
+  }
+}

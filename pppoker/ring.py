@@ -18,6 +18,10 @@ SLOTS = [
     (0.70, 0.62),  # seat 5: bottom-right
 ]
 NAME_RE = re.compile(r"^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9._-]{2,}$")
+ACTION_RE = re.compile(
+    r"^(call(?: any)?|bet|raise(?: to)?|check|fold|all-?in)(?:\s+[\d.,]+)?$",
+    re.IGNORECASE,
+)
 UI_LABELS = {
     "fold", "check", "bet", "raise", "call", "pot", "blinds", "oppsr", "ppsr",
     "empty", "pair", "high", "two", "all", "any", "texas", "bomb", "delay",
@@ -82,7 +86,23 @@ def read_ring(items, width, height):
                 break
         if stack is None:
             continue
-        seats.setdefault(seat, {"name": name, "stack": stack})
+        # The seat's current action is the closest action label near the name
+        # ("Call 0.16", "Raise", "Bet", "Check"...): one data point per seat
+        # for the rival profiles.
+        action = None
+        best_distance = None
+        for item in items:
+            text = (item.get("text") or "").strip()
+            if not ACTION_RE.match(text):
+                continue
+            ax, ay = item.get("x", 0), item.get("y", 0)
+            if abs(ax - x) > 140 or ay < y - 40 or ay > y + 120:
+                continue
+            distance = ((ax - x) ** 2 + (ay - (y + 30)) ** 2) ** 0.5
+            if best_distance is None or distance < best_distance:
+                best_distance = distance
+                action = text.split()[0].lower()
+        seats.setdefault(seat, {"name": name, "stack": stack, "action": action})
     if len(seats) < 3:
         return None
     button_seat = None
