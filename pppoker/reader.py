@@ -242,7 +242,15 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if not stack:
         stack = 100 * big
         assumed.append("hero_stack")
-    pot = int(round(((parsed.get("pot") or 0) + (blinds.get("ante") or 0)) * scale))
+    pot = parsed.get("pot") or 0
+    pot_raw = parsed.get("pot_raw") or ""
+    if pot and pot >= 20 * big:
+        # PPPoker renders the pot with 2 decimals; an implausibly big value
+        # means the OCR dropped the leading "0." (and maybe the dot): rescale.
+        dots = pot_raw.count(".")
+        pot = pot / 100 if dots == 0 else pot / 10
+        assumed.append("pot_rescaled")
+    pot = int(round((pot + (blinds.get("ante") or 0)) * scale))
     to_call = int(round((parsed.get("to_call") or 0) * scale))
     big_i = int(round(big * scale))
     small_i = int(round(small * scale))

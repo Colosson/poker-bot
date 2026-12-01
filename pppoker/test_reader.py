@@ -53,6 +53,14 @@ class ReadPppokerTests(unittest.TestCase):
         self.assertIn(plan["chosen"], [a["id"] for a in view["legal"]])
         self.assertTrue(plan["chosen"].startswith("raise_to_"))
 
+    def test_pot_rescaled_when_implausibly_big(self):
+        # "Pot: 2.4" (OCR dropped the leading "0.") -> 0.24 -> 24 chips.
+        items = ITEMS + [{"text": "Pot: 2.4", "x": 900, "y": 380, "w": 60, "h": 16, "conf": 1}]
+        view = read_pppoker(IMAGE, items=items, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        self.assertEqual(view["pot"], 24)
+        self.assertIn("pot_rescaled", view["assumed"])
+
     def test_missing_cards_kept_as_incomplete(self):
         view = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080, hero_cards=[])
         self.assertLess(len(view["seats"][0]["cards"]), 2)
