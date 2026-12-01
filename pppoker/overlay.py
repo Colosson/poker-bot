@@ -71,9 +71,22 @@ class Overlay:
 def _fmt(value, scale=1):
     if value is None:
         return "—"
-    if isinstance(value, float):
+    if isinstance(value, (int, float)):
         return f"{value / scale:g}"
     return str(value)
+
+
+def _hand_line(ctx):
+    """The hero's made hand + draws from the live read, or ''."""
+    cards = ctx.get("hero_cards") or []
+    board = ctx.get("board") or []
+    if len(cards) != 2:
+        return ""
+    try:
+        from .hand_display import hand_summary
+        return hand_summary(cards, board)
+    except (ValueError, KeyError):
+        return ""
 
 
 def make_status_callback(overlay, hands=5):
@@ -94,6 +107,9 @@ def make_status_callback(overlay, hands=5):
             if cards:
                 lines.append(f"mano  {cards}")
             lines.append(f"board {board or '—'}")
+            strength = _hand_line(ctx)
+            if strength:
+                lines.append(strength)
             lines.append(f"pot {_fmt(ctx.get('pot'), scale)} · call {_fmt(ctx.get('to_call'), scale)}")
             lines.append("─" * 26)
             lines.extend(f"{h:<5} {p:<4} {a}" for h, p, a in history)
@@ -119,6 +135,9 @@ def make_status_callback(overlay, hands=5):
         if cards:
             lines.append(f"mano  {cards}")
         lines.append(f"board {board or '—'}")
+        strength = _hand_line(ctx)
+        if strength:
+            lines.append(strength)
         lines.append(f"pot {_fmt(pot, scale)} · call {_fmt(to_call, scale)}")
         if eq is not None:
             lines.append(f"eq {eq:.2f} · odds {_fmt(odds)}")
