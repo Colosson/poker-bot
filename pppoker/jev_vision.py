@@ -39,12 +39,14 @@ def encode_image(image, max_side=MAX_SIDE):
     return "jpg", base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def decide_with_vision(image, legal, *, key=None, timeout=25):
+def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
     """Ask Jev to choose among ``legal`` actions by looking at ``image``.
 
-    ``legal`` is a dict ``{action_id: description}``. Returns a receipt dict
-    with ``chosen`` (when legal) and audit fields; ``fallback`` is set on any
-    failure instead of raising.
+    ``legal`` is a dict ``{action_id: description}``. ``context`` is an optional
+    dict of OCR-extracted facts (pot, to_call, blinds, hero_cards) that is sent
+    as text alongside the image. Returns a receipt dict with ``chosen`` (when
+    legal) and audit fields; ``fallback`` is set on any failure instead of
+    raising.
     """
     key = key or os.getenv("TYPESAFE_API_KEY")
     if not key:
@@ -58,9 +60,12 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
         raise ValueError("Falta TYPESAFE_API_KEY")
     fmt, data = encode_image(image)
     ref = str(uuid.uuid4())
+    state = {"table": ref}
+    if context:
+        state["context"] = context
     body = {
         "model": MODEL,
-        "state": {"table": ref},
+        "state": state,
         "assets": {ref: {"type": "image", "format": fmt, "data_base64": data}},
         "questions": {
             "action": {
@@ -88,8 +93,9 @@ def decide_with_vision(image, legal, *, key=None, timeout=25):
                     "call river bets with a made hand or a reasonable bluff-catcher. "
                     "In multiway pots (three or more opponents) tighten up significantly: "
                     "continue only with strong made hands and strong draws, and fold weak "
-                    "hands such as ace-high with no pair to any bet. Choose the legal action "
-                    "with the strongest case."
+                    "hands such as ace-high with no pair to any bet. The `context` field "
+                    "carries OCR-read pot, blinds and call amount; use it to corroborate "
+                    "the screenshot. Choose the legal action with the strongest case."
                 ),
                 "criteria": dict(legal),
             },

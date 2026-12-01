@@ -47,7 +47,7 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             return result
         with Image.open(path) as im:
             image = im.convert("RGB")
-        receipt = decide(image, legal, key=key, timeout=timeout)
+        receipt = decide(image, legal, key=key, timeout=timeout, context=parsed)
         result.update(receipt)
         chosen = receipt.get("chosen")
         if chosen is None:
