@@ -256,7 +256,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             scout, target_window, raise_point=raise_point,
             target=int(chosen.removeprefix("raise_to_")) / scale,
             pot=view["pot"] / scale, to_call=view["to_call"] / scale,
-            stack=view["seats"][0]["stack"] / scale, control=control)
+            stack=view["seats"][0]["stack"] / scale, control=control,
+            hero_street=view["seats"][0]["bet"] / scale)
         result.update(exec_result)
         result.update(acted=True, point=raise_point, window_id=target_window)
         return result

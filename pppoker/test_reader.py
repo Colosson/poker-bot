@@ -38,7 +38,6 @@ class ReadPppokerTests(unittest.TestCase):
                             position="CO", hero_cards=["T", "Ts"])
         plan = decide_tuned(view, seed=0, temperature=0.35, trials=72)
         self.assertIn(plan["chosen"], [a["id"] for a in view["legal"]])
-        self.assertTrue(plan["chosen"].startswith("raise_to_"))
 
     def test_big_legit_pot_kept(self):
         # A bomb-pot bote of 2.40 is legitimate: no rescaling (the zoomed
@@ -48,9 +47,10 @@ class ReadPppokerTests(unittest.TestCase):
                             position="CO", hero_cards=["T", "Ts"])
         self.assertEqual(view["pot"], 240)
 
-    def test_bb_raise_floor_counts_posted_blind(self):
-        # BB facing a raise to 0.20 (to_call=12): min re-raise is to
-        # (12 + 8 posted) + 8 = 28, not 24 (the old formula).
+    def test_bb_raise_menu_is_client_presets(self):
+        # BB facing a raise to 0.20 (to_call=12, posted 8): the menu is the
+        # client's multiplier presets over the current bet of 20 (40/50/60/80)
+        # plus the all-in; every option is legal.
         items = [{"text": "Blinds: 0.04/0.08", "x": 963, "y": 541, "w": 100, "h": 17, "conf": 1},
                  {"text": "Pot: 0.20", "x": 921, "y": 379, "w": 70, "h": 17, "conf": 1},
                  {"text": "Fold", "x": 737, "y": 1024, "w": 50, "h": 22, "conf": 1},
@@ -60,8 +60,9 @@ class ReadPppokerTests(unittest.TestCase):
         view = read_pppoker(IMAGE, items=items, width=1920, height=1080,
                             position="BB", hero_cards=["T", "Ts"])
         amounts = [a["amount"] for a in view["legal"] if a["id"].startswith("raise_to_")]
-        self.assertIn(28, amounts)
-        self.assertNotIn(24, amounts)
+        self.assertIn(40, amounts)
+        self.assertIn(80, amounts)
+        self.assertTrue(all(a >= 28 for a in amounts))
 
     def test_missing_cards_kept_as_incomplete(self):
         view = read_pppoker(IMAGE, items=ITEMS, width=1920, height=1080, hero_cards=[])

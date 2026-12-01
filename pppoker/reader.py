@@ -104,9 +104,14 @@ def _board_suited(board_raw):
 def _view_legal(actions_map, to_call, pot, stack, big, hero_street=0):
     """Convert OCR legal actions into the engine's action menu (integer chips).
 
-    ``hero_street`` is what the hero already put in this street (their blind
-    preflop): the minimum raise-to is ``to_call + hero_street + big``, matching
-    the engine's ``current_bet + last_raise``.
+    The raise options are the amounts the client's own size presets can
+    produce, so a chosen ``raise_to_N`` is exactly what the executor clicks:
+      * raising into a bet: 2x/2.5x/3x/4x of the current bet
+        (``to_call + hero_street``);
+      * opening/betting: 1/3, 1/2, 2/3 and full pot;
+      * plus the all-in (ceiling).
+    Every target is clamped to at least the minimum raise
+    (``to_call + hero_street + big``).
     """
     out = []
     if "fold" in actions_map:
@@ -118,10 +123,14 @@ def _view_legal(actions_map, to_call, pot, stack, big, hero_street=0):
     if set(actions_map) & {"bet", "raise", "allin"} and stack > to_call:
         floor = to_call + hero_street + big
         ceiling = stack
-        pot_after_call = pot + to_call
-        targets = {floor, ceiling}
-        for extra in (pot_after_call // 2, pot_after_call):
-            targets.add(min(ceiling, max(floor, to_call + hero_street + extra)))
+        if to_call:
+            current_bet = to_call + hero_street
+            targets = {round(2 * current_bet), round(2.5 * current_bet),
+                       round(3 * current_bet), round(4 * current_bet)}
+        else:
+            targets = {round(pot / 3), round(pot / 2), round(2 * pot / 3), pot}
+        targets = {max(floor, min(ceiling, t)) for t in targets}
+        targets.add(ceiling)
         for target in sorted(t for t in targets if floor <= t <= ceiling):
             label = "All-in" if target >= ceiling else ("Apostar" if not to_call else "Subir")
             out.append({"id": f"raise_to_{target}", "label": label, "amount": target})
