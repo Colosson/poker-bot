@@ -87,8 +87,9 @@ def read_ring(items, width, height):
         if stack is None:
             continue
         # The seat's current action is the closest action label near the name
-        # ("Call 0.16", "Raise", "Bet", "Check"...): one data point per seat
-        # for the rival profiles.
+        # ("Call 0.16", "Raise", "Bet", "Check"...). PPPoker draws the label
+        # above the avatar, up to ~200px from the name depending on the
+        # layout: one data point per seat for the rival profiles.
         action = None
         best_distance = None
         for item in items:
@@ -96,13 +97,14 @@ def read_ring(items, width, height):
             if not ACTION_RE.match(text):
                 continue
             ax, ay = item.get("x", 0), item.get("y", 0)
-            if abs(ax - x) > 140 or ay < y - 40 or ay > y + 120:
+            if abs(ax - x) > 200 or ay < y - 220 or ay > y + 120:
                 continue
-            distance = ((ax - x) ** 2 + (ay - (y + 30)) ** 2) ** 0.5
+            distance = ((ax - x) ** 2 + (ay - y) ** 2) ** 0.5
             if best_distance is None or distance < best_distance:
                 best_distance = distance
                 action = text.split()[0].lower()
-        seats.setdefault(seat, {"name": name, "stack": stack, "action": action})
+        seats.setdefault(seat, {"name": name.rstrip("."), "stack": stack,
+                                "action": action})
     if len(seats) < 3:
         return None
     button_seat = None

@@ -24,9 +24,15 @@ def merge(session_profiles):
     """session_profiles: {name: {"hands": n, "actions": {action: count}}}."""
     if not session_profiles:
         return
-    profiles = {name: dict(info) for name, info in load().items()}
+    profiles = {}
+    for name, info in load().items():
+        profiles.setdefault(name.rstrip("."), {"hands": 0, "actions": {}})
+        entry = profiles[name.rstrip(".")]
+        entry["hands"] += info.get("hands", 0)
+        for action, count in (info.get("actions") or {}).items():
+            entry["actions"][action] = entry["actions"].get(action, 0) + count
     for name, info in session_profiles.items():
-        entry = profiles.setdefault(name, {"hands": 0, "actions": {}})
+        entry = profiles.setdefault(name.rstrip("."), {"hands": 0, "actions": {}})
         entry["hands"] = entry.get("hands", 0) + info.get("hands", 0)
         actions = dict(entry.get("actions") or {})
         for action, count in (info.get("actions") or {}).items():
