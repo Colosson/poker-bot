@@ -331,3 +331,82 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
         receipt["fallback"] = "invalid_response"
     receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
     return receipt
+
+
+_SUITS = ("s", "h", "d", "c")
+
+
+def read_hero_cards_jev(image, *, key=None, timeout=20):
+    """Ask Jev to read the hero's two hole cards (rank and suit per card).
+
+    Returns a receipt with ``cards`` (list of two card codes, e.g.
+    ``['Ts','Th']``) plus cost and ``fallback`` on failure.
+    """
+    key = key or os.getenv("TYPESAFE_API_KEY")
+    if not key:
+        try:
+            from credentials import enable_jev
+            enable_jev()
+            key = os.getenv("TYPESAFE_API_KEY")
+        except (PermissionError, OSError):
+            pass
+    if not key:
+        raise ValueError("Falta TYPESAFE_API_KEY")
+    fmt, data = encode_image(image)
+    ref = str(uuid.uuid4())
+    questions = {}
+    for index in range(2):
+        questions[f"card_{index}_rank"] = {
+            "type": "choice",
+            "instructions": (
+                f"The image shows a poker table. What is the rank of the "
+                f"hero's hole card number {index + 1} (the bottom player's "
+                f"cards)?"
+            ),
+            "criteria": {rank: rank for rank in _BOARD_RANKS},
+        }
+        questions[f"card_{index}_suit"] = {
+            "type": "choice",
+            "instructions": (
+                f"What is the suit of the hero's hole card number {index + 1}?"
+            ),
+            "criteria": {"s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs"},
+        }
+    body = {
+        "model": MODEL,
+        "state": {"table": ref},
+        "assets": {ref: {"type": "image", "format": fmt, "data_base64": data}},
+        "questions": questions,
+    }
+    started = time.monotonic()
+    request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {key}",
+        "TypeSafe-Danger-Zone-Images": "true",
+    })
+    receipt = {"request_attempted": True, "cards": None, "fallback": None, "latency_ms": 0}
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.load(response)
+        cards = []
+        for index in range(2):
+            rank = payload["answers"].get(f"card_{index}_rank", {}).get("choice")
+            suit = payload["answers"].get(f"card_{index}_suit", {}).get("choice")
+            if rank and suit and suit in _SUITS:
+                cards.append(f"{rank}{suit}")
+        receipt["cards"] = cards if len(cards) == 2 else None
+        if receipt["cards"] is None:
+            receipt["fallback"] = "incomplete_cards"
+        usage = payload["usage"]
+        receipt["input_tokens"] = usage["input_tokens"]
+        receipt["output_tokens"] = usage["output_tokens"]
+        receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
+    except HTTPError as exc:
+        receipt["fallback"] = f"http_{exc.code}"
+    except (URLError, OSError, HTTPException) as exc:
+        reason = getattr(exc, "reason", exc)
+        receipt["fallback"] = "timeout" if isinstance(reason, TimeoutError) else "network_error"
+    except (KeyError, TypeError, ValueError):
+        receipt["fallback"] = "invalid_response"
+    receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
+    return receipt

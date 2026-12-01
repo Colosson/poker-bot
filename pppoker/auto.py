@@ -140,6 +140,15 @@ def _jev_board_reader(image):
         return {"fallback": "no_key"}
 
 
+def _jev_hero_reader(image):
+    """Jev reads the hero's hole cards (vision), best effort."""
+    try:
+        from .jev_vision import read_hero_cards_jev
+        return read_hero_cards_jev(image, timeout=20)
+    except (ValueError, OSError):
+        return {"fallback": "no_key"}
+
+
 def pick_window(scout):
     windows = scout.windows()
     if not windows:
@@ -169,7 +178,7 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             position = position_reader(image)
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
-                  read_board_fn=_jev_board_reader)
+                  read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn",
                 "hand": view.get("hand"), "seq": view.get("seq")}
@@ -197,7 +206,7 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     fresh_image, fresh_ocr = capture_state()
     fresh = reader(fresh_image, table=profile, scout=scout, items=fresh_ocr["items"],
                    width=fresh_ocr.get("width"), height=fresh_ocr.get("height"),
-                   read_board_fn=_jev_board_reader)
+                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
     if not same_turn(view, fresh):
         result["reason"] = "table_changed"
         return result
