@@ -7,7 +7,6 @@ from pathlib import Path
 
 
 KEY_FILE = Path.home() / ".config" / "poker-practica" / "typesafe.key"
-OPENAI_KEY_FILE = Path.home() / ".config" / "poker-practica" / "openai.key"
 
 
 def enable_jev():
@@ -15,13 +14,6 @@ def enable_jev():
         if KEY_FILE.stat().st_mode & 0o077:
             raise PermissionError(f"Se requieren permisos 0600 en {KEY_FILE}")
         os.environ["TYPESAFE_API_KEY"] = KEY_FILE.read_text().strip()
-
-
-def enable_reviewer():
-    if not os.environ.get("OPENAI_API_KEY") and OPENAI_KEY_FILE.is_file():
-        if OPENAI_KEY_FILE.stat().st_mode & 0o077:
-            raise PermissionError(f"Se requieren permisos 0600 en {OPENAI_KEY_FILE}")
-        os.environ["OPENAI_API_KEY"] = OPENAI_KEY_FILE.read_text().strip()
 
 
 def import_copied_key():

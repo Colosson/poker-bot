@@ -2,7 +2,7 @@
 
 import unittest
 
-from pppoker.parse import parse_table, legal_actions, raise_presets, size_presets
+from pppoker.parse import parse_table, legal_actions, size_presets
 
 
 def items(*texts, y=0):
@@ -18,16 +18,9 @@ class ParseTableTests(unittest.TestCase):
         result = parse_table(items("Pot: 28,950"))
         self.assertEqual(result["pot"], 28950)
 
-    def test_to_call_and_buttons(self):
+    def test_to_call(self):
         result = parse_table(items("F/C", "Call 19,950", "Call Any", y=900))
         self.assertEqual(result["to_call"], 19950)
-        texts = {b["text"] for b in result["buttons"]}
-        self.assertEqual(texts, {"F/C", "Call 19,950", "Call Any"})
-
-    def test_seat_action_labels_are_not_buttons(self):
-        # "Check"/"Fold" near the seats (y ~ 528) are opponent action labels.
-        result = parse_table(items("Check", "Fold", y=528))
-        self.assertEqual(result["buttons"], [])
 
     def test_hero_cards_with_ocr_noise(self):
         # Vision occasionally appends a stray letter to the second card.
@@ -82,15 +75,6 @@ class LegalActionsTests(unittest.TestCase):
         result = legal_actions([{"text": "Fold", "x": 928, "y": 869, "w": 40, "h": 20, "conf": 1}],
                                height=1080)
         self.assertEqual(result, {})
-
-    def test_raise_presets(self):
-        presets = raise_presets([
-            {"text": "2x", "x": 532, "y": 901, "w": 24, "h": 18, "conf": 1},
-            {"text": "2.5x", "x": 620, "y": 899, "w": 42, "h": 20, "conf": 1},
-            {"text": "3x", "x": 723, "y": 901, "w": 24, "h": 18, "conf": 1},
-            {"text": "4x", "x": 818, "y": 901, "w": 26, "h": 15, "conf": 1},
-        ])
-        self.assertEqual(set(presets), {"2", "2.5", "3", "4"})
 
     def test_size_presets_pot_fractions(self):
         presets = size_presets([

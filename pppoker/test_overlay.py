@@ -4,7 +4,7 @@ import shutil
 import sys
 import unittest
 
-from pppoker.overlay import Overlay, make_advice_callback, make_status_callback
+from pppoker.overlay import Overlay, make_status_callback
 
 
 class FakeOverlay:
@@ -24,29 +24,6 @@ class FakeOverlay:
     def hide(self):
         self.hides += 1
         self.hidden = True
-
-
-class AdviceCallbackTests(unittest.TestCase):
-    def test_hides_when_not_hero_turn(self):
-        fake = FakeOverlay()
-        cb = make_advice_callback(fake)
-        cb({"acted": False, "reason": "not_hero_turn"})
-        self.assertEqual(fake.shows, [])
-        self.assertEqual(fake.hides, 1)
-
-    def test_formats_recommendation(self):
-        fake = FakeOverlay()
-        cb = make_advice_callback(fake)
-        cb({"acted": False, "reason": "advisory", "label": "Subir a 250",
-            "plan": {"equity": 0.61, "pot_odds": 0.23, "context": "postflop"}})
-        self.assertEqual(fake.shows[0][0], "Subir a 250")
-        self.assertIn("equity 0.61", fake.shows[0][1])
-
-    def test_omits_missing_plan_fields(self):
-        fake = FakeOverlay()
-        cb = make_advice_callback(fake)
-        cb({"acted": False, "reason": "advisory", "label": "Igualar", "plan": {}})
-        self.assertEqual(fake.shows, [("Igualar", "")])
 
 
 @unittest.skipUnless(sys.platform == "darwin" and shutil.which("xcrun"),
@@ -76,12 +53,6 @@ class StatusCallbackTests(unittest.TestCase):
         self.assertIn("TT", overlay.body)
         show({"chosen": None, "reason": "not_hero_turn"})
         self.assertEqual(overlay.text, "Subir a 0.28")  # keeps last state
-
-    def test_hides_on_idle_with_advice_callback(self):
-        overlay = FakeOverlay()
-        show = make_advice_callback(overlay)
-        show({"acted": False, "reason": "not_hero_turn"})
-        self.assertTrue(overlay.hidden)
 
 
 if __name__ == "__main__":

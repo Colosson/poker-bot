@@ -23,8 +23,6 @@ BUTTON_Y_MIN = 850
 HERO_CARDS_Y_MIN = 780
 
 # Button labels that do not carry an explicit amount (and are not "Call N").
-PASSIVE_BUTTONS = {"f/c", "fold", "check", "all-in", "all in"}
-FREE_BUTTONS = {"call any", "raise", "raise to", "bet", "allin", "all in"}
 
 
 def _number(text):
@@ -38,7 +36,7 @@ def _number(text):
 
 def parse_table(items):
     """Parse OCR items into a partial view. Missing keys mean "not yet read"."""
-    result = {"buttons": [], "hero_cards": []}
+    result = {"hero_cards": []}
     card_items = []  # (x, [cards in text order]) for bottom-region hole cards
     for item in items:
         text = (item.get("text") or "").strip()
@@ -56,10 +54,6 @@ def parse_table(items):
             result["pot_raw"] = text
         elif y >= BUTTON_Y_MIN and low.startswith("call") and not low.startswith("call any"):
             result["to_call"] = _number(text)
-            result["buttons"].append({"text": text, "amount": _number(text)})
-        elif y >= BUTTON_Y_MIN and (
-                low in PASSIVE_BUTTONS or any(low.startswith(p) for p in FREE_BUTTONS)):
-            result["buttons"].append({"text": text, "amount": _number(text)})
         if y >= HERO_CARDS_Y_MIN and y < BUTTON_Y_MIN:
             found = CARD_RE.findall(text)
             if found:
@@ -201,11 +195,6 @@ def size_presets(items, height=None):
             cy = item.get("y", 0) + item.get("h", 0) / 2
             presets[low] = (cx, cy)
     return presets
-
-
-def raise_presets(items):
-    """Back-compat alias: return only the multiplier presets (labels without x)."""
-    return {k.rstrip("x"): v for k, v in size_presets(items).items() if k.endswith("x")}
 
 
 TURN_TIMER_RE = re.compile(r"^\d{1,2}:\d{2}$")

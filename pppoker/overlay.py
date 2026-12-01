@@ -147,19 +147,3 @@ def make_status_callback(overlay, hands=5):
         overlay.show(action, subtitle, "\n".join(lines))
 
     return show
-
-
-def make_advice_callback(overlay):
-    """Back-compat: the simple two-line advisor callback."""
-    def show(turn):
-        if turn.get("acted") is False and turn.get("reason") == "not_hero_turn":
-            overlay.hide()
-            return
-        text = turn.get("label", "")
-        plan = turn.get("plan", {}) or {}
-        bits = []
-        for key, name in (("equity", "equity"), ("pot_odds", "odds"), ("context", "contexto")):
-            if plan.get(key) is not None:
-                bits.append(f"{name} {plan[key]}")
-        overlay.show(text, " · ".join(bits))
-    return show
