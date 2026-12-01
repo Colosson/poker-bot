@@ -22,8 +22,8 @@ class BoardRegionTests(unittest.TestCase):
 
 class BoardCardsTests(unittest.TestCase):
     def test_reads_rank_and_black_suit(self):
-        items = [{"text": "A", "x": 791, "y": 763, "w": 20, "h": 22, "conf": 1},
-                 {"text": "A", "x": 820, "y": 763, "w": 20, "h": 22, "conf": 1}]
+        items = [{"text": "A", "x": 791, "y": 419, "w": 20, "h": 22, "conf": 1},
+                 {"text": "A", "x": 820, "y": 419, "w": 20, "h": 22, "conf": 1}]
         cards = board_cards(_image(), items)
         self.assertEqual([c["rank"] for c in cards], ["A", "A"])
         self.assertTrue(all(c["suit_color"] == "black" for c in cards))
@@ -40,7 +40,9 @@ class BoardCardsTests(unittest.TestCase):
         with PPPokerScout() as scout:
             items = scout.ocr(str(png))["items"]
         with Image.open(png) as im:
-            cards = board_cards(im.convert("RGB"), items)
+            # The 1512x949 client lays the board lower: use the profile region.
+            cards = board_cards(im.convert("RGB"), items,
+                                table={"board_region": (680, 710, 900, 810)})
         self.assertGreaterEqual(len(cards), 2)
         self.assertTrue(all(c["suit_color"] in ("red", "black") for c in cards))
 

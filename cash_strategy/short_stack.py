@@ -155,6 +155,11 @@ def vs_raise_plan(hand, facts, view, depth, aggressors, raises, fold_or_check, t
         # Deep set-mining (paso 7): any pocket pair calls a small raise
         # (20-to-1 rule); the 10/20 BB calibrated behaviour is untouched.
         passive = "call"
+    if (can_call and len(hand) == 3 and hand[2] == "s" and depth >= 40
+            and cost <= 4 * bb and not fourbet and not capped
+            and 1 <= RANKS.index(hand[0]) - RANKS.index(hand[1]) <= 2):
+        # Deep implied odds (paso 7): suited connectors call small raises.
+        passive = "call"
     if capped and not raises:
         # Chip EV when the call closes action at all-in; only marginal MC estimates mix.
         if not can_call:
