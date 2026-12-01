@@ -1,5 +1,6 @@
 """Tests for the vision turn and loop (fakes; no API call)."""
 
+import os
 import unittest
 from pathlib import Path
 
@@ -86,8 +87,12 @@ class VisionTurnTests(unittest.TestCase):
             return {"verdict": "override", "override": "fold", "fallback": None,
                     "latency_ms": 0}
 
-        result = vision_turn(scout, click=True, window_id=7, decide=fake_decide,
-                             review=override_review)
+        os.environ["PPOKER_REVIEW"] = "1"
+        try:
+            result = vision_turn(scout, click=True, window_id=7, decide=fake_decide,
+                                 review=override_review)
+        finally:
+            os.environ.pop("PPOKER_REVIEW", None)
         self.assertEqual(result["chosen"], "fold")
         self.assertEqual(result["review_overrode"], "check")
         self.assertEqual(scout.clicks, [(7, 571, 909)])
