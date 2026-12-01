@@ -96,7 +96,7 @@ function render(s){
   document.getElementById('log').textContent=s.log||'—';
   document.getElementById('coach').textContent=s.coach||'—';
   document.getElementById('verdicts').textContent=s.verdicts||'—';
-  const hist=(s.history||[]).map(h=>`${h.name}: ${h.from} → ${h.to} (${h.source})`).join('\n');
+  const hist=(s.history||[]).map(h=>`${h.name}: ${h.from} → ${h.to} (${h.source})`).join('\\n');
   document.getElementById('history').innerHTML='<pre style="white-space:pre-wrap;font-size:12px">'+(hist||'—')+'</pre>';
 }
 async function refresh(){
@@ -161,8 +161,10 @@ def render_page(state):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+    def log_message(self, format, *args):
+        with open(ROOT / "runs" / "panel-access.log", "a") as access:
+            access.write(f"{time.strftime('%H:%M:%S')} {self.client_address[0]} "
+                         f"{format % args}\n")
 
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
