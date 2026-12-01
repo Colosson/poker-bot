@@ -303,8 +303,19 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     bb_seat = (button + 2) % n_players
     hero_blind = small_i if 0 == sb_seat else big_i if 0 == bb_seat else 0
 
-    rival_stack = max(stack_i, 10 * big_i)
+    from .ring import read_ring
+    ring = read_ring(items, width or 1920, height or 1080)
+    rival_stacks = {}
+    if ring:
+        for seat_index, info in ring.get("seats", {}).items():
+            if info.get("stack") is not None:
+                rival_stacks[seat_index] = int(round(info["stack"] * scale))
+    if position not in POSITIONS and ring and ring.get("position"):
+        position = ring["position"]
+        assumed.append("position_ring")
+    fallback_stack = max(stack_i, 10 * big_i)
     seats = []
+    rivals = []
     for seat_index in range(n_players):
         if seat_index == 0:
             seats.append({"seat": 0, "stack": stack_i,
@@ -312,8 +323,13 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                           "committed": hero_blind, "status": "active",
                           "cards": cards, "start_stack": stack_i})
         else:
-            seats.append({"seat": seat_index, "stack": rival_stack, "bet": 0,
-                          "committed": 0, "status": "active", "start_stack": rival_stack})
+            seat_stack = rival_stacks.get(seat_index, fallback_stack)
+            seats.append({"seat": seat_index, "stack": seat_stack, "bet": 0,
+                          "committed": 0, "status": "active", "start_stack": seat_stack})
+            if ring and seat_index in ring.get("seats", {}):
+                rivals.append({"seat": seat_index, **ring["seats"][seat_index]})
+    if ring and ring.get("button_seat") is not None:
+        assumed.append("ring_read")
     if street == "preflop":
         for seat_index, amount in ((sb_seat, small_i), (bb_seat, big_i)):
             if seat_index != 0:
@@ -345,7 +361,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         "small_blind_amount": small_i, "big_blind_amount": big_i,
         "rake_bps": 0, "rake_cap": 0, "pot": pot, "to_call": to_call,
         "legal": legal, "seats": seats, "opponent_reads": {},
-        "assumed": assumed, "scale": scale,
+        "rivals": rivals, "assumed": assumed, "scale": scale,
         "bomb_pot": bool(parsed.get("bomb_pot")),
     }
 

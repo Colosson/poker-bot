@@ -192,6 +192,7 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             "assumed": view.get("assumed"), "street": view.get("street"),
             "scale": view.get("scale", 1), "big_blind": view.get("big_blind_amount"),
             "stack": hero.get("stack"), "bomb_pot": bool(view.get("bomb_pot")),
+            "rivals": view.get("rivals"),
         }
 
     image, ocr = capture_state()
