@@ -158,6 +158,33 @@ def _board_strip(image, cards):
     return strip
 
 
+def _zoomed_number(scout, image, item, tail=90):
+    """Re-OCR a number label (pot, call) zoomed around its full-frame anchor.
+
+    The full-frame OCR finds the label ("Pot:") reliably but misreads its
+    small digits; the zoomed re-read of that exact region is reliable.
+    """
+    from PIL import Image
+    import tempfile
+    from pathlib import Path
+    x, y = item.get("x", 0), item.get("y", 0)
+    w, h = item.get("w", 20), item.get("h", 16)
+    box = (max(0, x - 8), max(0, y - 8),
+           min(image.width, x + w + tail), min(image.height, y + h + 8))
+    crop = image.crop(box)
+    crop = crop.resize((crop.width * 6, crop.height * 6), Image.Resampling.LANCZOS)
+    with tempfile.TemporaryDirectory(prefix="pppoker-num-") as tmp:
+        path = Path(tmp) / "num.png"
+        crop.save(path)
+        items = scout.ocr(str(path))["items"]
+    from .parse import _number
+    for item in sorted(items, key=lambda i: i.get("x", 0)):
+        value = _number(item.get("text"))
+        if value is not None:
+            return value
+    return None
+
+
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6,
                  read_board_fn=None, read_hero_fn=None):
@@ -176,6 +203,17 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     if not items:
         raise CalibrationRequired("Faltan los items de OCR del scout.")
     parsed = parse_table(items)
+    if scout is not None and image is not None:
+        for item in items:
+            low = (item.get("text") or "").strip().lower()
+            if low.startswith("pot:"):
+                zoomed = _zoomed_number(scout, image, item)
+                if zoomed is not None:
+                    parsed["pot"] = zoomed
+            elif low.startswith("call") and "any" not in low:
+                zoomed = _zoomed_number(scout, image, item)
+                if zoomed is not None:
+                    parsed["to_call"] = zoomed
     blinds = parsed.get("blinds") or {}
     big = blinds.get("big")
     if not big and _blinds_cache:
@@ -217,13 +255,12 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         receipt = read_board_fn(strip) if strip is not None else None
         codes = receipt.get("board") if isinstance(receipt, dict) else None
         if codes and len(codes) == len(board_raw):
-            # Keep the OCR ranks when present; Jev fills the missing ranks and
-            # provides the exact suit for every card.
+            # Jev is authoritative for the board glyphs: its rank + suit
+            # replace the OCR's stylised-glyph guesses.
             for i, card in enumerate(board_raw):
                 code = codes[i]
                 if len(code) == 2 and code[0] in RANKS and code[1] in "shdc":
-                    if card.get("rank") == "?":
-                        card["rank"] = code[0]
+                    card["rank"] = code[0]
                     card["suit"] = code[1]
             assumed.append("board_cards_jev")
     if len(board_raw) in (1, 2) and scout is not None:
