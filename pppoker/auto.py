@@ -298,6 +298,43 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
     return result
 
 
+def _live_status_path():
+    return ROOT / "runs" / "live-status.json"
+
+
+def _write_live_status(turn, session_id, hand_no, rivals_log):
+    """Snapshot for the control centre: the last turn + session counters."""
+    ctx = turn.get("context") or {}
+    plan = turn.get("plan") or {}
+    payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "pid": os.getpid(),
+        "session_id": session_id,
+        "hand_no": hand_no,
+        "last_turn": {
+            "chosen": turn.get("chosen"), "label": turn.get("label"),
+            "reason": turn.get("reason"), "acted": turn.get("acted"),
+            "detail": turn.get("detail"),
+            "cards": ctx.get("hero_cards"), "board": ctx.get("board"),
+            "pot": ctx.get("pot"), "to_call": ctx.get("to_call"),
+            "street": ctx.get("street"), "stack": ctx.get("stack"),
+            "assumed": ctx.get("assumed"), "bomb_pot": ctx.get("bomb_pot"),
+            "hand_class": plan.get("hand_class"), "position": plan.get("position"),
+            "effective_bb": plan.get("effective_bb"), "equity": plan.get("equity"),
+            "pot_odds": plan.get("pot_odds"), "context": plan.get("context"),
+            "raise_target": plan.get("raise_target"),
+            "value_sizing": plan.get("value_sizing"),
+            "amount": turn.get("amount"), "size": turn.get("size"),
+        },
+        "rivals_seen": sorted(rivals_log),
+    }
+    try:
+        _live_status_path().write_text(
+            json.dumps(payload, ensure_ascii=False, default=str))
+    except OSError:
+        pass
+
+
 def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
         temperature=0.35, trials=72, interval=1.0, reader=read_pppoker,
         decide=decide_action, targets_fn=pppoker_targets, on_advice=None,
@@ -319,6 +356,7 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
     hand_no = 0
     last_cards = None
     hand_start_stack = None
+    session_profiles = {}
     try:
         while True:
             if control is not None:
@@ -357,6 +395,19 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 journal.append(session_id, 0, seq_counter, "decision", turn)
                 last = (0, seq_counter)
             report(turn)
+            rivals_seen = set()
+            for rival in ctx.get("rivals") or []:
+                name = rival.get("name")
+                if not name:
+                    continue
+                rivals_seen.add(name)
+                slot = session_profiles.setdefault(name, {"hands": 0, "actions": {}})
+                slot["hands"] += 1
+                action = rival.get("action")
+                if action:
+                    slot["actions"][action] = slot["actions"].get(action, 0) + 1
+            if session_id:
+                _write_live_status(turn, session_id, hand_no, rivals_seen)
             delay = max(interval, 5.0) if (turn.get("acted")
                                            or turn.get("reason") == "no_click_point") else interval
             if control is not None:
@@ -370,6 +421,9 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             journal.append(session_id, last[0], last[1], "session_end", {
                 "status": "stopped", "ended_utc": datetime.now(timezone.utc).isoformat(),
             })
+        if session_profiles:
+            from .profiles import merge
+            merge(session_profiles)
 
 
 def try_sync(journal):
