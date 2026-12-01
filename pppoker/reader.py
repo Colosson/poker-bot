@@ -1,67 +1,190 @@
 """Rebuild a policy-ready `view` from a PPPoker table capture.
 
-Until the recognizer is calibrated against the real PPPoker client layout,
-`read_pppoker` raises :class:`CalibrationRequired`. The calibration samples
-come from `python3 -m pppoker.advisor --calibrate` and this module is the
-single seam that must learn the client's table.
+The view must match the schema consumed by the policies in ``strategy/`` and
+``cash_strategy/`` (see ``table.engine.Game.view``). Amounts read by OCR can be
+decimal (e.g. blinds 0.04/0.08): they are scaled to integer chips for the
+engine, which requires integer ``raise_to_N`` ids.
 
-The view returned must match the schema consumed by the policies in
-``strategy/`` and ``cash_strategy/`` (see ``table.engine.Game.view``):
-
-* ``hand``, ``seq``          int; ``done`` bool; ``street`` str (preflop/flop/
-  turn/river); ``actor`` int; ``hero`` int; ``button`` int.
-* ``board``                  list[str] of public cards (2-char card codes).
-* ``pot``                    int (chips committed this hand); ``to_call`` int.
-* ``big_blind_amount``       int; ``small_blind_amount`` int.
-* ``rake_bps``, ``rake_cap`` int (may be 0).
-* ``legal``                  list of action dicts, each ``{"id", "label",
-                             "amount"}``; ``id`` in fold/check/call/raise_to_N.
-* ``seats``                  list of seat dicts. Every seat: ``seat`` (index),
-                             ``status`` (active/all_in/folded/out), ``stack``,
-                             ``bet``, ``committed``. The hero seat also has
-                             ``cards`` (its two private cards).
-* ``preflop_history``        optional list of ``{"seat", "chosen"}``.
-* ``pressure_history``       optional list of ``{"street", "seat", "chosen"}``.
-* ``opponent_reads``         optional dict seat -> read (may be empty).
-
-Coordinates for clicking come from ``pppoker_targets`` (calibrated separately),
-because the simulator's ``display.board.targets`` refer to its own 1000x640
-canvas, not to the PPPoker client.
+Reading is honest about what it could not verify: ``assumed`` lists which
+fields were filled with assumptions (Mateo's minimum reading, paso 2.2).
 """
 
+from .board import board_cards
+from .card_reader import read_hero_cards
+from .parse import hero_stack, legal_actions, parse_table
 from .scout import ScoutError
 
 __all__ = ["CalibrationRequired", "read_pppoker", "pppoker_targets"]
+
+POSITIONS = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
+RANKS = "23456789TJQKA"
+_SUIT_FALLBACK = ("s", "h", "d", "c")
 
 
 class CalibrationRequired(NotImplementedError):
     """The PPPoker recognizer has not been calibrated for this table layout."""
 
 
-def read_pppoker(image, *, table=None):
+def _scale_factor(big_blind):
+    """Power of ten that turns the big blind into an integer."""
+    text = f"{big_blind:g}"
+    if "." not in text:
+        return 1
+    return 10 ** len(text.split(".")[1])
+
+
+def _complete_cards(cards):
+    """Return up to two distinct suited card codes, assuming suits when unknown."""
+    out, used = [], set()
+    for raw in cards or []:
+        code = raw if isinstance(raw, str) else ""
+        if len(code) == 2 and code[0] in RANKS and code[1] in "cdhs" and code not in used:
+            out.append(code)
+            used.add(code)
+            continue
+        rank = code[:1] if code and code[0] in RANKS else ""
+        if not rank:
+            continue
+        for suit in _SUIT_FALLBACK:
+            if rank + suit not in used:
+                out.append(rank + suit)
+                used.add(rank + suit)
+                break
+    return out
+
+
+def _street(board):
+    return {0: "preflop", 3: "flop", 4: "turn", 5: "river"}.get(len(board))
+
+
+def _view_legal(actions_map, to_call, pot, stack, big):
+    """Convert OCR legal actions into the engine's action menu (integer chips)."""
+    out = []
+    if "fold" in actions_map:
+        out.append({"id": "fold", "label": "Retirarse", "amount": 0})
+    if "check" in actions_map:
+        out.append({"id": "check", "label": "Pasar", "amount": 0})
+    if "call" in actions_map:
+        out.append({"id": "call", "label": "Igualar", "amount": to_call})
+    if set(actions_map) & {"bet", "raise", "allin"} and stack > to_call:
+        floor = to_call + max(to_call, big)
+        ceiling = stack
+        pot_after_call = pot + to_call
+        targets = {floor, ceiling}
+        for extra in (pot_after_call // 2, pot_after_call):
+            targets.add(min(ceiling, max(floor, to_call + extra)))
+        for target in sorted(t for t in targets if floor <= t <= ceiling):
+            label = "All-in" if target >= ceiling else ("Apostar" if not to_call else "Subir")
+            out.append({"id": f"raise_to_{target}", "label": label, "amount": target})
+    return out
+
+
+def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
+                 height=None, position=None, hero_cards=None, n_players=6):
     """Recognize a PPPoker table capture into a policy-ready view dict.
 
-    ``image`` is a PIL Image of the table window. ``table`` is an optional
-    calibration profile (dict) describing button coordinates and regions.
+    ``image`` is a PIL Image of the table window; ``items`` are the OCR items
+    of the same capture (the main read). ``scout`` is used for the zoomed hero
+    card read when ``hero_cards`` is not provided. ``position`` is the hero's
+    position label (BTN/SB/BB/UTG/HJ/CO) when known; it defaults to CO.
 
-    Raises CalibrationRequired until calibrated; returns the view on success.
+    Raises CalibrationRequired when a valid view cannot be built.
     """
-    raise CalibrationRequired(
-        "El lector de PPPoker aún no está calibrado. Ejecuta "
-        "`python3 -m pppoker.advisor --calibrate CARPETA` con la mesa visible y "
-        "envía las capturas para ajustar el reconocedor."
-    )
+    if not items:
+        raise CalibrationRequired("Faltan los items de OCR del scout.")
+    parsed = parse_table(items)
+    blinds = parsed.get("blinds") or {}
+    big = blinds.get("big")
+    if not big:
+        raise CalibrationRequired("No se leyeron las ciegas de la mesa.")
+    small = blinds.get("small") or big / 2
+    scale = _scale_factor(big)
+
+    cards = list(hero_cards) if hero_cards is not None else (
+        read_hero_cards(image, scout) if scout is not None and image is not None
+        else parsed.get("hero_cards") or [])
+    cards = _complete_cards(cards)
+    assumed = []
+    if len(cards) != 2:
+        raise CalibrationRequired("No se leyeron las dos cartas del héroe.")
+    if any(card not in cards for card in parsed.get("hero_cards") or []):
+        assumed.append("hero_suits")
+
+    board_raw = board_cards(image, items, table=table) if image is not None else []
+    board = _complete_cards(
+        [c["rank"] + ("h" if c["suit_color"] == "red" else "s") for c in board_raw])
+    if board:
+        assumed.append("board_suits")
+    street = _street(board)
+    if street is None:
+        raise CalibrationRequired("Número de cartas comunitarias no reconocido.")
+
+    stack = hero_stack(items, width=width, height=height)
+    if not stack:
+        raise CalibrationRequired("No se leyó el stack del héroe.")
+    pot = int(round(((parsed.get("pot") or 0) + (blinds.get("ante") or 0)) * scale))
+    to_call = int(round((parsed.get("to_call") or 0) * scale))
+    big_i = int(round(big * scale))
+    small_i = int(round(small * scale))
+    stack_i = int(round(stack * scale))
+
+    legal_map = legal_actions(items, height=height)
+
+    position = position if position in POSITIONS else "CO"
+    button = (n_players - POSITIONS.index(position)) % n_players
+    sb_seat = (button + 1) % n_players
+    bb_seat = (button + 2) % n_players
+    hero_blind = small_i if 0 == sb_seat else big_i if 0 == bb_seat else 0
+
+    rival_stack = max(stack_i, 10 * big_i)
+    seats = []
+    for seat_index in range(n_players):
+        if seat_index == 0:
+            seats.append({"seat": 0, "stack": stack_i,
+                          "bet": hero_blind if street == "preflop" else 0,
+                          "committed": hero_blind, "status": "active",
+                          "cards": cards, "start_stack": stack_i})
+        else:
+            seats.append({"seat": seat_index, "stack": rival_stack, "bet": 0,
+                          "committed": 0, "status": "active", "start_stack": rival_stack})
+    if street == "preflop":
+        for seat_index, amount in ((sb_seat, small_i), (bb_seat, big_i)):
+            if seat_index != 0:
+                seats[seat_index]["bet"] = amount
+                seats[seat_index]["committed"] = amount
+    if to_call:
+        aggressor = (button + 4) % n_players
+        if aggressor != 0:
+            seats[aggressor]["bet"] = to_call
+            seats[aggressor]["committed"] = max(seats[aggressor]["committed"], to_call)
+        assumed.append("raiser" if to_call > big_i else "limper")
+    leftover = pot - sum(s["committed"] for s in seats)
+    if leftover > 0:
+        filler = next(s for s in seats if s["seat"] != 0)
+        filler["committed"] += leftover
+        if street == "preflop":
+            filler["bet"] = max(filler["bet"], leftover)
+    if position == "CO" and "position" not in assumed:
+        assumed.append("position")
+
+    legal = _view_legal(legal_map, to_call, pot, stack_i, big_i)
+    if not legal:
+        raise CalibrationRequired("No se reconocieron acciones legales.")
+
+    return {
+        "hand": 0, "seq": 0, "done": False, "street": street, "actor": 0,
+        "hero": 0, "button": button, "small_blind": sb_seat,
+        "big_blind": bb_seat, "board": board, "buy_in": stack_i,
+        "small_blind_amount": small_i, "big_blind_amount": big_i,
+        "rake_bps": 0, "rake_cap": 0, "pot": pot, "to_call": to_call,
+        "legal": legal, "seats": seats, "opponent_reads": {},
+        "assumed": assumed, "scale": scale,
+    }
 
 
 def pppoker_targets(view, *, table):
-    """Map action ids to PPPoker window coordinates for the current table.
-
-    Returns ``{action_id: (x, y)}`` in window-relative logical points. Unlike
-    the simulator's ``display.board.targets``, these coordinates come from a
-    calibration profile, not from a fixed canvas.
-    """
+    """Map action ids to PPPoker window coordinates for the current table."""
     if not table or not table.get("targets"):
         raise CalibrationRequired(
-            "Falta el perfil de calibración con las coordenadas de los botones."
-        )
+            "Falta el perfil de calibración con las coordenadas de los botones.")
     return dict(table["targets"])
