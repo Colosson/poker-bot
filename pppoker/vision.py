@@ -16,7 +16,7 @@ from PIL import Image
 from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
 from .board import board_cards
-from .card_reader import read_hero_cards
+from .card_reader import hand_summary, read_hero_cards
 from .parse import button_points, hero_stack, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
@@ -54,6 +54,9 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         context = dict(parsed)
         if hero_cards:
             context["hero_cards"] = hero_cards
+            summary = hand_summary(hero_cards)
+            if summary:
+                context["hand_summary"] = summary
         if board:
             context["board"] = board
         stack = hero_stack(items, width=ocr.get("width"), height=height)

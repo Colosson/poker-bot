@@ -58,3 +58,14 @@ def read_hero_cards(image, scout, *, upscale=6):
             seen.add(card)
             out.append(card)
     return out[:2]
+
+
+def hand_summary(cards):
+    """Return a readable hand label such as ``pocket Ts`` or ``A9``."""
+    if len(cards) < 2:
+        return None
+    r0, r1 = cards[0][0], cards[1][0]
+    if r0 == r1:
+        return f"pocket {r0}s"
+    hi, lo = sorted([r0, r1], reverse=True)
+    return f"{hi}{lo}"
