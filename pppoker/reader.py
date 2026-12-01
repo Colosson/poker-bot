@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .board import board_cards
 from .card_reader import read_hero_cards
-from .parse import hero_stack, legal_actions, parse_table
+from .parse import hero_stack, is_hero_turn, legal_actions, parse_table
 from .scout import ScoutError
 
 __all__ = ["CalibrationRequired", "read_pppoker", "pppoker_targets"]
@@ -292,8 +292,9 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     legal_map = legal_actions(items, height=height)
     if set(legal_map) == {"fold"}:
         legal_map = {}  # fold-only is an OCR miss (call/all-in unread): never act blind
-    elif not (set(legal_map) & {"fold", "call", "bet", "raise", "allin"}):
-        legal_map = {}  # pre-select (F/C + Check): not a real turn
+    elif set(legal_map) <= {"fold", "check", "fold_to_check"} and not is_hero_turn(items):
+        # F/C + Check without a running timer = pre-selection, not a turn.
+        legal_map = {}
     actor = 0 if legal_map else -1
 
     position = position if position in POSITIONS else "CO"
@@ -345,6 +346,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         "rake_bps": 0, "rake_cap": 0, "pot": pot, "to_call": to_call,
         "legal": legal, "seats": seats, "opponent_reads": {},
         "assumed": assumed, "scale": scale,
+        "bomb_pot": bool(parsed.get("bomb_pot")),
     }
 
 

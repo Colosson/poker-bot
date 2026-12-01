@@ -107,6 +107,8 @@ def make_status_callback(overlay, hands=5):
             if cards:
                 lines.append(f"mano  {cards}")
             lines.append(f"board {board or '—'}")
+            if ctx.get("bomb_pot"):
+                lines.append("bomb pot")
             strength = _hand_line(ctx)
             if strength:
                 lines.append(strength)
@@ -135,6 +137,8 @@ def make_status_callback(overlay, hands=5):
         if cards:
             lines.append(f"mano  {cards}")
         lines.append(f"board {board or '—'}")
+        if ctx.get("bomb_pot"):
+            lines.append("bomb pot")
         strength = _hand_line(ctx)
         if strength:
             lines.append(strength)

@@ -52,6 +52,8 @@ def parse_table(items):
         elif low.startswith("pot:"):
             result["pot"] = _number(text)
             result["pot_raw"] = text
+        elif low.startswith("bomb pot"):
+            result["bomb_pot"] = True
         elif y >= BUTTON_Y_MIN and low.startswith("call") and not low.startswith("call any"):
             result["to_call"] = _number(text)
         if y >= HERO_CARDS_Y_MIN and y < BUTTON_Y_MIN:

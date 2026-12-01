@@ -119,17 +119,19 @@ def decide_action(view, *, seed=0, temperature=0.35, trials=72):
 
 
 class PositionReader:
-    """Cached Jev position read: the button moves once per hand, so a short
-    TTL avoids one vision call per loop cycle."""
+    """Cached Jev position read: the button moves once per hand, so the read
+    is reused while the hero's cards stay the same and refreshed per hand."""
 
     def __init__(self, ttl=45.0):
         self.ttl = ttl
         self._position = None
         self._at = -float("inf")
+        self._key = None
 
-    def __call__(self, image):
+    def __call__(self, image, cards=None):
+        key = tuple(sorted(cards or [])) or None
         now = time.monotonic()
-        if self._position and now - self._at < self.ttl:
+        if key and key == self._key and self._position and now - self._at < self.ttl:
             return self._position
         try:
             from .jev_vision import read_position
@@ -139,6 +141,7 @@ class PositionReader:
         self._at = now
         if receipt.get("position"):
             self._position = receipt["position"]
+        self._key = key
         return self._position
 
 
@@ -188,14 +191,18 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             "pot": view.get("pot"), "to_call": view.get("to_call"),
             "assumed": view.get("assumed"), "street": view.get("street"),
             "scale": view.get("scale", 1), "big_blind": view.get("big_blind_amount"),
+            "stack": hero.get("stack"), "bomb_pot": bool(view.get("bomb_pot")),
         }
 
     image, ocr = capture_state()
     position = None
     if position_reader is not None:
-        from .parse import legal_actions
+        from .parse import legal_actions, parse_table
         if legal_actions(ocr["items"], height=ocr.get("height")):
-            position = position_reader(image)
+            # The position changes per hand; key the cache with the OCR card
+            # texts so a fast new hand triggers a fresh read.
+            cards_signature = parse_table(ocr["items"]).get("hero_cards") or []
+            position = position_reader(image, cards=cards_signature)
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
                   read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
@@ -281,6 +288,9 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
         })
     last = (0, 0)
     seq_counter = 0
+    hand_no = 0
+    last_cards = None
+    hand_start_stack = None
     try:
         while True:
             if control is not None:
@@ -296,6 +306,24 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 turn = {"acted": False, "reason": "incomplete_reading", "detail": str(exc)}
             except ScoutError as exc:
                 turn = {"acted": False, "reason": "scout_error", "error": str(exc)}
+            ctx = turn.get("context") or {}
+            cards = ctx.get("hero_cards") or []
+            stack = ctx.get("stack")
+            had_cards = len(last_cards or []) == 2
+            has_cards = len(cards) == 2
+            if had_cards and not has_cards:
+                # The hand just ended (cards hidden): record the stack delta.
+                if (journal is not None and session_id and stack is not None
+                        and hand_start_stack is not None):
+                    journal.append(session_id, hand_no, seq_counter + 1, "hand_result",
+                                   {"delta": stack - hand_start_stack,
+                                    "start_stack": hand_start_stack,
+                                    "end_stack": stack, "pot": ctx.get("pot"),
+                                    "big_blind": ctx.get("big_blind")})
+            if has_cards and not had_cards:
+                hand_no += 1
+                hand_start_stack = stack
+            last_cards = cards
             if journal is not None and session_id and turn.get("chosen") is not None:
                 seq_counter += 1
                 journal.append(session_id, 0, seq_counter, "decision", turn)

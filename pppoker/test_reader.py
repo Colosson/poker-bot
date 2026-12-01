@@ -90,6 +90,30 @@ class ReadPppokerTests(unittest.TestCase):
         finally:
             reader_mod._blinds_cache.clear()
 
+    def test_preselect_without_timer_is_not_a_turn(self):
+        items = [{"text": "Blinds: 0.04/0.08", "x": 963, "y": 541, "w": 100, "h": 17, "conf": 1},
+                 {"text": "F/C", "x": 800, "y": 1024, "w": 50, "h": 22, "conf": 1},
+                 {"text": "Check", "x": 960, "y": 1024, "w": 60, "h": 22, "conf": 1}]
+        view = read_pppoker(IMAGE, items=items, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        self.assertEqual(view["actor"], -1)
+
+    def test_preselect_with_timer_is_a_turn(self):
+        items = [{"text": "Blinds: 0.04/0.08", "x": 963, "y": 541, "w": 100, "h": 17, "conf": 1},
+                 {"text": "F/C", "x": 800, "y": 1024, "w": 50, "h": 22, "conf": 1},
+                 {"text": "Check", "x": 960, "y": 1024, "w": 60, "h": 22, "conf": 1},
+                 {"text": "00:15", "x": 920, "y": 880, "w": 50, "h": 20, "conf": 1}]
+        view = read_pppoker(IMAGE, items=items, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        self.assertEqual(view["actor"], 0)
+
+    def test_bomb_pot_flag(self):
+        items = ITEMS + [{"text": "Bomb Pot: Every hand", "x": 900, "y": 600,
+                          "w": 150, "h": 17, "conf": 1}]
+        view = read_pppoker(IMAGE, items=items, width=1920, height=1080,
+                            position="CO", hero_cards=["T", "Ts"])
+        self.assertTrue(view["bomb_pot"])
+
 
 if __name__ == "__main__":
     unittest.main()
