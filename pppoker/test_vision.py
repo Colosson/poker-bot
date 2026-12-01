@@ -39,38 +39,56 @@ def fake_decide(image, legal, **kw):
             "output_tokens": 2, "cost_usd": 0.0, "latency_ms": 5}
 
 
+def fake_review(context, legal, chosen, **kw):
+    return {"request_attempted": False, "verdict": "ok", "override": None,
+            "fallback": None, "latency_ms": 0}
+
+
 class VisionTurnTests(unittest.TestCase):
     def test_not_hero_turn_when_no_buttons(self):
         scout = FakeScout([])
-        result = vision_turn(scout, click=True, decide=fake_decide)
+        result = vision_turn(scout, click=True, decide=fake_decide, review=fake_review)
         self.assertEqual(result["reason"], "not_hero_turn")
         self.assertEqual(scout.clicks, [])
 
     def test_pre_select_skips_when_only_generic_buttons(self):
         # F/C + Check with no specific action = PPPoker pre-select state.
         scout = FakeScout([F_C, CHECK])
-        result = vision_turn(scout, click=True, decide=fake_decide)
+        result = vision_turn(scout, click=True, decide=fake_decide, review=fake_review)
         self.assertEqual(result["reason"], "pre_select")
         self.assertEqual(scout.clicks, [])
 
     def test_advisory_does_not_click(self):
         scout = FakeScout([FOLD, CHECK, TIMER])
-        result = vision_turn(scout, click=False, decide=fake_decide)
+        result = vision_turn(scout, click=False, decide=fake_decide, review=fake_review)
         self.assertEqual(result["chosen"], "check")
         self.assertEqual(result["reason"], "advisory")
         self.assertEqual(scout.clicks, [])
 
     def test_auto_clicks_chosen_button(self):
         scout = FakeScout([FOLD, CHECK, TIMER])
-        result = vision_turn(scout, click=True, window_id=7, decide=fake_decide)
+        result = vision_turn(scout, click=True, window_id=7, decide=fake_decide, review=fake_review)
         self.assertTrue(result["acted"])
         self.assertEqual(scout.clicks, [(7, 730, 908)])
 
     def test_refuses_when_table_changed(self):
         scout = FakeScout([FOLD, CHECK, TIMER], after=[FOLD])
-        result = vision_turn(scout, click=True, decide=fake_decide)
+        result = vision_turn(scout, click=True, decide=fake_decide, review=fake_review)
         self.assertEqual(result["reason"], "table_changed")
         self.assertEqual(scout.clicks, [])
+
+    def test_review_override_changes_chosen(self):
+        scout = FakeScout([FOLD, CHECK, TIMER])
+
+        def override_review(context, legal, chosen, **kw):
+            return {"verdict": "override", "override": "fold", "fallback": None,
+                    "latency_ms": 0}
+
+        result = vision_turn(scout, click=True, window_id=7, decide=fake_decide,
+                             review=override_review)
+        self.assertEqual(result["chosen"], "fold")
+        self.assertEqual(result["review_overrode"], "check")
+        self.assertEqual(scout.clicks, [(7, 571, 909)])
 
 
 class RunVisionTests(unittest.TestCase):
@@ -93,7 +111,7 @@ class RunVisionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             journal = Journal(Path(tmp) / "j.sqlite3")
             run_vision(FakeScout([FOLD, CHECK, TIMER]), click=False, control=OnceControl(),
-                       decide=fake_decide, journal=journal, session_id="s1",
+                       decide=fake_decide, review=fake_review, journal=journal, session_id="s1",
                        interval=0, on_advice=lambda turn: None)
             kinds = {e["kind"] for e in journal.events("s1")}
             self.assertIn("session", kinds)
@@ -119,7 +137,7 @@ class RunVisionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             journal = Journal(Path(tmp) / "j.sqlite3")
             run_vision(FakeScout([FOLD, CHECK, TIMER]), click=False, control=TwoControl(),
-                       decide=fake_decide, journal=journal, session_id="s1",
+                       decide=fake_decide, review=fake_review, journal=journal, session_id="s1",
                        interval=0, on_advice=lambda turn: None)
             decisions = [e for e in journal.events("s1") if e["kind"] == "decision"]
             self.assertEqual(len(decisions), 2)

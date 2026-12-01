@@ -19,11 +19,12 @@ from .board import board_cards
 from .card_reader import hand_summary, read_hero_cards
 from .local_strategy import local_preflop
 from .parse import button_points, hero_stack, legal_actions, parse_table, size_presets
+from .reviewer import review_decision
 from .scout import ScoutError
 
 
 def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
-                timeout=25, decide=decide_with_vision):
+                timeout=25, decide=decide_with_vision, review=review_decision):
     """Capture, OCR, decide with Jev vision, and (optionally) click once."""
     with tempfile.TemporaryDirectory(prefix="pppoker-vision-") as tmp:
         tmp = Path(tmp)
@@ -98,6 +99,17 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if chosen is None:
             result["reason"] = "vision_fallback"
             return result
+        try:
+            review_receipt = review(context, legal, chosen, timeout=15)
+        except (ValueError, OSError):
+            review_receipt = {"request_attempted": False, "verdict": None, "override": None,
+                              "fallback": "no_key"}
+        result["review"] = review_receipt
+        override = review_receipt.get("override")
+        if override and override != chosen:
+            result["review_overrode"] = chosen
+            chosen = override
+            result["chosen"] = chosen
         if not click:
             result["reason"] = "advisory"
             return result
@@ -182,7 +194,7 @@ def execute_raise(scout, window_id, *, raise_point, size=None, control=None,
 
 def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
                key=None, timeout=25, interval=1.0, on_advice=None, journal=None,
-               session_id=None, decide=decide_with_vision):
+               session_id=None, decide=decide_with_vision, review=review_decision):
     if click:
         validate_profile(profile)
         if window_id is None:
@@ -218,7 +230,7 @@ def run_vision(scout, profile=None, *, click=True, window_id=None, control=None,
             try:
                 turn = vision_turn(scout, window_id=window_id, click=click,
                                    control=control, key=key, timeout=timeout,
-                                   decide=decide)
+                                   decide=decide, review=review)
             except SessionStopped:
                 break
             except (ScoutError, OSError, ValueError) as exc:
