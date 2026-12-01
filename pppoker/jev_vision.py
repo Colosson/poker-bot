@@ -109,6 +109,12 @@ def read_position(image, *, key=None, timeout=15):
 
 
 _BOARD_RANKS = list("23456789TJQKA")
+_RANK_LABELS = {
+    "2": "a two", "3": "a three", "4": "a four", "5": "a five",
+    "6": "a six", "7": "a seven", "8": "an eight", "9": "a nine",
+    "T": "a ten (the card rank 10)", "J": "a jack", "Q": "a queen",
+    "K": "a king", "A": "an ace",
+}
 
 
 def read_board(image, *, key=None, timeout=20):
@@ -132,7 +138,7 @@ def read_board(image, *, key=None, timeout=20):
     ref = str(uuid.uuid4())
     questions = {}
     for index in range(5):
-        criteria = {rank: rank for rank in _BOARD_RANKS}
+        criteria = {rank: _RANK_LABELS[rank] for rank in _BOARD_RANKS}
         criteria["none"] = "there is no card at that position"
         questions[f"rank_{index}"] = {
             "type": "choice",
@@ -374,7 +380,7 @@ def read_hero_cards_jev(image, *, key=None, timeout=20):
                 f"hero's hole card number {index + 1} (the bottom player's "
                 f"cards)?"
             ),
-            "criteria": {rank: rank for rank in _BOARD_RANKS},
+            "criteria": {rank: _RANK_LABELS[rank] for rank in _BOARD_RANKS},
         }
         questions[f"card_{index}_suit"] = {
             "type": "choice",
