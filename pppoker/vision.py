@@ -17,7 +17,7 @@ from .auto import SessionStopped, StopControl, pick_window, validate_profile
 from .jev_vision import decide_with_vision
 from .board import board_cards
 from .card_reader import read_hero_cards
-from .parse import button_points, legal_actions, parse_table, size_presets
+from .parse import button_points, hero_stack, legal_actions, parse_table, size_presets
 from .scout import ScoutError
 
 
@@ -56,6 +56,12 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
             context["hero_cards"] = hero_cards
         if board:
             context["board"] = board
+        stack = hero_stack(items, width=ocr.get("width"), height=height)
+        if stack:
+            context["hero_stack"] = stack
+            big = (parsed.get("blinds") or {}).get("big")
+            if big:
+                context["depth_bb"] = round(stack / big, 1)
         if context.get("to_call") and context.get("pot"):
             context["call_pot_odds"] = round(
                 context["to_call"] / (context["pot"] + context["to_call"]), 3)

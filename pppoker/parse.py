@@ -28,8 +28,12 @@ FREE_BUTTONS = {"call any", "raise", "raise to", "bet", "allin", "all in"}
 
 
 def _number(text):
-    digits = re.sub(r"[^0-9]", "", text or "")
-    return int(digits) if digits else None
+    cleaned = (text or "").replace(",", "").strip()
+    match = re.search(r"\d+(?:\.\d+)?", cleaned)
+    if not match:
+        return None
+    value = match.group(0)
+    return float(value) if "." in value else int(value)
 
 
 def parse_table(items):
@@ -42,7 +46,7 @@ def parse_table(items):
         y = item.get("y", 0)
         x = item.get("x", 0)
         if low.startswith("blinds:"):
-            m = re.search(r"([\d,]+)\s*/\s*([\d,]+)\s*ante\s*:\s*([\d,]+)", low)
+            m = re.search(r"([\d.,]+)\s*/\s*([\d.,]+)(?:\s*ante\s*:\s*([\d.,]+))?", low)
             if m:
                 result["blinds"] = {"small": _number(m.group(1)),
                                     "big": _number(m.group(2)),
@@ -194,3 +198,23 @@ def is_hero_turn(items):
         if TURN_TIMER_RE.match(text) or low.startswith("delay"):
             return True
     return False
+
+
+NUMERIC_RE = re.compile(r"^\d+(?:\.\d+)?$")
+
+
+def hero_stack(items, width=None, height=None):
+    """Return the hero's stack: the number right below their name (bottom center)."""
+    if not width or not height:
+        return None
+    candidates = []
+    for item in items:
+        text = (item.get("text") or "").strip()
+        x, y = item.get("x", 0), item.get("y", 0)
+        if (0.44 * width <= x <= 0.56 * width
+                and 0.84 * height <= y <= 0.92 * height
+                and NUMERIC_RE.match(text)):
+            candidates.append((y, _number(text)))
+    if not candidates:
+        return None
+    return max(candidates, key=lambda c: c[0])[1]
