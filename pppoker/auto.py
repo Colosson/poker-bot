@@ -244,6 +244,8 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 break
             except CalibrationRequired as exc:
                 turn = {"acted": False, "reason": "incomplete_reading", "detail": str(exc)}
+            except ScoutError as exc:
+                turn = {"acted": False, "reason": "scout_error", "error": str(exc)}
             if journal is not None and session_id and turn.get("chosen") is not None:
                 seq_counter += 1
                 journal.append(session_id, 0, seq_counter, "decision", turn)
