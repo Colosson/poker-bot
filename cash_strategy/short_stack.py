@@ -150,6 +150,11 @@ def vs_raise_plan(hand, facts, view, depth, aggressors, raises, fold_or_check, t
     margin = eq-odds-realization
     can_call = "call" in {a["id"] for a in view["legal"]}
     passive = "call" if can_call and margin>=0 else fold_or_check
+    if (can_call and len(hand) == 2 and hand[0] == hand[1] and depth >= 40
+            and cost <= depth * bb / 20 and not fourbet):
+        # Deep set-mining (paso 7): any pocket pair calls a small raise
+        # (20-to-1 rule); the 10/20 BB calibrated behaviour is untouched.
+        passive = "call"
     if capped and not raises:
         # Chip EV when the call closes action at all-in; only marginal MC estimates mix.
         if not can_call:
