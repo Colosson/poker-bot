@@ -43,6 +43,11 @@ def vision_turn(scout, *, window_id=None, click=True, control=None, key=None,
         if not legal:
             result["reason"] = "not_hero_turn"
             return result
+        # Only "fold" detected is almost always an OCR miss (the call/all-in
+        # button was not read), so do not act rather than fold blindly.
+        if set(legal) == {"fold"}:
+            result["reason"] = "fold_only_suspect"
+            return result
         # Pre-select state: only generic F/C + Check buttons (no specific action).
         if not (set(legal) & {"fold", "call", "bet", "raise", "allin"}):
             result["reason"] = "pre_select"
