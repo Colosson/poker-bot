@@ -30,6 +30,9 @@ class FakeScout:
         Image.new("RGB", (4, 4), "white").save(path)
         return {"window_id": 7, "width": 1000, "height": 640}
 
+    def ocr(self, path):
+        return {"items": [], "width": 1000, "height": 640}
+
     def click(self, window_id, x, y):
         self.clicks.append((window_id, x, y))
         return {"click": [x, y]}
@@ -43,7 +46,7 @@ class FakeReader:
         self.views = list(views)
         self.calls = 0
 
-    def __call__(self, image, *, table=None):
+    def __call__(self, image, *, table=None, **kwargs):
         view = self.views[min(self.calls, len(self.views) - 1)]
         self.calls += 1
         return view
