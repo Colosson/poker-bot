@@ -1,9 +1,9 @@
-"""Read the community cards from a PPPoker capture (best effort).
+"""Read the community cards from a PPPoker capture.
 
-Board cards are small white rectangles near the table center. The rank is text
-and OCR-able; the suit is a graphical pip, so we classify it as red or black
-from the card's pixels. Exact suit (heart vs diamond, spade vs club) needs a
-richer calibration set and is left for a follow-up.
+Robust approach: the board cards are white rectangles with a colored rank,
+sitting between the ``Pot:`` text and the ``ID:`` text of the table. We find
+those rectangles by pixel runs (independent of the window layout), OCR each
+card's rank and classify its suit colour.
 """
 
 from PIL import Image
@@ -12,10 +12,10 @@ RANKS = set("23456789TJQKA")
 
 
 def board_region(table=None):
-    """Return the (x0, y0, x1, y1) box containing the community cards."""
+    """Back-compat: profile-provided board region, or None for visual detection."""
     if table and table.get("board_region"):
         return tuple(table["board_region"])
-    return (650, 690, 980, 840)
+    return None
 
 
 def _red_fraction(image, box):
@@ -27,48 +27,100 @@ def _red_fraction(image, box):
     return red / len(px)
 
 
-def board_cards(image, items, table=None, exclude=None):
-    """Return community-card dicts ``{"rank", "suit_color", "x", "y"}``.
-
-    The board is the densest horizontal row of single-rank letters in the
-    table's middle band, which makes the reader independent of the window
-    layout (the board moves when the client is resized). ``exclude`` is an
-    optional list of (x, y) points (e.g. the hero's hole cards) that ranks
-    must stay away from.
-    """
-    if table and table.get("board_region"):
-        return _board_cards_in(image, items, *table["board_region"])
-    height = image.height if image is not None else 949
-    width = image.width if image is not None else 1512
-    y0, y1 = 0.30 * height, 0.75 * height
-    x0, x1 = 0.38 * width, 0.62 * width
-    rows = {}
+def _anchors(items, height, width):
+    """Return the (y0, y1) band between the Pot: text and the ID: text."""
+    pot_y = id_y = None
     for item in items:
-        text = (item.get("text") or "").strip()
-        x, y = item.get("x", 0), item.get("y", 0)
-        if (len(text) != 1 or text not in RANKS
-                or not (y0 <= y <= y1) or not (x0 <= x <= x1)):
-            continue
-        if exclude and any(abs(x - hx) <= 45 and abs(y - hy) <= 45
+        low = (item.get("text") or "").strip().lower()
+        if pot_y is None and low.startswith("pot:"):
+            pot_y = item.get("y", 0)
+        elif id_y is None and low.startswith("id:"):
+            id_y = item.get("y", 0)
+    y0 = int(pot_y + 8) if pot_y else int(0.28 * height)
+    y1 = int(id_y) if id_y else int(0.80 * height)
+    return y0, y1
+
+
+def _white_cards(image, y0, y1):
+    """Card rectangles in the band, via red-channel run clustering.
+
+    The cards are white with a coloured rank: the red channel is bright for
+    both (white and red suits), so the card becomes a solid block regardless
+    of its suit, and scales with the window.
+    """
+    red = image.convert("RGB").getchannel("R")
+    runs = []
+    for y in range(max(0, int(y0)), min(image.height, int(y1)), 2):
+        row = red.crop((0, y, image.width, y + 1)).tobytes()
+        start = None
+        for x, value in enumerate(row):
+            if value > 160 and start is None:
+                start = x
+            elif value <= 160 and start is not None:
+                if 20 <= x - start <= 250:
+                    runs.append((y, start, x))
+                start = None
+        if start is not None and 20 <= image.width - start <= 250:
+            runs.append((y, start, image.width))
+    groups = []
+    for run in sorted(runs):
+        y, x0, x1 = run
+        for group in groups:
+            gy0, gy1, gx0, gx1 = group
+            if (y - gy1 <= 12 and max(x0, gx0) < min(x1, gx1)
+                    and min(x1, gx1) - max(x0, gx0) >= 12):
+                group[1] = y
+                group[2] = min(x0, gx0)
+                group[3] = max(x1, gx1)
+                break
+        else:
+            groups.append([y, y, x0, x1])
+    cards = []
+    for gy0, gy1, gx0, gx1 in groups:
+        gh = gy1 - gy0
+        gw = gx1 - gx0
+        if 28 <= gh <= 260 and 22 <= gw <= 220 and gh * 0.45 <= gw <= gh * 1.5:
+            cards.append((gx0, gy0, gx1, gy1))
+    cards.sort(key=lambda c: c[0])
+    if not cards:
+        return []
+    # The board is one horizontal row: keep the y-cluster with the most cards.
+    clusters = []
+    for card in cards:
+        for cluster in clusters:
+            if abs(cluster[0][1] - card[1]) <= 60:
+                cluster.append(card)
+                break
+        else:
+            clusters.append([card])
+    return sorted(max(clusters, key=len), key=lambda c: c[0])
+
+
+def board_cards(image, items, table=None, exclude=None):
+    """Return community-card dicts ``{"rank", "suit_color", "x", "y", "box"}``."""
+    region = board_region(table)
+    if region:
+        return _board_cards_in(image, items, *region)
+    y0, y1 = _anchors(items, image.height, image.width)
+    rects = _white_cards(image, y0, y1)
+    cards = []
+    for rx0, ry0, rx1, ry1 in rects:
+        rank = None
+        for item in items:
+            text = (item.get("text") or "").strip()
+            x, y = item.get("x", 0), item.get("y", 0)
+            if (len(text) == 1 and text in RANKS
+                    and rx0 - 8 <= x <= rx1 + 8 and ry0 - 8 <= y <= ry1 + 8):
+                rank = text
+                break
+        if exclude and any(rx0 - 45 <= hx <= rx1 + 45 and ry0 - 45 <= hy <= ry1 + 45
                            for hx, hy in exclude):
             continue
-        placed = False
-        for key in list(rows):
-            if abs(key - y) <= 25:
-                rows[key].append((x, y, text))
-                placed = True
-                break
-        if not placed:
-            rows[y] = [(x, y, text)]
-    if not rows:
-        return []
-    best = sorted(max(rows.values(), key=len))
-    cards = []
-    for x, y, rank in best:
-        box = (max(0, x - 4), max(0, y - 4), x + 44, y + 50)
-        color = "red" if _red_fraction(image, box) > 0.02 else "black"
-        cards.append({"rank": rank, "suit_color": color, "x": x, "y": y})
-    return cards
+        color = "red" if _red_fraction(image, (rx0, ry0, rx1, ry1)) > 0.04 else "black"
+        cards.append({"rank": rank or "?", "suit_color": color,
+                      "x": (rx0 + rx1) / 2, "y": (ry0 + ry1) / 2,
+                      "box": (rx0, ry0, rx1, ry1)})
+    return sorted(cards, key=lambda c: c["x"])
 
 
 def _board_cards_in(image, items, x0, y0, x1, y1):
@@ -88,41 +140,35 @@ def _board_cards_in(image, items, x0, y0, x1, y1):
 
 
 def zoomed_board_cards(image, scout, table=None, anchor=None):
-    """Re-read the board zoomed 6x and re-OCR it (for missed ranks).
-
-    ``anchor`` are the cards found by the first scan; the crop hugs their row.
-    """
+    """OCR each board card's rectangle individually (zoomed 6x) for missed ranks."""
     import tempfile
     from pathlib import Path
-    if anchor:
-        xs = [c["x"] for c in anchor]
-        ys = [c["y"] for c in anchor]
-        x0 = max(0, int(min(xs) - 30))
-        y0 = max(0, int(min(ys) - 20))
-        x1 = min(image.width, int(max(xs) + 80))
-        y1 = min(image.height, int(max(ys) + 66))
-    else:
-        x0, y0, x1, y1 = board_region(table)
-    factor = 6
-    crop = image.crop((x0, y0, x1, y1))
-    crop = crop.resize(((x1 - x0) * factor, (y1 - y0) * factor),
-                       Image.Resampling.LANCZOS)
-    with tempfile.TemporaryDirectory(prefix="pppoker-board-") as tmp:
-        path = Path(tmp) / "board.png"
-        crop.save(path)
-        items = scout.ocr(str(path))["items"]
-    cards, seen = [], set()
-    for item in items:
-        text = (item.get("text") or "").strip()
-        if len(text) != 1 or text not in RANKS:
+    rects = [c["box"] for c in anchor if c.get("box")] if anchor else []
+    if not rects:
+        y0, y1 = _anchors([], image.height, image.width)
+        rects = _white_cards(image, y0, y1)
+    cards = []
+    for index, (rx0, ry0, rx1, ry1) in enumerate(rects):
+        pad = 6
+        crop = image.crop((max(0, rx0 - pad), max(0, ry0 - pad),
+                           min(image.width, rx1 + pad), min(image.height, ry1 + pad)))
+        factor = 6
+        crop = crop.resize((crop.width * factor, crop.height * factor),
+                           Image.Resampling.LANCZOS)
+        with tempfile.TemporaryDirectory(prefix="pppoker-card-") as tmp:
+            path = Path(tmp) / f"card-{index}.png"
+            crop.save(path)
+            items = scout.ocr(str(path))["items"]
+        rank = None
+        for item in items:
+            text = (item.get("text") or "").strip()
+            if len(text) == 1 and text in RANKS:
+                rank = text
+                break
+        if rank is None:
             continue
-        x = x0 + (item.get("x", 0) + item.get("w", 0) / 2) / factor
-        y = y0 + (item.get("y", 0) + item.get("h", 0) / 2) / factor
-        key = round(x / 26)
-        if key in seen:
-            continue
-        seen.add(key)
-        box = (max(0, int(x) - 4), max(0, int(y) - 4), int(x) + 44, int(y) + 50)
-        color = "red" if _red_fraction(image, box) > 0.02 else "black"
-        cards.append({"rank": text, "suit_color": color, "x": x, "y": y})
+        color = "red" if _red_fraction(image, (rx0, ry0, rx1, ry1)) > 0.04 else "black"
+        cards.append({"rank": rank, "suit_color": color,
+                      "x": (rx0 + rx1) / 2, "y": (ry0 + ry1) / 2,
+                      "box": (rx0, ry0, rx1, ry1)})
     return sorted(cards, key=lambda c: c["x"])

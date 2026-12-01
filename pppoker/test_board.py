@@ -13,18 +13,18 @@ def _image():
 
 
 class BoardRegionTests(unittest.TestCase):
-    def test_default_region(self):
-        self.assertEqual(board_region(None), (650, 690, 980, 840))
+    def test_default_is_visual_detection(self):
+        self.assertIsNone(board_region(None))
 
     def test_profile_region_overrides(self):
         self.assertEqual(board_region({"board_region": (1, 2, 3, 4)}), (1, 2, 3, 4))
 
 
 class BoardCardsTests(unittest.TestCase):
-    def test_reads_rank_and_black_suit(self):
+    def test_reads_rank_and_black_suit_with_profile_region(self):
         items = [{"text": "A", "x": 791, "y": 419, "w": 20, "h": 22, "conf": 1},
                  {"text": "A", "x": 820, "y": 419, "w": 20, "h": 22, "conf": 1}]
-        cards = board_cards(_image(), items)
+        cards = board_cards(_image(), items, table={"board_region": (680, 350, 900, 500)})
         self.assertEqual([c["rank"] for c in cards], ["A", "A"])
         self.assertTrue(all(c["suit_color"] == "black" for c in cards))
 

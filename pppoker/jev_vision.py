@@ -108,6 +108,81 @@ def read_position(image, *, key=None, timeout=15):
     return receipt
 
 
+_BOARD_RANKS = list("23456789TJQKA")
+
+
+def read_board(image, *, key=None, timeout=20):
+    """Ask Jev to read the board ranks (one Choice per position, left to right).
+
+    Returns a receipt with ``board`` (list of rank letters, e.g. ``['K','A','7']``)
+    plus cost and ``fallback`` on failure. Suit colours are read by the pixel
+    check, not here.
+    """
+    key = key or os.getenv("TYPESAFE_API_KEY")
+    if not key:
+        try:
+            from credentials import enable_jev
+            enable_jev()
+            key = os.getenv("TYPESAFE_API_KEY")
+        except (PermissionError, OSError):
+            pass
+    if not key:
+        raise ValueError("Falta TYPESAFE_API_KEY")
+    fmt, data = encode_image(image)
+    ref = str(uuid.uuid4())
+    questions = {}
+    for index in range(5):
+        criteria = {rank: rank for rank in _BOARD_RANKS}
+        criteria["none"] = "there is no card at that position"
+        questions[f"rank_{index}"] = {
+            "type": "choice",
+            "instructions": (
+                f"What is the rank of the community card number {index + 1} "
+                "(left to right) on the board? Choose none if there is no "
+                f"card at that position."
+            ),
+            "criteria": criteria,
+        }
+    body = {
+        "model": MODEL,
+        "state": {"table": ref},
+        "assets": {ref: {"type": "image", "format": fmt, "data_base64": data}},
+        "questions": questions,
+    }
+    started = time.monotonic()
+    request = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {key}",
+        "TypeSafe-Danger-Zone-Images": "true",
+    })
+    receipt = {"request_attempted": True, "board": None, "fallback": None, "latency_ms": 0}
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.load(response)
+        ranks = []
+        for index in range(5):
+            answer = payload["answers"].get(f"rank_{index}", {})
+            chosen = answer.get("choice")
+            if chosen and chosen != "none":
+                ranks.append(str(chosen))
+            else:
+                break
+        receipt["board"] = ranks
+        usage = payload["usage"]
+        receipt["input_tokens"] = usage["input_tokens"]
+        receipt["output_tokens"] = usage["output_tokens"]
+        receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
+    except HTTPError as exc:
+        receipt["fallback"] = f"http_{exc.code}"
+    except (URLError, OSError, HTTPException) as exc:
+        reason = getattr(exc, "reason", exc)
+        receipt["fallback"] = "timeout" if isinstance(reason, TimeoutError) else "network_error"
+    except (KeyError, TypeError, ValueError):
+        receipt["fallback"] = "invalid_response"
+    receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
+    return receipt
+
+
 def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
     """Ask Jev to choose among ``legal`` actions by looking at ``image``.
 

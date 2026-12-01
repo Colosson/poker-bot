@@ -131,6 +131,15 @@ class PositionReader:
         return self._position
 
 
+def _jev_board_reader(image):
+    """Jev reads the board ranks (vision), best effort."""
+    try:
+        from .jev_vision import read_board
+        return read_board(image, timeout=20)
+    except (ValueError, OSError):
+        return {"fallback": "no_key"}
+
+
 def pick_window(scout):
     windows = scout.windows()
     if not windows:
@@ -159,7 +168,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
         if legal_actions(ocr["items"], height=ocr.get("height")):
             position = position_reader(image)
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
-                  width=ocr.get("width"), height=ocr.get("height"), position=position)
+                  width=ocr.get("width"), height=ocr.get("height"), position=position,
+                  read_board_fn=_jev_board_reader)
     if view.get("done") or view.get("actor") != view.get("hero"):
         return {"acted": False, "reason": "not_hero_turn",
                 "hand": view.get("hand"), "seq": view.get("seq")}
@@ -186,7 +196,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
         control.check()
     fresh_image, fresh_ocr = capture_state()
     fresh = reader(fresh_image, table=profile, scout=scout, items=fresh_ocr["items"],
-                   width=fresh_ocr.get("width"), height=fresh_ocr.get("height"))
+                   width=fresh_ocr.get("width"), height=fresh_ocr.get("height"),
+                   read_board_fn=_jev_board_reader)
     if not same_turn(view, fresh):
         result["reason"] = "table_changed"
         return result
