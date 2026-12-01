@@ -128,6 +128,20 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
                     "the same suit, so opponents could hold a flush?"
                 ),
             },
+            "position": {
+                "type": "choice",
+                "instructions": (
+                    "What is the hero's position relative to the dealer button?"
+                ),
+                "criteria": {
+                    "BTN": "The hero is the dealer (on the button).",
+                    "SB": "The hero is the small blind.",
+                    "BB": "The hero is the big blind.",
+                    "UTG": "The hero is under the gun (first to act preflop).",
+                    "HJ": "The hero is in the hijack.",
+                    "CO": "The hero is in the cutoff.",
+                },
+            },
         },
     }
     started = time.monotonic()
@@ -150,6 +164,7 @@ def decide_with_vision(image, legal, *, key=None, timeout=25, context=None):
         chosen = answer["choice"]
         for name in ("flush_draw", "straight_draw", "board_monotone"):
             receipt[name] = bool(payload["answers"].get(name, {}).get("noul"))
+        receipt["position"] = payload["answers"].get("position", {}).get("choice")
         if chosen not in legal:
             receipt["fallback"] = "illegal_choice"
         else:

@@ -203,6 +203,15 @@ def is_hero_turn(items):
 NUMERIC_RE = re.compile(r"^\d+(?:\.\d+)?$")
 
 
+def dealer_button(items):
+    """Return the (x, y) of the dealer button marker, or None."""
+    for item in items:
+        text = (item.get("text") or "").strip()
+        if text in ("D", "D:", "BTN", "Dealer", "DEALER"):
+            return (item.get("x", 0), item.get("y", 0))
+    return None
+
+
 def hero_stack(items, width=None, height=None):
     """Return the hero's stack: the number right below their name (bottom center)."""
     if not width or not height:
