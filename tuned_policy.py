@@ -144,7 +144,8 @@ def adjust_facing_bet(view, plan, trials):
 
 
 def decide_tuned(view, *, seed, reads=None, temperature=.35, trials=72):
-    plan = decide_study(view, seed=seed, temperature=temperature, trials=trials)
+    from cash_strategy.read_policy import decide_with_reads
+    plan = decide_with_reads(view, seed=seed, temperature=temperature, trials=trials)
     live = [s["seat"] for s in view["seats"] if s["seat"]!=view["hero"] and s["status"] in ("active","all_in")]
     readings = reads if reads is not None else view.get("opponent_reads",{})
     public = ("hands","style","group","vpip","pfr","score")

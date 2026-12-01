@@ -65,3 +65,41 @@ def summaries():
             "actions": dict(actions),
         })
     return out
+
+
+def classify(vpip, pfr):
+    """Map observed frequencies to a style bucket for the read policy."""
+    if vpip is None or pfr is None:
+        return None
+    if vpip >= 0.45 and pfr <= 0.15:
+        return "calling_station"
+    if vpip >= 0.45:
+        return "erratic_aggressive" if pfr >= 0.25 else "loose_passive"
+    if vpip <= 0.20 and pfr <= 0.08:
+        return "tight_passive"
+    if pfr >= 0.30:
+        return "selective_aggressive"
+    return None
+
+
+def lookup(names, min_hands=8):
+    """Profiles for the given rival names (only with enough observations)."""
+    store = load()
+    out = {}
+    for name in names:
+        info = store.get(name.rstrip(".")) or {}
+        hands = info.get("hands", 0)
+        if hands < min_hands:
+            continue
+        actions = Counter(info.get("actions") or {})
+        involved = sum(actions.get(a, 0) for a in
+                       ("call", "call any", "raise", "raise to", "bet", "all-in", "allin"))
+        aggressive = sum(actions.get(a, 0) for a in
+                         ("raise", "raise to", "bet", "all-in", "allin"))
+        vpip, pfr = involved / hands, aggressive / hands
+        out[name.rstrip(".")] = {
+            "name": name.rstrip("."), "hands": hands,
+            "vpip": round(vpip, 3), "pfr": round(pfr, 3),
+            "style": classify(vpip, pfr),
+        }
+    return out

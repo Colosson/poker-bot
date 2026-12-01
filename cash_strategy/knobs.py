@@ -17,6 +17,7 @@ DEFAULTS = {
         "set_mining_cost_divisor": 20,
         "suited_connector_min_depth_bb": 40,
         "suited_connector_max_cost_bb": 4,
+        "reads_max_depth_bb": 60,
     },
     "postflop_pressure_priors": {
         "width_raise": 0.15,

@@ -1,4 +1,5 @@
-"""Conservative adjustments for mixed choices based on observed short-stack opponents."""
+"""Conservative adjustments for mixed choices based on observed opponents."""
+from . import knobs
 from .short_stack import decide_study, sample
 
 
@@ -9,7 +10,8 @@ def decide_with_reads(view, *, seed, temperature=.35, trials=72):
                 if int(seat) in seats]
     plan["observed_rivals"] = sorted(readings,key=lambda r:r["seat"])
     plan["read_adjustment"] = None
-    if len(plan["action_weights"])<2 or plan["effective_bb"]>20 or not readings:
+    max_depth = knobs.deep_patches().get("reads_max_depth_bb", 60)
+    if len(plan["action_weights"])<2 or plan["effective_bb"]>max_depth or not readings:
         return plan
     aggressive = [a["seat"] for a in view.get("preflop_history",[]) if a["chosen"].startswith("raise_to_")]
     # Preflop defense uses the raiser; a postflop HU spot uses the one remaining rival.

@@ -311,10 +311,18 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     from .ring import read_ring
     ring = read_ring(items, width or 1920, height or 1080)
     rival_stacks = {}
+    opponent_reads = {}
     if ring:
-        for seat_index, info in ring.get("seats", {}).items():
+        from .profiles import lookup
+        names_by_seat = {seat: (info.get("name") or "").rstrip(".")
+                         for seat, info in ring.get("seats", {}).items()}
+        observed = lookup(sorted(set(names_by_seat.values())))
+        for seat, info in ring.get("seats", {}).items():
             if info.get("stack") is not None:
-                rival_stacks[seat_index] = int(round(info["stack"] * scale))
+                rival_stacks[seat] = int(round(info["stack"] * scale))
+            read = observed.get((info.get("name") or "").rstrip("."))
+            if read and read.get("style"):
+                opponent_reads[str(seat)] = read
         if len(ring.get("seats", {})) >= 2:
             # The club is short-handed and the roster changes often: use the
             # real seat count (the engine supports 2-6 seats) instead of the
@@ -375,7 +383,7 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
         "big_blind": bb_seat, "board": board, "buy_in": stack_i,
         "small_blind_amount": small_i, "big_blind_amount": big_i,
         "rake_bps": 0, "rake_cap": 0, "pot": pot, "to_call": to_call,
-        "legal": legal, "seats": seats, "opponent_reads": {},
+        "legal": legal, "seats": seats, "opponent_reads": opponent_reads,
         "rivals": rivals, "assumed": assumed, "scale": scale,
         "bomb_pot": bool(parsed.get("bomb_pot")),
     }
