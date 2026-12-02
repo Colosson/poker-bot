@@ -205,14 +205,18 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def _votes(answer):
+    return {"position": answer, "votes": {answer: 3}, "unanimous": True}
+
+
 class PositionReaderTests(unittest.TestCase):
     def test_rotation_guards_against_vision_noise(self):
         from unittest import mock
         from pppoker.auto import PositionReader
         reader = PositionReader()
-        answers = iter(["SB", "BB", "UTG"])  # cold start + per-hand reads
-        with mock.patch("pppoker.jev_vision.read_position",
-                        side_effect=lambda image, timeout: {"position": next(answers)}):
+        answers = iter([_votes("SB"), _votes("BB"), _votes("UTG")])
+        with mock.patch("pppoker.jev_vision.read_position_majority",
+                        side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd")), "SB")   # cold start
             self.assertEqual(reader.update(None, ("As", "Kd")), "SB")   # same hand: cached
             # New hand; Jev says "BB" (= the +1 rotation): accepted.
@@ -224,30 +228,32 @@ class PositionReaderTests(unittest.TestCase):
         from unittest import mock
         from pppoker.auto import PositionReader
         reader = PositionReader()
-        answers = iter(["SB", "SB"])  # cold start SB, then a backward repeat
-        with mock.patch("pppoker.jev_vision.read_position",
-                        side_effect=lambda image, timeout: {"position": next(answers)}):
+        answers = iter([_votes("SB"), _votes("SB")])
+        with mock.patch("pppoker.jev_vision.read_position_majority",
+                        side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd")), "SB")
             # New hand but Jev repeats SB: the button advances anyway -> BB.
             self.assertEqual(reader.update(None, ("Qs", "Qd")), "BB")
 
-    def test_skipped_hand_advances_two_seats(self):
+    def test_skipped_hand_advances_two_seats_only_unanimous(self):
         from unittest import mock
         from pppoker.auto import PositionReader
         reader = PositionReader()
-        answers = iter(["SB", "UTG"])  # cold start SB, then a sat-out hand
-        with mock.patch("pppoker.jev_vision.read_position",
-                        side_effect=lambda image, timeout: {"position": next(answers)}):
+        answers = iter([_votes("SB"), {"position": "UTG", "votes": {"UTG": 2, "BB": 1},
+                                       "unanimous": False}])
+        with mock.patch("pppoker.jev_vision.read_position_majority",
+                        side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd")), "SB")
-            self.assertEqual(reader.update(None, ("Qs", "Qd")), "UTG")
+            # A non-unanimous +2 jump is noise: the rotation (+1) wins.
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "BB")
 
     def test_roster_change_resyncs_with_vision(self):
         from unittest import mock
         from pppoker.auto import PositionReader
         reader = PositionReader()
-        answers = iter(["SB", "BB"])
-        with mock.patch("pppoker.jev_vision.read_position",
-                        side_effect=lambda image, timeout: {"position": next(answers)}):
+        answers = iter([_votes("SB"), _votes("BB")])
+        with mock.patch("pppoker.jev_vision.read_position_majority",
+                        side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd"), ("a", "b")), "SB")
             # A player left: the rotation no longer anchors, Jev re-syncs
             # even to a backward seat.

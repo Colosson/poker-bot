@@ -123,9 +123,11 @@ class PositionReader:
 
     The button advances one seat per hand while the table composition is the
     same, so within a hand the cached position never changes and a fresh read
-    is accepted only when the hero's cards changed (a new hand). When the
+    is accepted only when the hero's cards changed (a new hand). Jev is asked
+    three times per hand and the majority vote filters its oscillation; the
+    rotation rule overrides votes that do not follow the button. When the
     roster changes (a player joins or leaves), the rotation no longer anchors:
-    Jev's fresh read is trusted again to re-sync.
+    the majority vote is trusted again to re-sync.
     """
 
     ROTATION = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
@@ -144,25 +146,30 @@ class PositionReader:
             return self._position
         self._key = cards_key
         try:
-            from .jev_vision import read_position
-            receipt = read_position(image, timeout=15)
+            from .jev_vision import read_position_majority
+            receipt = read_position_majority(image, samples=3, timeout=15)
         except (ValueError, OSError):
-            receipt = {"fallback": "no_key"}
+            receipt = {"fallback": "no_key", "position": None}
         read = receipt.get("position")
+        unanimous = receipt.get("unanimous", False)
         table_changed = bool(table_key) and table_key != self._table
         self._table = table_key
         if self._position is None or table_changed or read not in self.ROTATION:
             # Cold start, roster change or an unreadable answer: re-sync with
-            # whatever Jev says (or hold the last known position on failure).
+            # the majority vote (or hold the last known position on failure).
             if read in self.ROTATION:
                 self._position = read
         else:
-            # The button advances one seat per hand (two if a hand was sat
-            # out); anything else Jev returns is vision noise.
+            # The button advances one seat per hand. A two-seat jump is only
+            # accepted when every sample agreed on it (a truly sat-out hand);
+            # anything else is vision noise and the rotation wins.
             index = self.ROTATION.index(self._position)
             expected = self.ROTATION[(index + 1) % 6]
             skipped = self.ROTATION[(index + 2) % 6]
-            self._position = read if read in (expected, skipped) else expected
+            if read == expected or read == skipped and unanimous:
+                self._position = read
+            else:
+                self._position = expected
         return self._position
 
 

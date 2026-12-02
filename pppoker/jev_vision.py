@@ -108,6 +108,39 @@ def read_position(image, *, key=None, timeout=15):
     return receipt
 
 
+def read_position_majority(image, *, samples=3, key=None, timeout=15):
+    """Read the position ``samples`` times and keep the majority vote.
+
+    Jev's single position read oscillates (SB/BB/HJ flips); three independent
+    votes filter the noise. Returns a receipt like ``read_position`` plus
+    ``votes`` (label -> count) and ``unanimous`` (all samples agreed).
+    """
+    from collections import Counter
+    votes = Counter()
+    total_cost = 0.0
+    latencies = []
+    fallback = None
+    for _ in range(samples):
+        receipt = read_position(image, key=key, timeout=timeout)
+        position = receipt.get("position")
+        if position:
+            votes[position] += 1
+        else:
+            fallback = receipt.get("fallback")
+        total_cost += receipt.get("cost_usd", 0.0) or 0.0
+        latencies.append(receipt.get("latency_ms", 0) or 0)
+    position = votes.most_common(1)[0][0] if votes else None
+    return {
+        "request_attempted": True,
+        "position": position,
+        "votes": dict(votes),
+        "unanimous": len(votes) == 1,
+        "cost_usd": total_cost,
+        "latency_ms": sum(latencies),
+        "fallback": fallback if position is None else None,
+    }
+
+
 _BOARD_RANKS = list("23456789TJQKA")
 _RANK_LABELS = {
     "2": "a two", "3": "a three", "4": "a four", "5": "a five",
