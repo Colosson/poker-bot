@@ -150,23 +150,8 @@ _RANK_LABELS = {
 }
 
 
-def read_board(image, *, key=None, timeout=20):
-    """Ask Jev to read the board ranks (one Choice per position, left to right).
-
-    Returns a receipt with ``board`` (list of rank letters, e.g. ``['K','A','7']``)
-    plus cost and ``fallback`` on failure. Suit colours are read by the pixel
-    check, not here.
-    """
-    key = key or os.getenv("TYPESAFE_API_KEY")
-    if not key:
-        try:
-            from credentials import enable_jev
-            enable_jev()
-            key = os.getenv("TYPESAFE_API_KEY")
-        except (PermissionError, OSError):
-            pass
-    if not key:
-        raise ValueError("Falta TYPESAFE_API_KEY")
+def _read_board_once(image, key, timeout):
+    """One Jev board read: codes + per-position confidence."""
     fmt, data = encode_image(image)
     ref = str(uuid.uuid4())
     questions = {}
@@ -205,23 +190,23 @@ def read_board(image, *, key=None, timeout=20):
         "Authorization": f"Bearer {key}",
         "TypeSafe-Danger-Zone-Images": "true",
     })
-    receipt = {"request_attempted": True, "board": None, "fallback": None, "latency_ms": 0}
+    receipt = {"codes": [], "confidence": [], "cost_usd": 0.0, "latency_ms": 0,
+               "fallback": None}
     try:
         with urlopen(request, timeout=timeout) as response:
             payload = json.load(response)
-        ranks = []
         for index in range(5):
             answer = payload["answers"].get(f"rank_{index}", {})
             chosen = answer.get("choice")
             suit = payload["answers"].get(f"suit_{index}", {}).get("choice")
             if chosen and chosen != "none" and suit and suit in _SUITS:
-                ranks.append(f"{chosen}{suit}")
+                receipt["codes"].append(f"{chosen}{suit}")
+                receipt["confidence"].append(
+                    min(float(answer.get("confidence") or 0),
+                        float(payload["answers"][f"suit_{index}"].get("confidence") or 0)))
             else:
                 break
-        receipt["board"] = ranks
         usage = payload["usage"]
-        receipt["input_tokens"] = usage["input_tokens"]
-        receipt["output_tokens"] = usage["output_tokens"]
         receipt["cost_usd"] = usage["input_tokens"] * USD_PER_MILLION_INPUT / 1e6
     except HTTPError as exc:
         receipt["fallback"] = f"http_{exc.code}"
@@ -232,6 +217,57 @@ def read_board(image, *, key=None, timeout=20):
         receipt["fallback"] = "invalid_response"
     receipt["latency_ms"] = round((time.monotonic() - started) * 1000, 3)
     return receipt
+
+
+def read_board(image, *, key=None, timeout=20, votes=2):
+    """Ask Jev to read the board (one Choice per position, left to right).
+
+    Each position is voted ``votes`` times and the answers are merged: the
+    code with the most votes wins; on a tie the higher-confidence vote wins.
+    This filters the stylised-glyph confusions (Q/K, 8/T) that a single read
+    occasionally makes. Returns a receipt with ``board`` (list of codes),
+    ``agreement`` (fraction of positions where every vote agreed) plus cost
+    and ``fallback`` on failure.
+    """
+    key = key or os.getenv("TYPESAFE_API_KEY")
+    if not key:
+        try:
+            from credentials import enable_jev
+            enable_jev()
+            key = os.getenv("TYPESAFE_API_KEY")
+        except (PermissionError, OSError):
+            pass
+    if not key:
+        raise ValueError("Falta TYPESAFE_API_KEY")
+    reads = [_read_board_once(image, key, timeout) for _ in range(max(1, votes))]
+    merged = []
+    agreed = 0
+    positions = max(len(r["codes"]) for r in reads)
+    for index in range(positions):
+        ballots = {}
+        for receipt in reads:
+            if index < len(receipt["codes"]):
+                code = receipt["codes"][index]
+                confidence = receipt["confidence"][index]
+                ballots.setdefault(code, {"count": 0, "confidence": 0.0})
+                ballots[code]["count"] += 1
+                ballots[code]["confidence"] = max(ballots[code]["confidence"], confidence)
+        if not ballots:
+            break
+        best = max(ballots, key=lambda c: (ballots[c]["count"], ballots[c]["confidence"]))
+        merged.append(best)
+        if ballots[best]["count"] == len(reads):
+            agreed += 1
+    fallback = next((r["fallback"] for r in reads if r["fallback"]), None)
+    return {
+        "request_attempted": True,
+        "board": merged or None,
+        "agreement": round(agreed / max(1, positions), 2),
+        "fallback": fallback if merged else fallback,
+        "latency_ms": round(sum(r["latency_ms"] for r in reads), 3),
+        "cost_usd": sum(r["cost_usd"] for r in reads),
+        "votes": votes,
+    }
 
 
 _SUITS = ("s", "h", "d", "c")
