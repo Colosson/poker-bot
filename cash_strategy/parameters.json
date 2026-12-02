@@ -21,7 +21,7 @@
     "prior_barrel_decay": 0.12
   },
   "sampling": {
-    "temperature": 0.35,
-    "trials": 72
+    "temperature": 0.0,
+    "trials": 240
   }
 }
