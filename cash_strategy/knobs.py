@@ -19,6 +19,7 @@ DEFAULTS = {
         "suited_connector_max_cost_bb": 4,
         "reads_max_depth_bb": 60,
         "postflop_realization_cap": 0.12,
+        "postflop_value_margin": 0.05,
     },
     "postflop_pressure_priors": {
         "width_raise": 0.15,
@@ -66,6 +67,7 @@ KNOB_RANGES = {
     ("deep_patches", "suited_connector_max_cost_bb"): (1, 10),
     ("deep_patches", "reads_max_depth_bb"): (10, 200),
     ("deep_patches", "postflop_realization_cap"): (0.02, 0.3),
+    ("deep_patches", "postflop_value_margin"): (0.0, 0.25),
     ("postflop_pressure_priors", "width_raise"): (0.05, 0.4),
     ("postflop_pressure_priors", "width_bet"): (0.1, 0.6),
     ("postflop_pressure_priors", "bluff_raise"): (0.01, 0.15),

@@ -381,6 +381,8 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
     last_cards = None
     hand_start_stack = None
     session_profiles = {}
+    from .profiles import reset_epoch
+    reset_seen = reset_epoch()
     try:
         while True:
             if control is not None:
@@ -419,6 +421,11 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 journal.append(session_id, 0, seq_counter, "decision", turn)
                 last = (0, seq_counter)
             report(turn)
+            if reset_epoch() != reset_seen:
+                # The user reset the rival memory (new table): drop what this
+                # session had accumulated so far, it belongs to the old table.
+                session_profiles.clear()
+                reset_seen = reset_epoch()
             rivals_seen = set()
             for rival in ctx.get("rivals") or []:
                 name = rival.get("name")
@@ -451,7 +458,7 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             journal.append(session_id, last[0], last[1], "session_end", {
                 "status": "stopped", "ended_utc": datetime.now(timezone.utc).isoformat(),
             })
-        if session_profiles:
+        if session_profiles and reset_epoch() == reset_seen:
             from .profiles import merge
             merge(session_profiles)
 

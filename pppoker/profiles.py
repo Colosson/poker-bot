@@ -48,11 +48,26 @@ def merge(session_profiles):
                                 ensure_ascii=False, indent=2))
 
 
+RESET_MARKER = ROOT / "runs" / "rival-reset.json"
+
+
 def reset():
     try:
         STORE.unlink()
     except FileNotFoundError:
         pass
+    import json as _json
+    from datetime import datetime, timezone as _tz
+    RESET_MARKER.write_text(_json.dumps(
+        {"at": datetime.now(_tz.utc).isoformat()}))
+
+
+def reset_epoch():
+    """The reset marker's mtime, or 0 when never reset."""
+    try:
+        return RESET_MARKER.stat().st_mtime
+    except OSError:
+        return 0.0
 
 
 def summaries():

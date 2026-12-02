@@ -118,7 +118,8 @@ def _rule_choice(facts, actions):
     discount *= max(0.15, 1.5 - 2 * equity)
     discount = min(discount, _knobs.deep_patches().get("postflop_realization_cap", 0.12))
     fair_share = 1 / (opponents + 1)
-    value = max(fair_share + .12 + .04 * (1 - position) + .04 * field,
+    value = max(fair_share + _knobs.deep_patches().get("postflop_value_margin", 0.05)
+                + .04 * (1 - position) + .04 * field,
                 odds + .11 + discount)
     current_bet = max(s["bet"] for s in facts["seats"] if s["status"] in ("active", "all_in"))
     raises = [a for a in actions if a["id"].startswith("raise_to_") and a["amount"] <= depth * bb + 0.5]
