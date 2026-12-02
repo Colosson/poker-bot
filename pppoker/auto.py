@@ -119,15 +119,18 @@ def decide_action(view, *, seed=0, temperature=0.35, trials=72):
 
 
 class PositionReader:
-    """Per-hand Jev position read, constrained by the poker rotation.
+    """Per-hand Jev position read, constrained by the button's rotation.
 
-    The button advances one seat per hand while the table composition is the
-    same, so within a hand the cached position never changes and a fresh read
-    is accepted only when the hero's cards changed (a new hand). Jev is asked
-    three times per hand and the majority vote filters its oscillation; the
-    rotation rule overrides votes that do not follow the button. When the
-    roster changes (a player joins or leaves), the rotation no longer anchors:
-    the majority vote is trusted again to re-sync.
+    The button only moves FORWARD (one seat per hand; more when players
+    leave). Jev is asked three times per hand and the majority vote filters
+    its oscillation. The accepted position:
+
+      * cold start: the majority vote;
+      * the forward +1 vote: accepted;
+      * a forward jump of +2/+3/+4 (players left): accepted only if every
+        vote agreed (a truly sat-out hand);
+      * anything else (backward flips, repeats, +2 with dissent): the
+        rotation wins — the button never moves backward.
     """
 
     ROTATION = ("BTN", "SB", "BB", "UTG", "HJ", "CO")
@@ -135,7 +138,6 @@ class PositionReader:
     def __init__(self):
         self._position = None
         self._key = None
-        self._table = None
 
     def get(self):
         return self._position
@@ -152,24 +154,21 @@ class PositionReader:
             receipt = {"fallback": "no_key", "position": None}
         read = receipt.get("position")
         unanimous = receipt.get("unanimous", False)
-        table_changed = bool(table_key) and table_key != self._table
-        self._table = table_key
-        if self._position is None or table_changed or read not in self.ROTATION:
-            # Cold start, roster change or an unreadable answer: re-sync with
-            # the majority vote (or hold the last known position on failure).
-            if read in self.ROTATION:
-                self._position = read
-        else:
-            # The button advances one seat per hand. A two-seat jump is only
-            # accepted when every sample agreed on it (a truly sat-out hand);
-            # anything else is vision noise and the rotation wins.
-            index = self.ROTATION.index(self._position)
-            expected = self.ROTATION[(index + 1) % 6]
-            skipped = self.ROTATION[(index + 2) % 6]
-            if read == expected or read == skipped and unanimous:
+        if self._position is None:
+            self._position = read if read in self.ROTATION else None
+            return self._position
+        index = self.ROTATION.index(self._position)
+        expected = self.ROTATION[(index + 1) % 6]
+        if read == expected:
+            self._position = expected
+        elif read in self.ROTATION and unanimous:
+            forward = (self.ROTATION.index(read) - index) % 6
+            if 2 <= forward <= 4:
                 self._position = read
             else:
                 self._position = expected
+        else:
+            self._position = expected
         return self._position
 
 

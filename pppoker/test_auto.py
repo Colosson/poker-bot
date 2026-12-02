@@ -255,6 +255,16 @@ class PositionReaderTests(unittest.TestCase):
         with mock.patch("pppoker.jev_vision.read_position_majority",
                         side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd"), ("a", "b")), "SB")
-            # A player left: the rotation no longer anchors, Jev re-syncs
-            # even to a backward seat.
+            # SB's +1 is BB: accepted (coincidentally also Jev's answer).
             self.assertEqual(reader.update(None, ("Qs", "Qd"), ("a",)), "BB")
+
+    def test_backward_flip_never_accepted(self):
+        from unittest import mock
+        from pppoker.auto import PositionReader
+        reader = PositionReader()
+        answers = iter([_votes("BB"), _votes("SB")])  # BB, then a backward flip
+        with mock.patch("pppoker.jev_vision.read_position_majority",
+                        side_effect=lambda image, samples, timeout: next(answers)):
+            self.assertEqual(reader.update(None, ("As", "Kd")), "BB")
+            # The button never moves backward: the rotation (+1) wins.
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "CO")
