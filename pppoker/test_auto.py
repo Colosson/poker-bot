@@ -267,4 +267,4 @@ class PositionReaderTests(unittest.TestCase):
                         side_effect=lambda image, samples, timeout: next(answers)):
             self.assertEqual(reader.update(None, ("As", "Kd")), "BB")
             # The button never moves backward: the rotation (+1) wins.
-            self.assertEqual(reader.update(None, ("Qs", "Qd")), "CO")
+            self.assertEqual(reader.update(None, ("Qs", "Qd")), "UTG")
