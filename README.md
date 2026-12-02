@@ -1,77 +1,198 @@
-# Mesa de práctica de Hold’em
+# poker-bot — Bot de PPPoker para macOS (club consentido)
 
-Agente local para macOS que lee su propia mesa de Texas Hold’em sin límite, selecciona una acción con Jev o reglas locales y hace clic en la ventana. Juega con fichas ficticias y admite de 2 a 6 jugadores. Cada decisión se registra en SQLite y se puede enviar a PostgreSQL en Dokploy.
+Bot que juega en **PPPoker** (macOS) usando un **motor local** de decisiones y un
+modelo de visión (**Jev**, TypeSafe) que **solo lee la mesa**. Nadie más decide:
+ni Jev, ni la LLM de texto del entrenador. Todo queda registrado y medido.
 
-## Jugar una sesión
+> **Consentimiento**: el modo auto solo se activa con un perfil de club
+> consentido (`perfil-mi-club.json`). Nunca juegues contra desconocidos sin
+> consentimiento.
 
-En este Mac, abre **Panel de poker.app** en la carpeta del proyecto. **Jugar con Jev.command** recompila el panel si hace falta y lo abre. El panel espera a que elijas un modo y pulses **Start**.
+---
 
-En una copia nueva del repositorio, ejecuta **Jugar con Jev.command** desde Finder. En Mac con Apple Silicon también puedes descomprimir el [panel precompilado](dist/Panel-de-poker-macOS-arm64.zip) en la raíz del proyecto, junto a `panel.py`. Ambos recorridos usan el código Python de esta carpeta y las dependencias indicadas abajo.
+## 1. Arquitectura (la idea central, no la rompas)
 
-- **Mesa de práctica** abre la mesa local de seis jugadores y juega con la política ajustada hasta pulsar **Stop** o completar 500 manos. Usa ciegas 5.000/10.000, entradas de 100.000 fichas y rake del 5 % con tope de 3 BB al llegar al flop. Mantén la ventana de la mesa al frente mientras juega. Stop conserva las manos liquidadas y el informe de la sesión. La política vigente juega en local.
-- **PPPoker · registro manual** te permite llevar las estadísticas mientras tú juegas. Confirma tu entrada y ciega grande al iniciar, registra el preflop de cada mano terminada y actualiza el stack cuando quieras ver el neto. Las recompras se anotan como aportes. Al detenerte puedes indicar tu saldo final. El registro permanece en este Mac en `runs/panel/manual.sqlite3`. El modo automático utiliza exclusivamente la ventana de práctica. [Reglas de PPPoker, sección 6](https://www.pppoker.net/official_mobile/legal-affairs/Community).
-
-**VPIP** mide el porcentaje de manos clasificadas en las que aportaste fichas voluntariamente antes del flop. **PFR** mide el porcentaje en el que subiste antes del flop. Una subida cuenta para las dos métricas. Pasar desde la BB cuenta como mano sin aporte voluntario. **BB/100** expresa el resultado neto por 100 manos en unidades de ciega grande. La caja es el último stack confirmado menos la entrada y todas las recompras.
-
-Las sesiones del panel se guardan en `runs/panel/`. También puedes ejecutar la práctica desde la carpeta del proyecto con el número de manos que prefieras.
-
-```sh
-python3 practice.py --surface mac --policy tuned-jev --seats 6 --hands 80 --max-calls 10 \
-  --small-blind 5000 --big-blind 10000 --buy-in-bb 10 --temperature 0.35 --rake-percent 5 --rake-cap-bb 3
+```
+┌─ CAPA 1 · BUCLE EN VIVO (crítico, barato) ─────────────────────────────┐
+│  captura (ScreenCaptureKit) → OCR (Vision de macOS)                    │
+│  → JEV LEE la mesa (preguntas cerradas): posición, cartas del héroe,   │
+│    board (rango + palo), con votos múltiples por dato                   │
+│  → MOTOR LOCAL decide (tuned_policy → cash_strategy/short_stack):      │
+│    0 tokens, rangos/tamaños calibrados, perillas en parameters.json    │
+│  → clic (botones por OCR; subidas por presets del cliente + lectura    │
+│    del monto real)                                                      │
+└─────────────────────────────────────────────────────────────────────────┘
+        │ escribe TODO al journal (SQLite) + perfiles de rivales
+        ▼
+┌─ CAPA 2 · ENTRENADOR (batch, fuera del camino crítico) ─────────────────┐
+│  digest (SQL) → LLM de texto (gpt-4o-mini) analiza y PROPONE cambios   │
+│  SOLO a perillas existentes, dentro de rangos (la "correa")             │
+└─────────────────────────────────────────────────────────────────────────┘
+        │ propuestas estructuradas (nunca juegan)
+        ▼
+┌─ CAPA 3 · VALIDADOR (simulador local, 0 tokens) ────────────────────────┐
+│  repartos duplicados: política actual vs propuesta, contra los 5       │
+│  rivales de prueba. Se adopta solo si el CI 95% del delta > 0.         │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
-`--seats` acepta una secuencia de ocupaciones que se repite entre manos. Los jugadores que continúan conservan sus fichas. Los nuevos y quienes pierden su stack entran con las ciegas indicadas en `--buy-in-bb`. El comando básico sin parámetros usa los valores históricos de 1/2 y comisión cero.
+**Reglas de oro** (de la revisión de Mateo, `comentarios de Mateo/README.md`):
+1. Jev **lee**, el motor **decide**. Ningún modelo en el camino del clic.
+2. Cualquier cambio de estrategia se **valida con evidencia** antes de soltarlo.
+3. Todo cambio queda versionado y reversible (tags de git + historial de perillas).
 
-Con `--policy study` la estrategia se ejecuta íntegramente en local. `--policy studied-jev` consulta al modelo cuando hay varias familias de acción admisibles. Cada familia recibe el 75 % de su probabilidad local y el 25 % de la probabilidad que Jev le asignó. El tamaño de la subida se fija en local. La temperatura predeterminada de 0,35 conserva las frecuencias de la tabla antes de incorporar las lecturas y el modelo. El valor 0 elige la acción local de mayor peso, y 1 reparte más probabilidad entre las alternativas admitidas. Una semilla fija reproduce la mezcla local. La política usa el rango de stack corto hasta 30 BB efectivas al comienzo de la mano frente a los rivales que siguen en juego. Para una profundidad mayor mantiene la referencia local. Las políticas anteriores siguen disponibles con `rules` y `jev`.
+---
 
-Con seis jugadores, la mesa de entrenamiento sienta a cuatro recreacionales simulados de estilos distintos y un regular selectivo. El agente registra las entradas voluntarias y las subidas preflop, y las respuestas postflop ante una apuesta o al poder pasar. Tras al menos 30 manos completas por asiento, estima el estilo. Jev recibe la lectura pública cuando se le consulta. La regla que altera automáticamente las frecuencias locales hasta 20 BB queda como experimento con `--apply-read-adjustments`. En la prueba independiente cambió nueve jugadas y redujo el rendimiento local en 1,21 BB/100. Al cambiar la ocupación arranca una nueva lectura. El informe de sesión incluye las frecuencias y el estilo estimado de los rivales de la última mesa.
+## 2. Cómo se usa (orden práctico)
 
-En la mano se distinguen jugadores retirados, activos y all-in. Las reglas y Jev disponen de equity sobre el bote elegible, posición, stack efectivo por rival y estimaciones de proyectos. Preflop comparten [la tabla propia de 169 clases contra uno a cinco rivales](strategy/data/preflop_equity.csv). Para jugar sin llamadas remotas, elige `--policy rules`. El informe identifica los turnos que debieron usar respaldo.
+### El panel de control (lo más fácil)
+```bash
+python3 -m pppoker.control --port 8765
+# abrir http://127.0.0.1:8765
+```
+Botones: **▶ Iniciar bot** · **⏸ Pausar** · **🧠 Coach** · **⚖ Validar propuestas** ·
+**✅ Aplicar aprobadas** · **Resetear rivales**. Tarjetas: última lectura en vivo,
+sesión (BB/100), sesiones históricas, rivales (VPIP/PFR acumulados), salud de
+lectura, log del lanzador, informe del coach, veredictos del validador y cambios
+aplicados.
 
-En otra instalación se requiere macOS 14 o posterior, las herramientas de compilación de Xcode y Python con Pillow. La primera ejecución compila la ventana de AppKit. Para instalar Pillow en un entorno virtual del proyecto, ejecuta:
+*Nota del panel*: la página trae los datos renderizados del servidor y los
+botones son formularios HTML (funcionan sin JavaScript). Si un navegador muestra
+una versión vieja, recarga dura (`Cmd+Shift+R`).
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python practice.py --surface mac --policy rules
+### El bot por consola
+```bash
+python3 -m pppoker.auto --profile perfil-mi-club.json --mode auto --overlay \
+  --stop-file /tmp/stop --interval 1.2
+```
+- `--mode advise`: solo recomienda (no clica).
+- `--overlay`: panel flotante sobre PPPoker con la lectura en vivo y las últimas manos.
+- Se detiene con `touch /tmp/stop`.
+- Un solo bot a la vez (candado flock). Un solo `PPPokerScout` a la vez
+  (ScreenCaptureKit no permite dos capturas simultáneas: para depurar con
+  capturas, pausa el bot primero).
+
+### El ciclo de mejora
+```bash
+python3 -m pppoker.coach            # LLM analiza el journal y propone (o --offline)
+python3 -m experiments.validate_knob --blocks 1024 --workers 3   # A/B cada propuesta
+# veredictos en runs/validaciones/veredictos.json → el botón "Aplicar" despliega
+python3 -m pppoker.winrate          # BB/100 reales del motor
+python3 -m pppoker.digest           # resumen agregado del journal (para el coach)
+python3 -m pppoker.watchdog         # vigía: arranques/pausas/errores a runs/watch.log
 ```
 
-## Funcionamiento
+### Perillas del motor (`cash_strategy/parameters.json`)
+| sección.perilla | rango | qué hace |
+|---|---|---|
+| `deep_patches.sb_complete_min_depth_bb` | 10–80 | profundidad mínima para completar la SB |
+| `deep_patches.set_mining_min_depth_bb` / `set_mining_cost_divisor` | 20–100 / 5–40 | set-mining profundo (regla N-a-1) |
+| `deep_patches.suited_connector_min_depth_bb` / `max_cost_bb` | 20–100 / 1–10 | conectores suited profundos (implied odds) |
+| `deep_patches.reads_max_depth_bb` | 10–200 | hasta qué profundidad aplican los ajustes por rival |
+| `deep_patches.postflop_realization_cap` | 0.02–0.3 | tope del descuento de realización postflop |
+| `deep_patches.postflop_value_margin` | 0–0.25 | margen sobre la parte justa para apostar por valor |
+| `postflop_pressure_priors.width_raise` / `width_bet` | 0.05–0.4 / 0.1–0.6 | anchura del rango del rival en el modelo de presión |
+| `postflop_pressure_priors.bluff_raise` / `bluff_bet` | 0.01–0.15 / 0.02–0.2 | fracción de farol del rango (hoy 12 %) |
+| `sampling.temperature` | 0–0.5 | 0 = determinista (hoy 0 para stakes fuertes) |
+| `sampling.trials` | 16–1000 | simulaciones de equity por decisión (hoy 240) |
 
-La mesa muestra un tablero de 1.000 × 640. ScreenCaptureKit captura la ventana del simulador. El lector reconoce localmente los glifos, cartas, botones e importes visibles. La política recibe el estado reconstruido de esos píxeles. Antes de cada clic el agente vuelve a leer el tablero y verifica la mano, el turno y el botón. La ventana confirma qué clic recibió, y el motor valida la jugada. Un cambio de foco o una lectura ambigua detiene la sesión y conserva su registro.
+Cambios con `python3 -c "from cash_strategy.knobs import apply; apply('sampling','temperature',0)"`.
 
-El modo `--surface pixels` ejecuta ese mismo recorrido en memoria. Sirve para pruebas automatizadas en equipos sin escritorio. Las reglas de Hold’em y el evaluador están implementados en Python en `table/`. El reconocimiento se ajusta al diseño de esta mesa.
+---
 
-## Credenciales y datos
+## 3. Mapa del código
 
-El cliente de Jev lee `TYPESAFE_API_KEY` o el archivo privado `~/.config/poker-practica/typesafe.key`. Solo el proceso que selecciona Jev utiliza esta credencial. El modelo recibe estados simulados con las cartas propias y la información pública del turno. El informe conserva consumo, latencia, modelo y acción elegida.
+| Archivo | Qué es |
+|---|---|
+| `pppoker/auto.py` | Bucle vivo: captura→lectura→decisión→re-verificación→clic. `PositionReader` (rotación del botón + voto mayoritario), rastreo del dinero del héroe en el bote, journal, perfiles de rivales por mano, `same_turn`. |
+| `pppoker/reader.py` | `read_pppoker`: OCR → vista del motor (asientos, bote, legales con los **presets reales del cliente**, supuestos en `assumed`, anillo de rivales, stacks reales, n_players real). |
+| `pppoker/board.py` | Detector visual de cartas (canal rojo, rectángulos blancos, banda Pot/ID) — layout-independiente. |
+| `pppoker/card_reader.py` | Cartas del héroe por OCR ampliado (respaldo; Jev es autoritativo). |
+| `pppoker/jev_vision.py` | Los lectores Jev: `read_position_majority` (3 votos), `read_board` (2 votos por carta), `read_hero_cards_jev`. |
+| `pppoker/ring.py` | Anillo de la mesa: nombres, stacks y acciones por asiento (SLOTS por fracciones del ancho/alto). |
+| `pppoker/profiles.py` | Memoria persistente de rivales (VPIP/PFR por nombre, minúsculas) + clasificación a estilos (`calling_station`, `loose_passive`, `erratic_aggressive`, `tight_passive`, `selective_aggressive`). |
+| `pppoker/digest.py` | Agregados del journal para el coach (`build`, `session_list`). |
+| `pppoker/coach.py` | El entrenador: llama a la LLM de texto con la "correa" de perillas; `--offline` sin LLM. |
+| `pppoker/control.py` | Panel web (HTTP en 8765, CORS, página renderizada en servidor, botones por formulario). |
+| `pppoker/parse.py` | OCR → botones/legales/presets/stack/ciegas/timer. |
+| `pppoker/vision.py` | Ejecutor de subidas: abre el panel de apuesta, elige el preset más cercano, **lee el monto real y corrige una vez**. |
+| `pppoker/scout.py` + `native/PPPokerScout.swift` | Puente macOS: captura/OCR/clic con permisos de Screen Recording y Accesibilidad; timeout en cada petición. |
+| `tuned_policy.py` | `decide_tuned`: el motor (decide_study + capa de reads + pressure_equities + value_sizing). |
+| `cash_strategy/short_stack.py` | Preflop calibrado 10/20 BB + parches profundos + `tempered` (temperatura). |
+| `cash_strategy/read_policy.py` | Ajustes por el estilo del rival (conectado a `decide_tuned`). |
+| `cash_strategy/knobs.py` | Perillas + registro de rangos + `apply`/historial (la correa). |
+| `strategy/policy.py` | `_facts`, `_rule_choice` (postflop >30 BB), equity vs rangos. |
+| `strategy/preflop.py`, `strategy/cash_math.py` | Ranges, lookup de 169 manos, capas del bote con rake. |
+| `value_sizing.py` + `value_sizing_parameters.json` | Atlas de tamaños de primera apuesta (10/20 calibrado + 40/60/100 confirmado celda por celda). |
+| `experiments/` | `train_value_sizing`, `confirm_value_sizing`, `confirm_deep_sizing`, `validate_knob` (el validador), `new_opponents` (los 5 rivales de prueba), `short_stack_ab`. |
+| `table/engine.py` | El motor del juego (simulador y esquema de la vista). |
 
-La bitácora vive en `runs/poker.sqlite3`. El envío se intenta entre manos en sesiones largas y al cerrar; con `--offline` se conserva solo la cola. La API confirma después de la transacción de PostgreSQL y se pueden reenviar lotes sin duplicarlos. Para usar otro servidor define `POKER_INGEST_URL` y `POKER_INGEST_TOKEN`. En este Mac también se aceptan los archivos privados de instalación `deploy/.local/ingest-url` y `deploy/.local/ingest-token`. Para enviar una cola pendiente, configura la URL y usa:
+**Datos en `runs/`**: `pppoker.sqlite3` (journal: `decision`, `hand_result`, `session_end`),
+`rival-profiles.json` (memoria v2: acciones por mano), `live-status.json` (estado en vivo),
+`coach-proposals.json`, `validaciones/veredictos.json`, `knob-history.json`,
+`auto-launcher.log`, `coach.log`, `validate.log`, `watch.log`, `panel-access.log`.
 
-```sh
-python3 -m storage.sync --db runs/poker.sqlite3 --url "$POKER_INGEST_URL" --token-file deploy/.local/ingest-token
+---
+
+## 4. Estado honesto (dónde está la debilidad — "las malas decisiones")
+
+**Lo sólido** (calibrado y verificado):
+- Preflop 10/20 BB (frecuencias + tamaños calibrados; `preflop_equity.csv`).
+- Tamaños de primera apuesta postflop 10/20 BB y 40/60/100 BB (atlas con
+  confirmación independiente por celda: CI 95 % positivos, ver
+  `runs/ajuste-cash-deep-20261130/confirmacion-resumen.json`).
+- La lectura (Jev con votos + OCR ampliado para números).
+
+**Lo débil** (por esto se ven malas decisiones — es la siguiente frontera):
+1. **Postflop >30 BB sin apostar**: la decisión la toma `_rule_choice`
+   (`strategy/policy.py`), una heurística a mano (parte justa + margen +
+   descuento de realización). Es LA causa de la pasividad y de decisiones raras.
+   → **Paso 7 de Mateo pendiente**: calibrar frecuencias postflop a 40/60/100 BB
+   con `experiments/fit_local_frequency.py` + el validador.
+2. **La identidad del agresor es asumida** (HJ/CO): el rango del rival y el
+   `preflop_history` no se leen de verdad. Afecta todo el preflop enfrentado.
+3. **Rake del club = 0** en la vista: las odds de pago son mejores que la realidad.
+4. **El arranque en frío de la posición** (la primera mano sin rotación de
+   referencia) confía en Jev; el resto de la posición está anclado por la rotación.
+5. Equity Monte Carlo con 240 trials: ruido de ~2 puntos (Paso 9: ≥3000 o
+   tabla exacta en el river).
+
+**Los rivales de prueba** (`experiments/new_opponents.py`): `loose_passive`,
+`calling_station`, `tight_passive`, `erratic_aggressive`, `selective_aggressive`.
+
+---
+
+## 5. Puntos de retorno (tags de git)
+
 ```
-
-## Pruebas y evaluación
-
-La [última prueba de 100 manos](runs/cash-100-20261128-1015703035897530521/informe.html) compara las reglas anteriores y la política ajustada sobre los mismos repartos. El [registro por mano](runs/cash-100-20261128-1015703035897530521/resultados.json) incluye los aportes, los stacks, las acciones y el resultado neto.
-
-El [informe de apuestas por valor](runs/ajuste-cash-20261128/informe.html) permite consultar las aperturas por mano y posición a 10 y 20 BB. Incluye cinco tamaños o acciones postflop, el diagnóstico de la sesión de 500 manos, la validación en 105.216 manos de práctica y las 96 respuestas de Jev evaluadas sobre decisiones nuevas. La política `tuned` incorpora los tamaños validados y estima la fuerza de la mano frente a los rangos de apuesta y continuación. `tuned-jev` aplica además el peso del modelo seleccionado en la calibración, actualmente cero. Para regenerar el informe desde los resultados guardados ejecuta `python3 -m experiments.tuning_report`.
-
-La [prueba de Jev solo postflop con rivales nuevos](runs/postflop-nuevos-20261128/informe.html) compara las reglas locales con el asesor a 10 y 20 BB y por perfil de rival. Incluye la sesión continua de 500 manos con entradas de 100.000 COP ficticios, el detalle de recompras y el costo real de API. Para reconstruir el informe desde los resultados guardados, ejecuta `python3 -m experiments.postflop_report`.
-
-El [informe de Jev y la lectura de rivales a 10 y 20 BB](runs/mejoras-jev-20261128/informe.html) reúne la comparación de manos completas, las continuaciones de decisiones mixtas y la validación en mesas independientes con mayoría recreacional. Los archivos JSON enlazados contienen los resultados y los intervalos para su análisis.
-
-El [estudio de cash con stack corto](runs/estudio-short-stack-20261128/informe.html) documenta las fuentes, las 169 manos por posición y profundidad, la comparación de 9.216 manos locales y la prueba controlada de Jev. Para repetir la evaluación de manos completas sin costo de API usa `python3 -m experiments.short_stack_study --output /tmp/evaluacion-stack-corto.json`.
-
-El [informe del piloto de 800 manos](runs/piloto-800-20261128/informe.html) reúne resultados por ocupación, costo, ejemplos de decisiones, matriz de equity y sensibilidad a la profundidad y la comisión. Los [resultados por reparto](runs/piloto-800-20261128/repartos.csv) permiten analizar la comparación por separado.
-
-La [sesión de 500 manos en pesos simulados](runs/cash-cop-500-20261128/informe.html) muestra qué ocurre al conservar fichas entre manos y jugar contra rivales que consideran sus cartas. Jev entra con 100.000 COP y repone ese importe al quedarse sin fichas. El máximo por entrada es de 300.000 COP y las ciegas son de 5.000/10.000 COP. El [CSV por mano](runs/cash-cop-500-20261128/manos.csv) separa el saldo acumulado de los aportes.
-
-```sh
-python3 -m unittest discover -v
-python3 -m display.validate
-python3 -m strategy.benchmark --match --seeds 1000
+estable-lectura-20261201        lectura validada antes de la limpieza
+fase1-limpieza-20261201         basura eliminada (flujo --vision, Astra, duplicados)
+fase2-bugs-20261201             bugs del juego arreglados (Jev autoritativo, sizing honesto…)
+fase3-lecturas-20261201         anillo, posición estable, bomb pot, resultados por mano
+fase7-calibracion-profunda-20261201  atlas 40/60/100 confirmado y desplegado
+coach-validador-20261201        entrenador + validador + panel
 ```
+Volver: `git checkout <tag>`.
 
-El último comando mide la referencia local de reglas. El modo de pago requiere `--live-jev` y un límite explícito de llamadas. El diagnóstico por turnos y la comparación por repartos con rotación de asientos están documentados en [la guía de evaluación](strategy/README.md). Los resultados de juego caracterizan exclusivamente los rivales y configuraciones ensayados.
+---
+
+## 6. Para la próxima IA (por dónde seguir)
+
+1. **Calibrar las frecuencias postflop profundas** (Paso 7): es el mayor salto de
+   calidad pendiente. Reusar `fit_local_frequency.py` + `train_value_sizing.py`
+   (el patrón ya funciona) y validar con `validate_knob`.
+2. **El agresor real**: leer quién subió (etiquetas de acción por asiento ya se
+   capturan en el anillo) y construir `preflop_history` para el motor.
+3. **Rake real del club** en la vista.
+4. **Posición en frío**: anclar la primera mano con el blind posteado del héroe
+   (la ciega visible) en vez de confiar solo en Jev.
+5. **Juego en vivo**: medir `pppoker.winrate` cada sesión; dejar que el coach
+   proponga y el validador decida — nunca a mano y sin evidencia.
+
+**Costes por decisión (referencia)**: Jev posición ~$0.0006 (3 votos, 1×/mano),
+board ~$0.0005 (2 votos, por calle), héroe ~$0.0002. El coach ~$0.01–0.03 por
+revisión. El motor y el validador: $0.
+
+**Tests**: `python3 -m unittest discover` (252). Requiere macOS para el puente
+nativo; `requirements.txt` declara Pillow (numpy es necesario solo para
+herramientas no usadas en el camino vivo).
