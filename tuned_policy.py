@@ -76,11 +76,16 @@ def range_weights(quantiles, draws, width, bluff, draw_weight):
 
 @lru_cache(maxsize=4096)
 def pressure_equities(hole, board, responding_to_raise, rivals, matched, trials, prior_barrels=0):
+    from cash_strategy.knobs import pressure_priors
+    priors = pressure_priors()
     remaining, combos, ranks_pct, draws, ranks = combo_features(hole, board)
-    width = (.15 if responding_to_raise else .32) * (.83 if rivals > 1 else 1.) / (1+.12*prior_barrels)
-    # These priors are explicit modelling assumptions, not estimates of a particular player's range.
-    bet = range_weights(ranks_pct,draws,width,.035 if responding_to_raise else .06,.42)
-    stays = range_weights(ranks_pct,draws,width*.55,.015,.24)
+    width = (priors["width_raise"] if responding_to_raise else priors["width_bet"]) \
+        * (priors["multiway_width_factor"] if rivals > 1 else 1.) \
+        / (1 + priors["prior_barrel_decay"] * prior_barrels)
+    # The bluff fractions are perillas del entrenador (postflop_pressure_priors).
+    bet = range_weights(ranks_pct, draws, width,
+                        priors["bluff_raise"] if responding_to_raise else priors["bluff_bet"], .42)
+    stays = range_weights(ranks_pct, draws, width * .55, .015, .24)
     if len(board)==5 and rivals==1:
         ours = rank_hand(hole+board)
         payoff = [1. if ours>r else .5 if ours==r else 0. for r in ranks]

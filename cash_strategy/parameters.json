@@ -15,8 +15,8 @@
   "postflop_pressure_priors": {
     "width_raise": 0.15,
     "width_bet": 0.32,
-    "bluff_raise": 0.035,
-    "bluff_bet": 0.06,
+    "bluff_raise": 0.12,
+    "bluff_bet": 0.12,
     "multiway_width_factor": 0.83,
     "prior_barrel_decay": 0.12
   },

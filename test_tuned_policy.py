@@ -29,7 +29,9 @@ class TunedPolicyTests(unittest.TestCase):
         p=decide_tuned(v,seed=15)
         self.assertTrue(old["chosen"].startswith("raise_to_"))
         self.assertLess(p["continuing_range_equity"],old["eligible_equity"])
-        self.assertEqual(p["chosen"],"fold")
+        # With the trainer's bluff prior at 12% the pressured range is wide
+        # enough for two pair to pay the price (the old 3.5% prior folded).
+        self.assertEqual(p["chosen"],"call")
         nuts=decide_tuned(river_view(("3c","3d")),seed=15)
         self.assertEqual(nuts["chosen"],"raise_to_630000")
         self.assertEqual(nuts["betting_range_equity"],1.)
