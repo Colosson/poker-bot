@@ -190,7 +190,8 @@ def _zoomed_number(scout, image, item, tail=90):
 
 def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
                  height=None, position=None, hero_cards=None, n_players=6,
-                 read_board_fn=None, read_hero_fn=None, board_codes=None):
+                 read_board_fn=None, read_hero_fn=None, board_codes=None,
+                 hero_committed=0):
     """Recognize a PPPoker table capture into a policy-ready view dict.
 
     ``image`` is a PIL Image of the table window; ``items`` are the OCR items
@@ -341,9 +342,14 @@ def read_pppoker(image, *, table=None, scout=None, items=None, width=None,
     rivals = []
     for seat_index in range(n_players):
         if seat_index == 0:
+            # The reader is stateless per capture: the hero's own calls and
+            # raises from earlier streets arrive via hero_committed (chips),
+            # on top of their posted blind. Without it the pot layers would
+            # attribute the hero's money to someone else and strong hands
+            # would see no eligible payout.
             seats.append({"seat": 0, "stack": stack_i,
                           "bet": hero_blind if street == "preflop" else 0,
-                          "committed": hero_blind, "status": "active",
+                          "committed": hero_blind + hero_committed, "status": "active",
                           "cards": cards, "start_stack": stack_i})
         else:
             seat_stack = rival_stacks.get(seat_index, fallback_stack)

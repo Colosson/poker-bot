@@ -200,7 +200,7 @@ def pick_window(scout):
 
 def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=0,
               temperature=0.35, trials=72, reader=read_pppoker, decide=decide_action,
-              targets_fn=pppoker_targets, position_reader=None):
+              targets_fn=pppoker_targets, position_reader=None, hero_committed=0):
     """Capture, read, decide, and — if requested — re-verify and click once."""
     from PIL import Image
     import tempfile
@@ -231,7 +231,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             position = position_reader.get()
     view = reader(image, table=profile, scout=scout, items=ocr["items"],
                   width=ocr.get("width"), height=ocr.get("height"), position=position,
-                  read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+                  read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader,
+                  hero_committed=hero_committed)
     view["hand"] = 0
     view["seq"] = next(_view_seq)
     ctx = _view_context(view)
@@ -248,7 +249,8 @@ def play_turn(scout, profile, *, click=True, window_id=None, control=None, seed=
             view = reader(image, table=profile, scout=scout, items=ocr["items"],
                           width=ocr.get("width"), height=ocr.get("height"),
                           position=new_position,
-                          read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader)
+                          read_board_fn=_jev_board_reader, read_hero_fn=_jev_hero_reader,
+                          hero_committed=hero_committed)
             view["hand"] = 0
             view["seq"] = next(_view_seq)
             ctx = _view_context(view)
@@ -380,6 +382,7 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
     hand_no = 0
     last_cards = None
     hand_start_stack = None
+    hero_committed = 0
     session_profiles = {}
     from .profiles import reset_epoch
     reset_seen = reset_epoch()
@@ -391,7 +394,7 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
                 turn = play_turn(scout, profile, click=click, window_id=window_id, control=control,
                                  seed=seed, temperature=temperature, trials=trials,
                                  reader=reader, decide=decide, targets_fn=targets_fn,
-                                 position_reader=position_reader)
+                                 position_reader=position_reader, hero_committed=hero_committed)
             except SessionStopped:
                 break
             except CalibrationRequired as exc:
@@ -415,7 +418,14 @@ def run(scout, profile, *, click=True, window_id=None, control=None, seed=0,
             if has_cards and not had_cards:
                 hand_no += 1
                 hand_start_stack = stack
+                hero_committed = 0
             last_cards = cards
+            if turn.get("acted"):
+                chosen = turn.get("chosen") or ""
+                if chosen == "call":
+                    hero_committed += ctx.get("to_call") or 0
+                elif chosen.startswith("raise_to_"):
+                    hero_committed += int(chosen.removeprefix("raise_to_"))
             if journal is not None and session_id and turn.get("chosen") is not None:
                 seq_counter += 1
                 journal.append(session_id, 0, seq_counter, "decision", turn)

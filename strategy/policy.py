@@ -100,6 +100,11 @@ def _facts(view, trials, cache_equity=True):
 def _rule_choice(facts, actions):
     ids = {a["id"] for a in actions}
     if facts["eligible_net"] == 0:
+        # No eligible payout at all AND no modelled checkdown value is a
+        # reader artifact (the hero's own money not tracked): never fold a
+        # made monster on it. A legitimately raked-away net keeps its fold.
+        if facts["checkdown_ev_chips"] == 0 and facts["equity_vs_random"] >= 0.5:
+            return "check" if "check" in ids else ("call" if "call" in ids else "fold")
         return "check" if "check" in ids else "fold"
     opponents = sum(s["status"] in ("active", "all_in") for s in facts["seats"]) - 1
     equity, odds = facts["eligible_equity"], facts["call_pot_odds"]
